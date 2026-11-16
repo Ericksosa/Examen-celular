@@ -1,0 +1,19 @@
+{
+  "@@locale": "es",
+  "appTitle": "Examen en Celular",
+  "@appTitle": {
+    "description": "Nombre de la app (nombre de trabajo)."
+  },
+  "homeWelcome": "Aquí vas a crear, imprimir y corregir tus exámenes, incluso sin internet.",
+  "@homeWelcome": {
+    "description": "Texto de bienvenida en la pantalla de inicio provisional."
+  },
+  "pageNotFound": "No encontramos esta página.",
+  "@pageNotFound": {
+    "description": "Mensaje cuando el router no encuentra la ruta."
+  },
+  "goHome": "Ir al inicio",
+  "@goHome": {
+    "description": "Botón para volver a la pantalla de inicio."
+  }
+}
