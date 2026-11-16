@@ -46,10 +46,14 @@ flutter:
   uses-material-design: true
   generate: true
 
-  # Bundled locally (OFL, see assets/fonts/OFL.txt) so text renders the same on
-  # every platform and the web build never fetches fonts from the internet.
-  # Variable font: one file covers weights 100-900 through the `wght` axis.
+  # Bundled locally (OFL, see assets/fonts/OFL-*.txt) so text renders the same
+  # on every platform and the web build never fetches fonts from the internet.
+  # NotoSans is variable: one file covers weights 100-900 (`wght` axis).
+  # NotoSansMath is the theme's fallback for math symbols (≤ ≥ √ ≠ ∞ ...).
   fonts:
     - family: NotoSans
       fonts:
         - asset: assets/fonts/NotoSans-Variable.ttf
+    - family: NotoSansMath
+      fonts:
+        - asset: assets/fonts/NotoSansMath-Regular.ttf
