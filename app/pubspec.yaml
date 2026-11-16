@@ -45,3 +45,11 @@ dev_dependencies:
 flutter:
   uses-material-design: true
   generate: true
+
+  # Bundled locally (OFL, see assets/fonts/OFL.txt) so text renders the same on
+  # every platform and the web build never fetches fonts from the internet.
+  # Variable font: one file covers weights 100-900 through the `wght` axis.
+  fonts:
+    - family: NotoSans
+      fonts:
+        - asset: assets/fonts/NotoSans-Variable.ttf
