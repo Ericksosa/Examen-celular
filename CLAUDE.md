@@ -104,7 +104,7 @@ flutter pub get
 flutter run -d windows        # o -d chrome, o un Android conectado
 flutter analyze
 flutter test
-dart run build_runner build --delete-conflicting-outputs   # Drift y generadores
+dart run build_runner build   # Drift y generadores
 
 # backend/
 composer install
