@@ -332,4 +332,166 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get importNothing =>
       'Con estas columnas no hay estudiantes para importar.';
+
+  @override
+  String get homeOpenQuestionBank => 'Banco de preguntas';
+
+  @override
+  String get questionBankTitle => 'Banco de preguntas';
+
+  @override
+  String get questionBankEmpty =>
+      'Todavía no tienes preguntas. Crea la primera y la podrás usar en todos tus exámenes.';
+
+  @override
+  String get questionBankNoResults =>
+      'Ninguna pregunta coincide con los filtros.';
+
+  @override
+  String get questionBankSearch => 'Buscar en las preguntas';
+
+  @override
+  String get questionBankFilterAllTypes => 'Todos los tipos';
+
+  @override
+  String get questionBankFilterCurriculum => 'Grado o área';
+
+  @override
+  String get questionBankClearFilter => 'Quitar filtro';
+
+  @override
+  String get questionNew => 'Nueva pregunta';
+
+  @override
+  String get questionEdit => 'Editar pregunta';
+
+  @override
+  String get questionDuplicate => 'Duplicar';
+
+  @override
+  String get questionDuplicated => 'Pregunta duplicada.';
+
+  @override
+  String get questionDeleteConfirm => '¿Eliminar esta pregunta del banco?';
+
+  @override
+  String get questionTypeMultipleChoice => 'Selección múltiple';
+
+  @override
+  String get questionTypeTrueFalse => 'Verdadero o falso';
+
+  @override
+  String get questionTrue => 'Verdadero';
+
+  @override
+  String get questionFalse => 'Falso';
+
+  @override
+  String get questionStem => 'Enunciado';
+
+  @override
+  String get questionStemHint =>
+      'Escribe la pregunta. Usa **negrita** o *cursiva* si lo necesitas.';
+
+  @override
+  String get questionPreview => 'Vista previa';
+
+  @override
+  String get markupBold => 'Negrita';
+
+  @override
+  String get markupItalic => 'Cursiva';
+
+  @override
+  String get markupSymbols => 'Símbolos';
+
+  @override
+  String get questionImage => 'Imagen (opcional)';
+
+  @override
+  String get questionImageGallery => 'Desde la galería';
+
+  @override
+  String get questionImageCamera => 'Tomar foto';
+
+  @override
+  String get questionImageRemove => 'Quitar imagen';
+
+  @override
+  String get questionImageError => 'No pudimos cargar la imagen.';
+
+  @override
+  String get questionOptions => 'Opciones';
+
+  @override
+  String get questionOptionsHint =>
+      'Marca la casilla de la respuesta correcta.';
+
+  @override
+  String questionOptionLabel(String letter) {
+    return 'Opción $letter';
+  }
+
+  @override
+  String get questionOptionAdd => 'Agregar opción';
+
+  @override
+  String get questionOptionRemove => 'Quitar opción';
+
+  @override
+  String get questionCorrectAnswer => 'Respuesta correcta';
+
+  @override
+  String get questionPoints => 'Puntos por defecto';
+
+  @override
+  String get questionTags => 'Currículo';
+
+  @override
+  String get questionTagAdd => 'Etiquetar con el currículo';
+
+  @override
+  String get questionTagRemove => 'Quitar etiqueta';
+
+  @override
+  String get curriculumPickerTitle => 'Elige del currículo';
+
+  @override
+  String curriculumPickerSelect(String name) {
+    return 'Elegir «$name»';
+  }
+
+  @override
+  String get curriculumPickerEmpty => 'No hay más niveles aquí.';
+
+  @override
+  String get questionErrorEmptyStem => 'Escribe el enunciado.';
+
+  @override
+  String get questionErrorTooFewOptions => 'Agrega al menos 2 opciones.';
+
+  @override
+  String get questionErrorTooManyOptions => 'Máximo 6 opciones.';
+
+  @override
+  String get questionErrorEmptyOption => 'Hay opciones vacías.';
+
+  @override
+  String get questionErrorDuplicateOption => 'Hay opciones repetidas.';
+
+  @override
+  String get questionErrorNoCorrect => 'Marca al menos una respuesta correcta.';
+
+  @override
+  String get questionErrorTrueFalse =>
+      'Elige si la respuesta es verdadero o falso.';
+
+  @override
+  String get questionErrorPoints =>
+      'Los puntos deben ser un número mayor que 0.';
+
+  @override
+  String questionPointsShort(String points) {
+    return '$points pts';
+  }
 }

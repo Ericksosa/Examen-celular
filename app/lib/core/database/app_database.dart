@@ -5,6 +5,8 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 import '../../features/curriculum/data/curriculum_tables.dart';
 import '../../features/curriculum/domain/curriculum_module_spec.dart';
 import '../../features/groups/data/groups_tables.dart';
+import '../../features/question_bank/data/question_tables.dart';
+import '../../features/question_bank/domain/question_draft.dart';
 import 'sync_columns.dart';
 
 part 'app_database.g.dart';
@@ -13,12 +15,21 @@ part 'app_database.g.dart';
 ///
 /// On web, drift loads `sqlite3.wasm` and `drift_worker.js` from the app's own
 /// `web/` folder (no CDN), so the student web build works without internet.
-@DriftDatabase(tables: [Groups, Students, CurriculumModules, CurriculumNodes])
+@DriftDatabase(
+  tables: [
+    Groups,
+    Students,
+    CurriculumModules,
+    CurriculumNodes,
+    QuestionImages,
+    Questions,
+  ],
+)
 class AppDatabase extends _$AppDatabase {
   AppDatabase([QueryExecutor? executor]) : super(executor ?? _openConnection());
 
   @override
-  int get schemaVersion => 3;
+  int get schemaVersion => 4;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -32,6 +43,10 @@ class AppDatabase extends _$AppDatabase {
       if (from < 3) {
         await m.createTable(curriculumModules);
         await m.createTable(curriculumNodes);
+      }
+      if (from < 4) {
+        await m.createTable(questionImages);
+        await m.createTable(questions);
       }
     },
     beforeOpen: (details) async {

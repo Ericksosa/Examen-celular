@@ -407,5 +407,220 @@
   "importNothing": "Con estas columnas no hay estudiantes para importar.",
   "@importNothing": {
     "description": "Aviso cuando la vista previa queda vacía."
+  },
+  "homeOpenQuestionBank": "Banco de preguntas",
+  "@homeOpenQuestionBank": {
+    "description": "Botón del inicio para abrir el banco de preguntas."
+  },
+  "questionBankTitle": "Banco de preguntas",
+  "@questionBankTitle": {
+    "description": "Título de la lista de preguntas."
+  },
+  "questionBankEmpty": "Todavía no tienes preguntas. Crea la primera y la podrás usar en todos tus exámenes.",
+  "@questionBankEmpty": {
+    "description": "Estado vacío del banco."
+  },
+  "questionBankNoResults": "Ninguna pregunta coincide con los filtros.",
+  "@questionBankNoResults": {
+    "description": "Sin resultados con los filtros."
+  },
+  "questionBankSearch": "Buscar en las preguntas",
+  "@questionBankSearch": {
+    "description": "Campo de búsqueda."
+  },
+  "questionBankFilterAllTypes": "Todos los tipos",
+  "@questionBankFilterAllTypes": {
+    "description": "Filtro sin tipo."
+  },
+  "questionBankFilterCurriculum": "Grado o área",
+  "@questionBankFilterCurriculum": {
+    "description": "Botón para filtrar por currículo."
+  },
+  "questionBankClearFilter": "Quitar filtro",
+  "@questionBankClearFilter": {
+    "description": "Acción para quitar un filtro."
+  },
+  "questionNew": "Nueva pregunta",
+  "@questionNew": {
+    "description": "Botón y título para crear una pregunta."
+  },
+  "questionEdit": "Editar pregunta",
+  "@questionEdit": {
+    "description": "Título del editor al editar."
+  },
+  "questionDuplicate": "Duplicar",
+  "@questionDuplicate": {
+    "description": "Acción para duplicar una pregunta."
+  },
+  "questionDuplicated": "Pregunta duplicada.",
+  "@questionDuplicated": {
+    "description": "Aviso tras duplicar."
+  },
+  "questionDeleteConfirm": "¿Eliminar esta pregunta del banco?",
+  "@questionDeleteConfirm": {
+    "description": "Confirmación antes de eliminar una pregunta."
+  },
+  "questionTypeMultipleChoice": "Selección múltiple",
+  "@questionTypeMultipleChoice": {
+    "description": "Tipo de pregunta."
+  },
+  "questionTypeTrueFalse": "Verdadero o falso",
+  "@questionTypeTrueFalse": {
+    "description": "Tipo de pregunta."
+  },
+  "questionTrue": "Verdadero",
+  "@questionTrue": {
+    "description": "Opción de verdadero o falso."
+  },
+  "questionFalse": "Falso",
+  "@questionFalse": {
+    "description": "Opción de verdadero o falso."
+  },
+  "questionStem": "Enunciado",
+  "@questionStem": {
+    "description": "Campo del enunciado."
+  },
+  "questionStemHint": "Escribe la pregunta. Usa **negrita** o *cursiva* si lo necesitas.",
+  "@questionStemHint": {
+    "description": "Ayuda en el campo del enunciado."
+  },
+  "questionPreview": "Vista previa",
+  "@questionPreview": {
+    "description": "Encabezado de la vista previa del texto."
+  },
+  "markupBold": "Negrita",
+  "@markupBold": {
+    "description": "Botón de formato."
+  },
+  "markupItalic": "Cursiva",
+  "@markupItalic": {
+    "description": "Botón de formato."
+  },
+  "markupSymbols": "Símbolos",
+  "@markupSymbols": {
+    "description": "Botón para abrir la paleta de símbolos."
+  },
+  "questionImage": "Imagen (opcional)",
+  "@questionImage": {
+    "description": "Encabezado de la sección de imagen."
+  },
+  "questionImageGallery": "Desde la galería",
+  "@questionImageGallery": {
+    "description": "Botón para elegir una imagen."
+  },
+  "questionImageCamera": "Tomar foto",
+  "@questionImageCamera": {
+    "description": "Botón para tomar una foto."
+  },
+  "questionImageRemove": "Quitar imagen",
+  "@questionImageRemove": {
+    "description": "Botón para quitar la imagen."
+  },
+  "questionImageError": "No pudimos cargar la imagen.",
+  "@questionImageError": {
+    "description": "Error al leer la imagen."
+  },
+  "questionOptions": "Opciones",
+  "@questionOptions": {
+    "description": "Encabezado de las opciones."
+  },
+  "questionOptionsHint": "Marca la casilla de la respuesta correcta.",
+  "@questionOptionsHint": {
+    "description": "Ayuda sobre las opciones."
+  },
+  "questionOptionLabel": "Opción {letter}",
+  "@questionOptionLabel": {
+    "description": "Etiqueta de una opción.",
+    "placeholders": {
+      "letter": {
+        "type": "String"
+      }
+    }
+  },
+  "questionOptionAdd": "Agregar opción",
+  "@questionOptionAdd": {
+    "description": "Botón para agregar una opción."
+  },
+  "questionOptionRemove": "Quitar opción",
+  "@questionOptionRemove": {
+    "description": "Botón para quitar una opción."
+  },
+  "questionCorrectAnswer": "Respuesta correcta",
+  "@questionCorrectAnswer": {
+    "description": "Encabezado o ayuda sobre la respuesta correcta."
+  },
+  "questionPoints": "Puntos por defecto",
+  "@questionPoints": {
+    "description": "Campo de puntos."
+  },
+  "questionTags": "Currículo",
+  "@questionTags": {
+    "description": "Encabezado de las etiquetas del currículo."
+  },
+  "questionTagAdd": "Etiquetar con el currículo",
+  "@questionTagAdd": {
+    "description": "Botón para agregar una etiqueta."
+  },
+  "questionTagRemove": "Quitar etiqueta",
+  "@questionTagRemove": {
+    "description": "Acción para quitar una etiqueta."
+  },
+  "curriculumPickerTitle": "Elige del currículo",
+  "@curriculumPickerTitle": {
+    "description": "Título del selector de currículo."
+  },
+  "curriculumPickerSelect": "Elegir «{name}»",
+  "@curriculumPickerSelect": {
+    "description": "Botón para elegir el nodo actual.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "curriculumPickerEmpty": "No hay más niveles aquí.",
+  "@curriculumPickerEmpty": {
+    "description": "Nodo sin hijos."
+  },
+  "questionErrorEmptyStem": "Escribe el enunciado.",
+  "@questionErrorEmptyStem": {
+    "description": "Error de validación."
+  },
+  "questionErrorTooFewOptions": "Agrega al menos 2 opciones.",
+  "@questionErrorTooFewOptions": {
+    "description": "Error de validación."
+  },
+  "questionErrorTooManyOptions": "Máximo 6 opciones.",
+  "@questionErrorTooManyOptions": {
+    "description": "Error de validación."
+  },
+  "questionErrorEmptyOption": "Hay opciones vacías.",
+  "@questionErrorEmptyOption": {
+    "description": "Error de validación."
+  },
+  "questionErrorDuplicateOption": "Hay opciones repetidas.",
+  "@questionErrorDuplicateOption": {
+    "description": "Error de validación."
+  },
+  "questionErrorNoCorrect": "Marca al menos una respuesta correcta.",
+  "@questionErrorNoCorrect": {
+    "description": "Error de validación."
+  },
+  "questionErrorTrueFalse": "Elige si la respuesta es verdadero o falso.",
+  "@questionErrorTrueFalse": {
+    "description": "Error de validación."
+  },
+  "questionErrorPoints": "Los puntos deben ser un número mayor que 0.",
+  "@questionErrorPoints": {
+    "description": "Error de validación."
+  },
+  "questionPointsShort": "{points} pts",
+  "@questionPointsShort": {
+    "description": "Puntos abreviados en la lista.",
+    "placeholders": {
+      "points": {
+        "type": "String"
+      }
+    }
   }
 }

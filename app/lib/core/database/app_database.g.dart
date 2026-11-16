@@ -1895,6 +1895,1198 @@ class CurriculumNodesCompanion extends UpdateCompanion<CurriculumNode> {
   }
 }
 
+class $QuestionImagesTable extends QuestionImages
+    with TableInfo<$QuestionImagesTable, QuestionImage> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $QuestionImagesTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    clientDefault: newId,
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+    clientDefault: DateTime.now,
+  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
+    'updatedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> updatedAt = GeneratedColumn<DateTime>(
+    'updated_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+    clientDefault: DateTime.now,
+  );
+  static const VerificationMeta _deletedAtMeta = const VerificationMeta(
+    'deletedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> deletedAt = GeneratedColumn<DateTime>(
+    'deleted_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _bytesMeta = const VerificationMeta('bytes');
+  @override
+  late final GeneratedColumn<Uint8List> bytes = GeneratedColumn<Uint8List>(
+    'bytes',
+    aliasedName,
+    false,
+    type: DriftSqlType.blob,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _mimeTypeMeta = const VerificationMeta(
+    'mimeType',
+  );
+  @override
+  late final GeneratedColumn<String> mimeType = GeneratedColumn<String>(
+    'mime_type',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    createdAt,
+    updatedAt,
+    deletedAt,
+    bytes,
+    mimeType,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'question_images';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<QuestionImage> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(
+        _updatedAtMeta,
+        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
+      );
+    }
+    if (data.containsKey('deleted_at')) {
+      context.handle(
+        _deletedAtMeta,
+        deletedAt.isAcceptableOrUnknown(data['deleted_at']!, _deletedAtMeta),
+      );
+    }
+    if (data.containsKey('bytes')) {
+      context.handle(
+        _bytesMeta,
+        bytes.isAcceptableOrUnknown(data['bytes']!, _bytesMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_bytesMeta);
+    }
+    if (data.containsKey('mime_type')) {
+      context.handle(
+        _mimeTypeMeta,
+        mimeType.isAcceptableOrUnknown(data['mime_type']!, _mimeTypeMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_mimeTypeMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  QuestionImage map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return QuestionImage(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}created_at'],
+      )!,
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}updated_at'],
+      )!,
+      deletedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}deleted_at'],
+      ),
+      bytes: attachedDatabase.typeMapping.read(
+        DriftSqlType.blob,
+        data['${effectivePrefix}bytes'],
+      )!,
+      mimeType: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}mime_type'],
+      )!,
+    );
+  }
+
+  @override
+  $QuestionImagesTable createAlias(String alias) {
+    return $QuestionImagesTable(attachedDatabase, alias);
+  }
+}
+
+class QuestionImage extends DataClass implements Insertable<QuestionImage> {
+  final String id;
+  final DateTime createdAt;
+  final DateTime updatedAt;
+  final DateTime? deletedAt;
+  final Uint8List bytes;
+  final String mimeType;
+  const QuestionImage({
+    required this.id,
+    required this.createdAt,
+    required this.updatedAt,
+    this.deletedAt,
+    required this.bytes,
+    required this.mimeType,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['created_at'] = Variable<DateTime>(createdAt);
+    map['updated_at'] = Variable<DateTime>(updatedAt);
+    if (!nullToAbsent || deletedAt != null) {
+      map['deleted_at'] = Variable<DateTime>(deletedAt);
+    }
+    map['bytes'] = Variable<Uint8List>(bytes);
+    map['mime_type'] = Variable<String>(mimeType);
+    return map;
+  }
+
+  QuestionImagesCompanion toCompanion(bool nullToAbsent) {
+    return QuestionImagesCompanion(
+      id: Value(id),
+      createdAt: Value(createdAt),
+      updatedAt: Value(updatedAt),
+      deletedAt: deletedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(deletedAt),
+      bytes: Value(bytes),
+      mimeType: Value(mimeType),
+    );
+  }
+
+  factory QuestionImage.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return QuestionImage(
+      id: serializer.fromJson<String>(json['id']),
+      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+      updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
+      deletedAt: serializer.fromJson<DateTime?>(json['deletedAt']),
+      bytes: serializer.fromJson<Uint8List>(json['bytes']),
+      mimeType: serializer.fromJson<String>(json['mimeType']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'createdAt': serializer.toJson<DateTime>(createdAt),
+      'updatedAt': serializer.toJson<DateTime>(updatedAt),
+      'deletedAt': serializer.toJson<DateTime?>(deletedAt),
+      'bytes': serializer.toJson<Uint8List>(bytes),
+      'mimeType': serializer.toJson<String>(mimeType),
+    };
+  }
+
+  QuestionImage copyWith({
+    String? id,
+    DateTime? createdAt,
+    DateTime? updatedAt,
+    Value<DateTime?> deletedAt = const Value.absent(),
+    Uint8List? bytes,
+    String? mimeType,
+  }) => QuestionImage(
+    id: id ?? this.id,
+    createdAt: createdAt ?? this.createdAt,
+    updatedAt: updatedAt ?? this.updatedAt,
+    deletedAt: deletedAt.present ? deletedAt.value : this.deletedAt,
+    bytes: bytes ?? this.bytes,
+    mimeType: mimeType ?? this.mimeType,
+  );
+  QuestionImage copyWithCompanion(QuestionImagesCompanion data) {
+    return QuestionImage(
+      id: data.id.present ? data.id.value : this.id,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+      deletedAt: data.deletedAt.present ? data.deletedAt.value : this.deletedAt,
+      bytes: data.bytes.present ? data.bytes.value : this.bytes,
+      mimeType: data.mimeType.present ? data.mimeType.value : this.mimeType,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('QuestionImage(')
+          ..write('id: $id, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('bytes: $bytes, ')
+          ..write('mimeType: $mimeType')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    createdAt,
+    updatedAt,
+    deletedAt,
+    $driftBlobEquality.hash(bytes),
+    mimeType,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is QuestionImage &&
+          other.id == this.id &&
+          other.createdAt == this.createdAt &&
+          other.updatedAt == this.updatedAt &&
+          other.deletedAt == this.deletedAt &&
+          $driftBlobEquality.equals(other.bytes, this.bytes) &&
+          other.mimeType == this.mimeType);
+}
+
+class QuestionImagesCompanion extends UpdateCompanion<QuestionImage> {
+  final Value<String> id;
+  final Value<DateTime> createdAt;
+  final Value<DateTime> updatedAt;
+  final Value<DateTime?> deletedAt;
+  final Value<Uint8List> bytes;
+  final Value<String> mimeType;
+  final Value<int> rowid;
+  const QuestionImagesCompanion({
+    this.id = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.deletedAt = const Value.absent(),
+    this.bytes = const Value.absent(),
+    this.mimeType = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  QuestionImagesCompanion.insert({
+    this.id = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.deletedAt = const Value.absent(),
+    required Uint8List bytes,
+    required String mimeType,
+    this.rowid = const Value.absent(),
+  }) : bytes = Value(bytes),
+       mimeType = Value(mimeType);
+  static Insertable<QuestionImage> custom({
+    Expression<String>? id,
+    Expression<DateTime>? createdAt,
+    Expression<DateTime>? updatedAt,
+    Expression<DateTime>? deletedAt,
+    Expression<Uint8List>? bytes,
+    Expression<String>? mimeType,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (createdAt != null) 'created_at': createdAt,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (deletedAt != null) 'deleted_at': deletedAt,
+      if (bytes != null) 'bytes': bytes,
+      if (mimeType != null) 'mime_type': mimeType,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  QuestionImagesCompanion copyWith({
+    Value<String>? id,
+    Value<DateTime>? createdAt,
+    Value<DateTime>? updatedAt,
+    Value<DateTime?>? deletedAt,
+    Value<Uint8List>? bytes,
+    Value<String>? mimeType,
+    Value<int>? rowid,
+  }) {
+    return QuestionImagesCompanion(
+      id: id ?? this.id,
+      createdAt: createdAt ?? this.createdAt,
+      updatedAt: updatedAt ?? this.updatedAt,
+      deletedAt: deletedAt ?? this.deletedAt,
+      bytes: bytes ?? this.bytes,
+      mimeType: mimeType ?? this.mimeType,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<DateTime>(createdAt.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<DateTime>(updatedAt.value);
+    }
+    if (deletedAt.present) {
+      map['deleted_at'] = Variable<DateTime>(deletedAt.value);
+    }
+    if (bytes.present) {
+      map['bytes'] = Variable<Uint8List>(bytes.value);
+    }
+    if (mimeType.present) {
+      map['mime_type'] = Variable<String>(mimeType.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('QuestionImagesCompanion(')
+          ..write('id: $id, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('bytes: $bytes, ')
+          ..write('mimeType: $mimeType, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $QuestionsTable extends Questions
+    with TableInfo<$QuestionsTable, Question> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $QuestionsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    clientDefault: newId,
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+    clientDefault: DateTime.now,
+  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
+    'updatedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> updatedAt = GeneratedColumn<DateTime>(
+    'updated_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+    clientDefault: DateTime.now,
+  );
+  static const VerificationMeta _deletedAtMeta = const VerificationMeta(
+    'deletedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> deletedAt = GeneratedColumn<DateTime>(
+    'deleted_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _authorIdMeta = const VerificationMeta(
+    'authorId',
+  );
+  @override
+  late final GeneratedColumn<String> authorId = GeneratedColumn<String>(
+    'author_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(''),
+  );
+  @override
+  late final GeneratedColumnWithTypeConverter<QuestionType, String> type =
+      GeneratedColumn<String>(
+        'type',
+        aliasedName,
+        false,
+        type: DriftSqlType.string,
+        requiredDuringInsert: true,
+      ).withConverter<QuestionType>($QuestionsTable.$convertertype);
+  static const VerificationMeta _stemMeta = const VerificationMeta('stem');
+  @override
+  late final GeneratedColumn<String> stem = GeneratedColumn<String>(
+    'stem',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _optionsMeta = const VerificationMeta(
+    'options',
+  );
+  @override
+  late final GeneratedColumn<String> options = GeneratedColumn<String>(
+    'options',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _correctOptionIdsMeta = const VerificationMeta(
+    'correctOptionIds',
+  );
+  @override
+  late final GeneratedColumn<String> correctOptionIds = GeneratedColumn<String>(
+    'correct_option_ids',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _defaultPointsMeta = const VerificationMeta(
+    'defaultPoints',
+  );
+  @override
+  late final GeneratedColumn<double> defaultPoints = GeneratedColumn<double>(
+    'default_points',
+    aliasedName,
+    false,
+    type: DriftSqlType.double,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(1),
+  );
+  static const VerificationMeta _curriculumNodeIdsMeta = const VerificationMeta(
+    'curriculumNodeIds',
+  );
+  @override
+  late final GeneratedColumn<String> curriculumNodeIds =
+      GeneratedColumn<String>(
+        'curriculum_node_ids',
+        aliasedName,
+        false,
+        type: DriftSqlType.string,
+        requiredDuringInsert: false,
+        defaultValue: const Constant('[]'),
+      );
+  static const VerificationMeta _imageIdMeta = const VerificationMeta(
+    'imageId',
+  );
+  @override
+  late final GeneratedColumn<String> imageId = GeneratedColumn<String>(
+    'image_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES question_images (id)',
+    ),
+  );
+  @override
+  late final GeneratedColumnWithTypeConverter<QuestionVisibility, String>
+  visibility = GeneratedColumn<String>(
+    'visibility',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: Constant(QuestionVisibility.private.name),
+  ).withConverter<QuestionVisibility>($QuestionsTable.$convertervisibility);
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    createdAt,
+    updatedAt,
+    deletedAt,
+    authorId,
+    type,
+    stem,
+    options,
+    correctOptionIds,
+    defaultPoints,
+    curriculumNodeIds,
+    imageId,
+    visibility,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'questions';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<Question> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(
+        _updatedAtMeta,
+        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
+      );
+    }
+    if (data.containsKey('deleted_at')) {
+      context.handle(
+        _deletedAtMeta,
+        deletedAt.isAcceptableOrUnknown(data['deleted_at']!, _deletedAtMeta),
+      );
+    }
+    if (data.containsKey('author_id')) {
+      context.handle(
+        _authorIdMeta,
+        authorId.isAcceptableOrUnknown(data['author_id']!, _authorIdMeta),
+      );
+    }
+    if (data.containsKey('stem')) {
+      context.handle(
+        _stemMeta,
+        stem.isAcceptableOrUnknown(data['stem']!, _stemMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_stemMeta);
+    }
+    if (data.containsKey('options')) {
+      context.handle(
+        _optionsMeta,
+        options.isAcceptableOrUnknown(data['options']!, _optionsMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_optionsMeta);
+    }
+    if (data.containsKey('correct_option_ids')) {
+      context.handle(
+        _correctOptionIdsMeta,
+        correctOptionIds.isAcceptableOrUnknown(
+          data['correct_option_ids']!,
+          _correctOptionIdsMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_correctOptionIdsMeta);
+    }
+    if (data.containsKey('default_points')) {
+      context.handle(
+        _defaultPointsMeta,
+        defaultPoints.isAcceptableOrUnknown(
+          data['default_points']!,
+          _defaultPointsMeta,
+        ),
+      );
+    }
+    if (data.containsKey('curriculum_node_ids')) {
+      context.handle(
+        _curriculumNodeIdsMeta,
+        curriculumNodeIds.isAcceptableOrUnknown(
+          data['curriculum_node_ids']!,
+          _curriculumNodeIdsMeta,
+        ),
+      );
+    }
+    if (data.containsKey('image_id')) {
+      context.handle(
+        _imageIdMeta,
+        imageId.isAcceptableOrUnknown(data['image_id']!, _imageIdMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  Question map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return Question(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}created_at'],
+      )!,
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}updated_at'],
+      )!,
+      deletedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}deleted_at'],
+      ),
+      authorId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}author_id'],
+      )!,
+      type: $QuestionsTable.$convertertype.fromSql(
+        attachedDatabase.typeMapping.read(
+          DriftSqlType.string,
+          data['${effectivePrefix}type'],
+        )!,
+      ),
+      stem: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}stem'],
+      )!,
+      options: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}options'],
+      )!,
+      correctOptionIds: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}correct_option_ids'],
+      )!,
+      defaultPoints: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}default_points'],
+      )!,
+      curriculumNodeIds: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}curriculum_node_ids'],
+      )!,
+      imageId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}image_id'],
+      ),
+      visibility: $QuestionsTable.$convertervisibility.fromSql(
+        attachedDatabase.typeMapping.read(
+          DriftSqlType.string,
+          data['${effectivePrefix}visibility'],
+        )!,
+      ),
+    );
+  }
+
+  @override
+  $QuestionsTable createAlias(String alias) {
+    return $QuestionsTable(attachedDatabase, alias);
+  }
+
+  static JsonTypeConverter2<QuestionType, String, String> $convertertype =
+      const EnumNameConverter<QuestionType>(QuestionType.values);
+  static JsonTypeConverter2<QuestionVisibility, String, String>
+  $convertervisibility = const EnumNameConverter<QuestionVisibility>(
+    QuestionVisibility.values,
+  );
+}
+
+class Question extends DataClass implements Insertable<Question> {
+  final String id;
+  final DateTime createdAt;
+  final DateTime updatedAt;
+  final DateTime? deletedAt;
+
+  /// Teacher account id; empty while there is no account (set by the sync,
+  /// task 1.12).
+  final String authorId;
+  final QuestionType type;
+
+  /// Markup text (see `Markup`).
+  final String stem;
+
+  /// JSON list of `{id, text}` (see `QuestionOption`).
+  final String options;
+
+  /// JSON list of option ids.
+  final String correctOptionIds;
+  final double defaultPoints;
+
+  /// JSON list of curriculum node ids (VISION §9 `curriculum_node_ids`).
+  final String curriculumNodeIds;
+  final String? imageId;
+  final QuestionVisibility visibility;
+  const Question({
+    required this.id,
+    required this.createdAt,
+    required this.updatedAt,
+    this.deletedAt,
+    required this.authorId,
+    required this.type,
+    required this.stem,
+    required this.options,
+    required this.correctOptionIds,
+    required this.defaultPoints,
+    required this.curriculumNodeIds,
+    this.imageId,
+    required this.visibility,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['created_at'] = Variable<DateTime>(createdAt);
+    map['updated_at'] = Variable<DateTime>(updatedAt);
+    if (!nullToAbsent || deletedAt != null) {
+      map['deleted_at'] = Variable<DateTime>(deletedAt);
+    }
+    map['author_id'] = Variable<String>(authorId);
+    {
+      map['type'] = Variable<String>(
+        $QuestionsTable.$convertertype.toSql(type),
+      );
+    }
+    map['stem'] = Variable<String>(stem);
+    map['options'] = Variable<String>(options);
+    map['correct_option_ids'] = Variable<String>(correctOptionIds);
+    map['default_points'] = Variable<double>(defaultPoints);
+    map['curriculum_node_ids'] = Variable<String>(curriculumNodeIds);
+    if (!nullToAbsent || imageId != null) {
+      map['image_id'] = Variable<String>(imageId);
+    }
+    {
+      map['visibility'] = Variable<String>(
+        $QuestionsTable.$convertervisibility.toSql(visibility),
+      );
+    }
+    return map;
+  }
+
+  QuestionsCompanion toCompanion(bool nullToAbsent) {
+    return QuestionsCompanion(
+      id: Value(id),
+      createdAt: Value(createdAt),
+      updatedAt: Value(updatedAt),
+      deletedAt: deletedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(deletedAt),
+      authorId: Value(authorId),
+      type: Value(type),
+      stem: Value(stem),
+      options: Value(options),
+      correctOptionIds: Value(correctOptionIds),
+      defaultPoints: Value(defaultPoints),
+      curriculumNodeIds: Value(curriculumNodeIds),
+      imageId: imageId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(imageId),
+      visibility: Value(visibility),
+    );
+  }
+
+  factory Question.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return Question(
+      id: serializer.fromJson<String>(json['id']),
+      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+      updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
+      deletedAt: serializer.fromJson<DateTime?>(json['deletedAt']),
+      authorId: serializer.fromJson<String>(json['authorId']),
+      type: $QuestionsTable.$convertertype.fromJson(
+        serializer.fromJson<String>(json['type']),
+      ),
+      stem: serializer.fromJson<String>(json['stem']),
+      options: serializer.fromJson<String>(json['options']),
+      correctOptionIds: serializer.fromJson<String>(json['correctOptionIds']),
+      defaultPoints: serializer.fromJson<double>(json['defaultPoints']),
+      curriculumNodeIds: serializer.fromJson<String>(json['curriculumNodeIds']),
+      imageId: serializer.fromJson<String?>(json['imageId']),
+      visibility: $QuestionsTable.$convertervisibility.fromJson(
+        serializer.fromJson<String>(json['visibility']),
+      ),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'createdAt': serializer.toJson<DateTime>(createdAt),
+      'updatedAt': serializer.toJson<DateTime>(updatedAt),
+      'deletedAt': serializer.toJson<DateTime?>(deletedAt),
+      'authorId': serializer.toJson<String>(authorId),
+      'type': serializer.toJson<String>(
+        $QuestionsTable.$convertertype.toJson(type),
+      ),
+      'stem': serializer.toJson<String>(stem),
+      'options': serializer.toJson<String>(options),
+      'correctOptionIds': serializer.toJson<String>(correctOptionIds),
+      'defaultPoints': serializer.toJson<double>(defaultPoints),
+      'curriculumNodeIds': serializer.toJson<String>(curriculumNodeIds),
+      'imageId': serializer.toJson<String?>(imageId),
+      'visibility': serializer.toJson<String>(
+        $QuestionsTable.$convertervisibility.toJson(visibility),
+      ),
+    };
+  }
+
+  Question copyWith({
+    String? id,
+    DateTime? createdAt,
+    DateTime? updatedAt,
+    Value<DateTime?> deletedAt = const Value.absent(),
+    String? authorId,
+    QuestionType? type,
+    String? stem,
+    String? options,
+    String? correctOptionIds,
+    double? defaultPoints,
+    String? curriculumNodeIds,
+    Value<String?> imageId = const Value.absent(),
+    QuestionVisibility? visibility,
+  }) => Question(
+    id: id ?? this.id,
+    createdAt: createdAt ?? this.createdAt,
+    updatedAt: updatedAt ?? this.updatedAt,
+    deletedAt: deletedAt.present ? deletedAt.value : this.deletedAt,
+    authorId: authorId ?? this.authorId,
+    type: type ?? this.type,
+    stem: stem ?? this.stem,
+    options: options ?? this.options,
+    correctOptionIds: correctOptionIds ?? this.correctOptionIds,
+    defaultPoints: defaultPoints ?? this.defaultPoints,
+    curriculumNodeIds: curriculumNodeIds ?? this.curriculumNodeIds,
+    imageId: imageId.present ? imageId.value : this.imageId,
+    visibility: visibility ?? this.visibility,
+  );
+  Question copyWithCompanion(QuestionsCompanion data) {
+    return Question(
+      id: data.id.present ? data.id.value : this.id,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+      deletedAt: data.deletedAt.present ? data.deletedAt.value : this.deletedAt,
+      authorId: data.authorId.present ? data.authorId.value : this.authorId,
+      type: data.type.present ? data.type.value : this.type,
+      stem: data.stem.present ? data.stem.value : this.stem,
+      options: data.options.present ? data.options.value : this.options,
+      correctOptionIds: data.correctOptionIds.present
+          ? data.correctOptionIds.value
+          : this.correctOptionIds,
+      defaultPoints: data.defaultPoints.present
+          ? data.defaultPoints.value
+          : this.defaultPoints,
+      curriculumNodeIds: data.curriculumNodeIds.present
+          ? data.curriculumNodeIds.value
+          : this.curriculumNodeIds,
+      imageId: data.imageId.present ? data.imageId.value : this.imageId,
+      visibility: data.visibility.present
+          ? data.visibility.value
+          : this.visibility,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('Question(')
+          ..write('id: $id, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('authorId: $authorId, ')
+          ..write('type: $type, ')
+          ..write('stem: $stem, ')
+          ..write('options: $options, ')
+          ..write('correctOptionIds: $correctOptionIds, ')
+          ..write('defaultPoints: $defaultPoints, ')
+          ..write('curriculumNodeIds: $curriculumNodeIds, ')
+          ..write('imageId: $imageId, ')
+          ..write('visibility: $visibility')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    createdAt,
+    updatedAt,
+    deletedAt,
+    authorId,
+    type,
+    stem,
+    options,
+    correctOptionIds,
+    defaultPoints,
+    curriculumNodeIds,
+    imageId,
+    visibility,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is Question &&
+          other.id == this.id &&
+          other.createdAt == this.createdAt &&
+          other.updatedAt == this.updatedAt &&
+          other.deletedAt == this.deletedAt &&
+          other.authorId == this.authorId &&
+          other.type == this.type &&
+          other.stem == this.stem &&
+          other.options == this.options &&
+          other.correctOptionIds == this.correctOptionIds &&
+          other.defaultPoints == this.defaultPoints &&
+          other.curriculumNodeIds == this.curriculumNodeIds &&
+          other.imageId == this.imageId &&
+          other.visibility == this.visibility);
+}
+
+class QuestionsCompanion extends UpdateCompanion<Question> {
+  final Value<String> id;
+  final Value<DateTime> createdAt;
+  final Value<DateTime> updatedAt;
+  final Value<DateTime?> deletedAt;
+  final Value<String> authorId;
+  final Value<QuestionType> type;
+  final Value<String> stem;
+  final Value<String> options;
+  final Value<String> correctOptionIds;
+  final Value<double> defaultPoints;
+  final Value<String> curriculumNodeIds;
+  final Value<String?> imageId;
+  final Value<QuestionVisibility> visibility;
+  final Value<int> rowid;
+  const QuestionsCompanion({
+    this.id = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.deletedAt = const Value.absent(),
+    this.authorId = const Value.absent(),
+    this.type = const Value.absent(),
+    this.stem = const Value.absent(),
+    this.options = const Value.absent(),
+    this.correctOptionIds = const Value.absent(),
+    this.defaultPoints = const Value.absent(),
+    this.curriculumNodeIds = const Value.absent(),
+    this.imageId = const Value.absent(),
+    this.visibility = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  QuestionsCompanion.insert({
+    this.id = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.deletedAt = const Value.absent(),
+    this.authorId = const Value.absent(),
+    required QuestionType type,
+    required String stem,
+    required String options,
+    required String correctOptionIds,
+    this.defaultPoints = const Value.absent(),
+    this.curriculumNodeIds = const Value.absent(),
+    this.imageId = const Value.absent(),
+    this.visibility = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : type = Value(type),
+       stem = Value(stem),
+       options = Value(options),
+       correctOptionIds = Value(correctOptionIds);
+  static Insertable<Question> custom({
+    Expression<String>? id,
+    Expression<DateTime>? createdAt,
+    Expression<DateTime>? updatedAt,
+    Expression<DateTime>? deletedAt,
+    Expression<String>? authorId,
+    Expression<String>? type,
+    Expression<String>? stem,
+    Expression<String>? options,
+    Expression<String>? correctOptionIds,
+    Expression<double>? defaultPoints,
+    Expression<String>? curriculumNodeIds,
+    Expression<String>? imageId,
+    Expression<String>? visibility,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (createdAt != null) 'created_at': createdAt,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (deletedAt != null) 'deleted_at': deletedAt,
+      if (authorId != null) 'author_id': authorId,
+      if (type != null) 'type': type,
+      if (stem != null) 'stem': stem,
+      if (options != null) 'options': options,
+      if (correctOptionIds != null) 'correct_option_ids': correctOptionIds,
+      if (defaultPoints != null) 'default_points': defaultPoints,
+      if (curriculumNodeIds != null) 'curriculum_node_ids': curriculumNodeIds,
+      if (imageId != null) 'image_id': imageId,
+      if (visibility != null) 'visibility': visibility,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  QuestionsCompanion copyWith({
+    Value<String>? id,
+    Value<DateTime>? createdAt,
+    Value<DateTime>? updatedAt,
+    Value<DateTime?>? deletedAt,
+    Value<String>? authorId,
+    Value<QuestionType>? type,
+    Value<String>? stem,
+    Value<String>? options,
+    Value<String>? correctOptionIds,
+    Value<double>? defaultPoints,
+    Value<String>? curriculumNodeIds,
+    Value<String?>? imageId,
+    Value<QuestionVisibility>? visibility,
+    Value<int>? rowid,
+  }) {
+    return QuestionsCompanion(
+      id: id ?? this.id,
+      createdAt: createdAt ?? this.createdAt,
+      updatedAt: updatedAt ?? this.updatedAt,
+      deletedAt: deletedAt ?? this.deletedAt,
+      authorId: authorId ?? this.authorId,
+      type: type ?? this.type,
+      stem: stem ?? this.stem,
+      options: options ?? this.options,
+      correctOptionIds: correctOptionIds ?? this.correctOptionIds,
+      defaultPoints: defaultPoints ?? this.defaultPoints,
+      curriculumNodeIds: curriculumNodeIds ?? this.curriculumNodeIds,
+      imageId: imageId ?? this.imageId,
+      visibility: visibility ?? this.visibility,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<DateTime>(createdAt.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<DateTime>(updatedAt.value);
+    }
+    if (deletedAt.present) {
+      map['deleted_at'] = Variable<DateTime>(deletedAt.value);
+    }
+    if (authorId.present) {
+      map['author_id'] = Variable<String>(authorId.value);
+    }
+    if (type.present) {
+      map['type'] = Variable<String>(
+        $QuestionsTable.$convertertype.toSql(type.value),
+      );
+    }
+    if (stem.present) {
+      map['stem'] = Variable<String>(stem.value);
+    }
+    if (options.present) {
+      map['options'] = Variable<String>(options.value);
+    }
+    if (correctOptionIds.present) {
+      map['correct_option_ids'] = Variable<String>(correctOptionIds.value);
+    }
+    if (defaultPoints.present) {
+      map['default_points'] = Variable<double>(defaultPoints.value);
+    }
+    if (curriculumNodeIds.present) {
+      map['curriculum_node_ids'] = Variable<String>(curriculumNodeIds.value);
+    }
+    if (imageId.present) {
+      map['image_id'] = Variable<String>(imageId.value);
+    }
+    if (visibility.present) {
+      map['visibility'] = Variable<String>(
+        $QuestionsTable.$convertervisibility.toSql(visibility.value),
+      );
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('QuestionsCompanion(')
+          ..write('id: $id, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('authorId: $authorId, ')
+          ..write('type: $type, ')
+          ..write('stem: $stem, ')
+          ..write('options: $options, ')
+          ..write('correctOptionIds: $correctOptionIds, ')
+          ..write('defaultPoints: $defaultPoints, ')
+          ..write('curriculumNodeIds: $curriculumNodeIds, ')
+          ..write('imageId: $imageId, ')
+          ..write('visibility: $visibility, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -1905,6 +3097,8 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $CurriculumNodesTable curriculumNodes = $CurriculumNodesTable(
     this,
   );
+  late final $QuestionImagesTable questionImages = $QuestionImagesTable(this);
+  late final $QuestionsTable questions = $QuestionsTable(this);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -1914,6 +3108,8 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     students,
     curriculumModules,
     curriculumNodes,
+    questionImages,
+    questions,
   ];
   @override
   DriftDatabaseOptions get options =>
@@ -3362,6 +4558,813 @@ typedef $$CurriculumNodesTableProcessedTableManager =
       CurriculumNode,
       PrefetchHooks Function({bool moduleId})
     >;
+typedef $$QuestionImagesTableCreateCompanionBuilder =
+    QuestionImagesCompanion Function({
+      Value<String> id,
+      Value<DateTime> createdAt,
+      Value<DateTime> updatedAt,
+      Value<DateTime?> deletedAt,
+      required Uint8List bytes,
+      required String mimeType,
+      Value<int> rowid,
+    });
+typedef $$QuestionImagesTableUpdateCompanionBuilder =
+    QuestionImagesCompanion Function({
+      Value<String> id,
+      Value<DateTime> createdAt,
+      Value<DateTime> updatedAt,
+      Value<DateTime?> deletedAt,
+      Value<Uint8List> bytes,
+      Value<String> mimeType,
+      Value<int> rowid,
+    });
+
+final class $$QuestionImagesTableReferences
+    extends BaseReferences<_$AppDatabase, $QuestionImagesTable, QuestionImage> {
+  $$QuestionImagesTableReferences(
+    super.$_db,
+    super.$_table,
+    super.$_typedResult,
+  );
+
+  static MultiTypedResultKey<$QuestionsTable, List<Question>>
+  _questionsRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
+    db.questions,
+    aliasName: 'question_images__id__questions__image_id',
+  );
+
+  $$QuestionsTableProcessedTableManager get questionsRefs {
+    final manager = $$QuestionsTableTableManager(
+      $_db,
+      $_db.questions,
+    ).filter((f) => f.imageId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(_questionsRefsTable($_db));
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+}
+
+class $$QuestionImagesTableFilterComposer
+    extends Composer<_$AppDatabase, $QuestionImagesTable> {
+  $$QuestionImagesTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get deletedAt => $composableBuilder(
+    column: $table.deletedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<Uint8List> get bytes => $composableBuilder(
+    column: $table.bytes,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get mimeType => $composableBuilder(
+    column: $table.mimeType,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  Expression<bool> questionsRefs(
+    Expression<bool> Function($$QuestionsTableFilterComposer f) f,
+  ) {
+    final $$QuestionsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.questions,
+      getReferencedColumn: (t) => t.imageId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$QuestionsTableFilterComposer(
+            $db: $db,
+            $table: $db.questions,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+}
+
+class $$QuestionImagesTableOrderingComposer
+    extends Composer<_$AppDatabase, $QuestionImagesTable> {
+  $$QuestionImagesTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get deletedAt => $composableBuilder(
+    column: $table.deletedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<Uint8List> get bytes => $composableBuilder(
+    column: $table.bytes,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get mimeType => $composableBuilder(
+    column: $table.mimeType,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$QuestionImagesTableAnnotationComposer
+    extends Composer<_$AppDatabase, $QuestionImagesTable> {
+  $$QuestionImagesTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get deletedAt =>
+      $composableBuilder(column: $table.deletedAt, builder: (column) => column);
+
+  GeneratedColumn<Uint8List> get bytes =>
+      $composableBuilder(column: $table.bytes, builder: (column) => column);
+
+  GeneratedColumn<String> get mimeType =>
+      $composableBuilder(column: $table.mimeType, builder: (column) => column);
+
+  Expression<T> questionsRefs<T extends Object>(
+    Expression<T> Function($$QuestionsTableAnnotationComposer a) f,
+  ) {
+    final $$QuestionsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.questions,
+      getReferencedColumn: (t) => t.imageId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$QuestionsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.questions,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+}
+
+class $$QuestionImagesTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $QuestionImagesTable,
+          QuestionImage,
+          $$QuestionImagesTableFilterComposer,
+          $$QuestionImagesTableOrderingComposer,
+          $$QuestionImagesTableAnnotationComposer,
+          $$QuestionImagesTableCreateCompanionBuilder,
+          $$QuestionImagesTableUpdateCompanionBuilder,
+          (QuestionImage, $$QuestionImagesTableReferences),
+          QuestionImage,
+          PrefetchHooks Function({bool questionsRefs})
+        > {
+  $$QuestionImagesTableTableManager(
+    _$AppDatabase db,
+    $QuestionImagesTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$QuestionImagesTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$QuestionImagesTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$QuestionImagesTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<DateTime> updatedAt = const Value.absent(),
+                Value<DateTime?> deletedAt = const Value.absent(),
+                Value<Uint8List> bytes = const Value.absent(),
+                Value<String> mimeType = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => QuestionImagesCompanion(
+                id: id,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                deletedAt: deletedAt,
+                bytes: bytes,
+                mimeType: mimeType,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<DateTime> updatedAt = const Value.absent(),
+                Value<DateTime?> deletedAt = const Value.absent(),
+                required Uint8List bytes,
+                required String mimeType,
+                Value<int> rowid = const Value.absent(),
+              }) => QuestionImagesCompanion.insert(
+                id: id,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                deletedAt: deletedAt,
+                bytes: bytes,
+                mimeType: mimeType,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$QuestionImagesTable, QuestionImage>(table),
+                  $$QuestionImagesTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: ({questionsRefs = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [if (questionsRefs) db.questions],
+              addJoins: null,
+              getPrefetchedDataCallback: (items) async {
+                return [
+                  if (questionsRefs)
+                    await $_getPrefetchedDataByColumns<
+                      QuestionImage,
+                      $QuestionImagesTable,
+                      Question,
+                      $QuestionsTable
+                    >(
+                      currentTable: table,
+                      referencedTable: $$QuestionImagesTableReferences
+                          ._questionsRefsTable(db),
+                      managerFromTypedResult: (p0) =>
+                          $$QuestionImagesTableReferences(
+                            db,
+                            table,
+                            p0,
+                          ).questionsRefs,
+                      currentColumn: 'id',
+                      referencedColumn: 'image_id',
+                      typedResults: items,
+                    ),
+                ];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$QuestionImagesTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $QuestionImagesTable,
+      QuestionImage,
+      $$QuestionImagesTableFilterComposer,
+      $$QuestionImagesTableOrderingComposer,
+      $$QuestionImagesTableAnnotationComposer,
+      $$QuestionImagesTableCreateCompanionBuilder,
+      $$QuestionImagesTableUpdateCompanionBuilder,
+      (QuestionImage, $$QuestionImagesTableReferences),
+      QuestionImage,
+      PrefetchHooks Function({bool questionsRefs})
+    >;
+typedef $$QuestionsTableCreateCompanionBuilder =
+    QuestionsCompanion Function({
+      Value<String> id,
+      Value<DateTime> createdAt,
+      Value<DateTime> updatedAt,
+      Value<DateTime?> deletedAt,
+      Value<String> authorId,
+      required QuestionType type,
+      required String stem,
+      required String options,
+      required String correctOptionIds,
+      Value<double> defaultPoints,
+      Value<String> curriculumNodeIds,
+      Value<String?> imageId,
+      Value<QuestionVisibility> visibility,
+      Value<int> rowid,
+    });
+typedef $$QuestionsTableUpdateCompanionBuilder =
+    QuestionsCompanion Function({
+      Value<String> id,
+      Value<DateTime> createdAt,
+      Value<DateTime> updatedAt,
+      Value<DateTime?> deletedAt,
+      Value<String> authorId,
+      Value<QuestionType> type,
+      Value<String> stem,
+      Value<String> options,
+      Value<String> correctOptionIds,
+      Value<double> defaultPoints,
+      Value<String> curriculumNodeIds,
+      Value<String?> imageId,
+      Value<QuestionVisibility> visibility,
+      Value<int> rowid,
+    });
+
+final class $$QuestionsTableReferences
+    extends BaseReferences<_$AppDatabase, $QuestionsTable, Question> {
+  $$QuestionsTableReferences(super.$_db, super.$_table, super.$_typedResult);
+
+  static $QuestionImagesTable _imageIdTable(_$AppDatabase db) =>
+      db.questionImages.createAlias('questions__image_id__question_images__id');
+
+  $$QuestionImagesTableProcessedTableManager? get imageId {
+    final $_column = $_itemColumn<String>('image_id');
+    if ($_column == null) return null;
+    final manager = $$QuestionImagesTableTableManager(
+      $_db,
+      $_db.questionImages,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_imageIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+}
+
+class $$QuestionsTableFilterComposer
+    extends Composer<_$AppDatabase, $QuestionsTable> {
+  $$QuestionsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get deletedAt => $composableBuilder(
+    column: $table.deletedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get authorId => $composableBuilder(
+    column: $table.authorId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnWithTypeConverterFilters<QuestionType, QuestionType, String> get type =>
+      $composableBuilder(
+        column: $table.type,
+        builder: (column) => ColumnWithTypeConverterFilters(column),
+      );
+
+  ColumnFilters<String> get stem => $composableBuilder(
+    column: $table.stem,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get options => $composableBuilder(
+    column: $table.options,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get correctOptionIds => $composableBuilder(
+    column: $table.correctOptionIds,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get defaultPoints => $composableBuilder(
+    column: $table.defaultPoints,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get curriculumNodeIds => $composableBuilder(
+    column: $table.curriculumNodeIds,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnWithTypeConverterFilters<QuestionVisibility, QuestionVisibility, String>
+  get visibility => $composableBuilder(
+    column: $table.visibility,
+    builder: (column) => ColumnWithTypeConverterFilters(column),
+  );
+
+  $$QuestionImagesTableFilterComposer get imageId {
+    final $$QuestionImagesTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.imageId,
+      referencedTable: $db.questionImages,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$QuestionImagesTableFilterComposer(
+            $db: $db,
+            $table: $db.questionImages,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$QuestionsTableOrderingComposer
+    extends Composer<_$AppDatabase, $QuestionsTable> {
+  $$QuestionsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get deletedAt => $composableBuilder(
+    column: $table.deletedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get authorId => $composableBuilder(
+    column: $table.authorId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get type => $composableBuilder(
+    column: $table.type,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get stem => $composableBuilder(
+    column: $table.stem,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get options => $composableBuilder(
+    column: $table.options,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get correctOptionIds => $composableBuilder(
+    column: $table.correctOptionIds,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get defaultPoints => $composableBuilder(
+    column: $table.defaultPoints,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get curriculumNodeIds => $composableBuilder(
+    column: $table.curriculumNodeIds,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get visibility => $composableBuilder(
+    column: $table.visibility,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$QuestionImagesTableOrderingComposer get imageId {
+    final $$QuestionImagesTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.imageId,
+      referencedTable: $db.questionImages,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$QuestionImagesTableOrderingComposer(
+            $db: $db,
+            $table: $db.questionImages,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$QuestionsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $QuestionsTable> {
+  $$QuestionsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get deletedAt =>
+      $composableBuilder(column: $table.deletedAt, builder: (column) => column);
+
+  GeneratedColumn<String> get authorId =>
+      $composableBuilder(column: $table.authorId, builder: (column) => column);
+
+  GeneratedColumnWithTypeConverter<QuestionType, String> get type =>
+      $composableBuilder(column: $table.type, builder: (column) => column);
+
+  GeneratedColumn<String> get stem =>
+      $composableBuilder(column: $table.stem, builder: (column) => column);
+
+  GeneratedColumn<String> get options =>
+      $composableBuilder(column: $table.options, builder: (column) => column);
+
+  GeneratedColumn<String> get correctOptionIds => $composableBuilder(
+    column: $table.correctOptionIds,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<double> get defaultPoints => $composableBuilder(
+    column: $table.defaultPoints,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get curriculumNodeIds => $composableBuilder(
+    column: $table.curriculumNodeIds,
+    builder: (column) => column,
+  );
+
+  GeneratedColumnWithTypeConverter<QuestionVisibility, String> get visibility =>
+      $composableBuilder(
+        column: $table.visibility,
+        builder: (column) => column,
+      );
+
+  $$QuestionImagesTableAnnotationComposer get imageId {
+    final $$QuestionImagesTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.imageId,
+      referencedTable: $db.questionImages,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$QuestionImagesTableAnnotationComposer(
+            $db: $db,
+            $table: $db.questionImages,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$QuestionsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $QuestionsTable,
+          Question,
+          $$QuestionsTableFilterComposer,
+          $$QuestionsTableOrderingComposer,
+          $$QuestionsTableAnnotationComposer,
+          $$QuestionsTableCreateCompanionBuilder,
+          $$QuestionsTableUpdateCompanionBuilder,
+          (Question, $$QuestionsTableReferences),
+          Question,
+          PrefetchHooks Function({bool imageId})
+        > {
+  $$QuestionsTableTableManager(_$AppDatabase db, $QuestionsTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$QuestionsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$QuestionsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$QuestionsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<DateTime> updatedAt = const Value.absent(),
+                Value<DateTime?> deletedAt = const Value.absent(),
+                Value<String> authorId = const Value.absent(),
+                Value<QuestionType> type = const Value.absent(),
+                Value<String> stem = const Value.absent(),
+                Value<String> options = const Value.absent(),
+                Value<String> correctOptionIds = const Value.absent(),
+                Value<double> defaultPoints = const Value.absent(),
+                Value<String> curriculumNodeIds = const Value.absent(),
+                Value<String?> imageId = const Value.absent(),
+                Value<QuestionVisibility> visibility = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => QuestionsCompanion(
+                id: id,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                deletedAt: deletedAt,
+                authorId: authorId,
+                type: type,
+                stem: stem,
+                options: options,
+                correctOptionIds: correctOptionIds,
+                defaultPoints: defaultPoints,
+                curriculumNodeIds: curriculumNodeIds,
+                imageId: imageId,
+                visibility: visibility,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<DateTime> updatedAt = const Value.absent(),
+                Value<DateTime?> deletedAt = const Value.absent(),
+                Value<String> authorId = const Value.absent(),
+                required QuestionType type,
+                required String stem,
+                required String options,
+                required String correctOptionIds,
+                Value<double> defaultPoints = const Value.absent(),
+                Value<String> curriculumNodeIds = const Value.absent(),
+                Value<String?> imageId = const Value.absent(),
+                Value<QuestionVisibility> visibility = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => QuestionsCompanion.insert(
+                id: id,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                deletedAt: deletedAt,
+                authorId: authorId,
+                type: type,
+                stem: stem,
+                options: options,
+                correctOptionIds: correctOptionIds,
+                defaultPoints: defaultPoints,
+                curriculumNodeIds: curriculumNodeIds,
+                imageId: imageId,
+                visibility: visibility,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$QuestionsTable, Question>(table),
+                  $$QuestionsTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: ({imageId = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [],
+              addJoins:
+                  <
+                    T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic
+                    >
+                  >(state) {
+                    if (imageId) {
+                      state =
+                          state.withJoin(
+                                currentTable: table,
+                                currentColumn: table.imageId,
+                                referencedTable: $$QuestionsTableReferences
+                                    ._imageIdTable(db),
+                                referencedColumn: $$QuestionsTableReferences
+                                    ._imageIdTable(db)
+                                    .id,
+                              )
+                              as T;
+                    }
+
+                    return state;
+                  },
+              getPrefetchedDataCallback: (items) async {
+                return [];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$QuestionsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $QuestionsTable,
+      Question,
+      $$QuestionsTableFilterComposer,
+      $$QuestionsTableOrderingComposer,
+      $$QuestionsTableAnnotationComposer,
+      $$QuestionsTableCreateCompanionBuilder,
+      $$QuestionsTableUpdateCompanionBuilder,
+      (Question, $$QuestionsTableReferences),
+      Question,
+      PrefetchHooks Function({bool imageId})
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -3374,6 +5377,10 @@ class $AppDatabaseManager {
       $$CurriculumModulesTableTableManager(_db, _db.curriculumModules);
   $$CurriculumNodesTableTableManager get curriculumNodes =>
       $$CurriculumNodesTableTableManager(_db, _db.curriculumNodes);
+  $$QuestionImagesTableTableManager get questionImages =>
+      $$QuestionImagesTableTableManager(_db, _db.questionImages);
+  $$QuestionsTableTableManager get questions =>
+      $$QuestionsTableTableManager(_db, _db.questions);
 }
 
 // **************************************************************************

@@ -5,6 +5,8 @@ import '../../features/groups/presentation/group_detail_screen.dart';
 import '../../features/groups/presentation/group_form_screen.dart';
 import '../../features/groups/presentation/groups_list_screen.dart';
 import '../../features/groups/presentation/student_import_screen.dart';
+import '../../features/question_bank/presentation/question_bank_screen.dart';
+import '../../features/question_bank/presentation/question_editor_screen.dart';
 import '../../features/print/presentation/answer_sheet_preview_screen.dart';
 import '../../features/scanner/presentation/scanner_routes.dart';
 import '../widgets/home_placeholder_screen.dart';
@@ -24,6 +26,9 @@ abstract final class AppRoutes {
   static String group(String id) => '/groups/$id';
   static String groupEdit(String id) => '/groups/$id/edit';
   static String groupImport(String id) => '/groups/$id/import';
+  static const String questions = '/questions';
+  static const String questionNew = '/questions/new';
+  static String question(String id) => '/questions/$id';
 }
 
 @Riverpod(keepAlive: true)
@@ -69,6 +74,21 @@ GoRouter appRouter(Ref ref) {
                     StudentImportScreen(groupId: state.pathParameters['id']!),
               ),
             ],
+          ),
+        ],
+      ),
+      GoRoute(
+        path: AppRoutes.questions,
+        builder: (context, state) => const QuestionBankScreen(),
+        routes: [
+          GoRoute(
+            path: 'new',
+            builder: (context, state) => const QuestionEditorScreen(),
+          ),
+          GoRoute(
+            path: ':id',
+            builder: (context, state) =>
+                QuestionEditorScreen(questionId: state.pathParameters['id']),
           ),
         ],
       ),

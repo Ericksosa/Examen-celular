@@ -585,6 +585,306 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Con estas columnas no hay estudiantes para importar.'**
   String get importNothing;
+
+  /// Botón del inicio para abrir el banco de preguntas.
+  ///
+  /// In es, this message translates to:
+  /// **'Banco de preguntas'**
+  String get homeOpenQuestionBank;
+
+  /// Título de la lista de preguntas.
+  ///
+  /// In es, this message translates to:
+  /// **'Banco de preguntas'**
+  String get questionBankTitle;
+
+  /// Estado vacío del banco.
+  ///
+  /// In es, this message translates to:
+  /// **'Todavía no tienes preguntas. Crea la primera y la podrás usar en todos tus exámenes.'**
+  String get questionBankEmpty;
+
+  /// Sin resultados con los filtros.
+  ///
+  /// In es, this message translates to:
+  /// **'Ninguna pregunta coincide con los filtros.'**
+  String get questionBankNoResults;
+
+  /// Campo de búsqueda.
+  ///
+  /// In es, this message translates to:
+  /// **'Buscar en las preguntas'**
+  String get questionBankSearch;
+
+  /// Filtro sin tipo.
+  ///
+  /// In es, this message translates to:
+  /// **'Todos los tipos'**
+  String get questionBankFilterAllTypes;
+
+  /// Botón para filtrar por currículo.
+  ///
+  /// In es, this message translates to:
+  /// **'Grado o área'**
+  String get questionBankFilterCurriculum;
+
+  /// Acción para quitar un filtro.
+  ///
+  /// In es, this message translates to:
+  /// **'Quitar filtro'**
+  String get questionBankClearFilter;
+
+  /// Botón y título para crear una pregunta.
+  ///
+  /// In es, this message translates to:
+  /// **'Nueva pregunta'**
+  String get questionNew;
+
+  /// Título del editor al editar.
+  ///
+  /// In es, this message translates to:
+  /// **'Editar pregunta'**
+  String get questionEdit;
+
+  /// Acción para duplicar una pregunta.
+  ///
+  /// In es, this message translates to:
+  /// **'Duplicar'**
+  String get questionDuplicate;
+
+  /// Aviso tras duplicar.
+  ///
+  /// In es, this message translates to:
+  /// **'Pregunta duplicada.'**
+  String get questionDuplicated;
+
+  /// Confirmación antes de eliminar una pregunta.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Eliminar esta pregunta del banco?'**
+  String get questionDeleteConfirm;
+
+  /// Tipo de pregunta.
+  ///
+  /// In es, this message translates to:
+  /// **'Selección múltiple'**
+  String get questionTypeMultipleChoice;
+
+  /// Tipo de pregunta.
+  ///
+  /// In es, this message translates to:
+  /// **'Verdadero o falso'**
+  String get questionTypeTrueFalse;
+
+  /// Opción de verdadero o falso.
+  ///
+  /// In es, this message translates to:
+  /// **'Verdadero'**
+  String get questionTrue;
+
+  /// Opción de verdadero o falso.
+  ///
+  /// In es, this message translates to:
+  /// **'Falso'**
+  String get questionFalse;
+
+  /// Campo del enunciado.
+  ///
+  /// In es, this message translates to:
+  /// **'Enunciado'**
+  String get questionStem;
+
+  /// Ayuda en el campo del enunciado.
+  ///
+  /// In es, this message translates to:
+  /// **'Escribe la pregunta. Usa **negrita** o *cursiva* si lo necesitas.'**
+  String get questionStemHint;
+
+  /// Encabezado de la vista previa del texto.
+  ///
+  /// In es, this message translates to:
+  /// **'Vista previa'**
+  String get questionPreview;
+
+  /// Botón de formato.
+  ///
+  /// In es, this message translates to:
+  /// **'Negrita'**
+  String get markupBold;
+
+  /// Botón de formato.
+  ///
+  /// In es, this message translates to:
+  /// **'Cursiva'**
+  String get markupItalic;
+
+  /// Botón para abrir la paleta de símbolos.
+  ///
+  /// In es, this message translates to:
+  /// **'Símbolos'**
+  String get markupSymbols;
+
+  /// Encabezado de la sección de imagen.
+  ///
+  /// In es, this message translates to:
+  /// **'Imagen (opcional)'**
+  String get questionImage;
+
+  /// Botón para elegir una imagen.
+  ///
+  /// In es, this message translates to:
+  /// **'Desde la galería'**
+  String get questionImageGallery;
+
+  /// Botón para tomar una foto.
+  ///
+  /// In es, this message translates to:
+  /// **'Tomar foto'**
+  String get questionImageCamera;
+
+  /// Botón para quitar la imagen.
+  ///
+  /// In es, this message translates to:
+  /// **'Quitar imagen'**
+  String get questionImageRemove;
+
+  /// Error al leer la imagen.
+  ///
+  /// In es, this message translates to:
+  /// **'No pudimos cargar la imagen.'**
+  String get questionImageError;
+
+  /// Encabezado de las opciones.
+  ///
+  /// In es, this message translates to:
+  /// **'Opciones'**
+  String get questionOptions;
+
+  /// Ayuda sobre las opciones.
+  ///
+  /// In es, this message translates to:
+  /// **'Marca la casilla de la respuesta correcta.'**
+  String get questionOptionsHint;
+
+  /// Etiqueta de una opción.
+  ///
+  /// In es, this message translates to:
+  /// **'Opción {letter}'**
+  String questionOptionLabel(String letter);
+
+  /// Botón para agregar una opción.
+  ///
+  /// In es, this message translates to:
+  /// **'Agregar opción'**
+  String get questionOptionAdd;
+
+  /// Botón para quitar una opción.
+  ///
+  /// In es, this message translates to:
+  /// **'Quitar opción'**
+  String get questionOptionRemove;
+
+  /// Encabezado o ayuda sobre la respuesta correcta.
+  ///
+  /// In es, this message translates to:
+  /// **'Respuesta correcta'**
+  String get questionCorrectAnswer;
+
+  /// Campo de puntos.
+  ///
+  /// In es, this message translates to:
+  /// **'Puntos por defecto'**
+  String get questionPoints;
+
+  /// Encabezado de las etiquetas del currículo.
+  ///
+  /// In es, this message translates to:
+  /// **'Currículo'**
+  String get questionTags;
+
+  /// Botón para agregar una etiqueta.
+  ///
+  /// In es, this message translates to:
+  /// **'Etiquetar con el currículo'**
+  String get questionTagAdd;
+
+  /// Acción para quitar una etiqueta.
+  ///
+  /// In es, this message translates to:
+  /// **'Quitar etiqueta'**
+  String get questionTagRemove;
+
+  /// Título del selector de currículo.
+  ///
+  /// In es, this message translates to:
+  /// **'Elige del currículo'**
+  String get curriculumPickerTitle;
+
+  /// Botón para elegir el nodo actual.
+  ///
+  /// In es, this message translates to:
+  /// **'Elegir «{name}»'**
+  String curriculumPickerSelect(String name);
+
+  /// Nodo sin hijos.
+  ///
+  /// In es, this message translates to:
+  /// **'No hay más niveles aquí.'**
+  String get curriculumPickerEmpty;
+
+  /// Error de validación.
+  ///
+  /// In es, this message translates to:
+  /// **'Escribe el enunciado.'**
+  String get questionErrorEmptyStem;
+
+  /// Error de validación.
+  ///
+  /// In es, this message translates to:
+  /// **'Agrega al menos 2 opciones.'**
+  String get questionErrorTooFewOptions;
+
+  /// Error de validación.
+  ///
+  /// In es, this message translates to:
+  /// **'Máximo 6 opciones.'**
+  String get questionErrorTooManyOptions;
+
+  /// Error de validación.
+  ///
+  /// In es, this message translates to:
+  /// **'Hay opciones vacías.'**
+  String get questionErrorEmptyOption;
+
+  /// Error de validación.
+  ///
+  /// In es, this message translates to:
+  /// **'Hay opciones repetidas.'**
+  String get questionErrorDuplicateOption;
+
+  /// Error de validación.
+  ///
+  /// In es, this message translates to:
+  /// **'Marca al menos una respuesta correcta.'**
+  String get questionErrorNoCorrect;
+
+  /// Error de validación.
+  ///
+  /// In es, this message translates to:
+  /// **'Elige si la respuesta es verdadero o falso.'**
+  String get questionErrorTrueFalse;
+
+  /// Error de validación.
+  ///
+  /// In es, this message translates to:
+  /// **'Los puntos deben ser un número mayor que 0.'**
+  String get questionErrorPoints;
+
+  /// Puntos abreviados en la lista.
+  ///
+  /// In es, this message translates to:
+  /// **'{points} pts'**
+  String questionPointsShort(String points);
 }
 
 class _AppLocalizationsDelegate
