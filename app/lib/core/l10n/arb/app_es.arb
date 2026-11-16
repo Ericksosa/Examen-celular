@@ -622,5 +622,187 @@
         "type": "String"
       }
     }
+  },
+  "homeOpenExams": "Mis exámenes",
+  "@homeOpenExams": {
+    "description": "Botón del inicio para abrir los exámenes."
+  },
+  "examsTitle": "Mis exámenes",
+  "@examsTitle": {
+    "description": "Título de la lista de exámenes."
+  },
+  "examsEmpty": "Todavía no tienes exámenes. Crea uno, elige el grupo y agrega preguntas de tu banco.",
+  "@examsEmpty": {
+    "description": "Estado vacío de la lista de exámenes."
+  },
+  "examNew": "Nuevo examen",
+  "@examNew": {
+    "description": "Botón y título para crear un examen."
+  },
+  "examEditInfo": "Editar datos del examen",
+  "@examEditInfo": {
+    "description": "Acción y título para editar título, grupo e instrucciones."
+  },
+  "examFieldTitle": "Título",
+  "@examFieldTitle": {
+    "description": "Campo del examen."
+  },
+  "examFieldTitleHint": "Ej.: Primer parcial de Matemática",
+  "@examFieldTitleHint": {
+    "description": "Ejemplo para el título."
+  },
+  "examFieldGroup": "Grupo",
+  "@examFieldGroup": {
+    "description": "Campo del examen."
+  },
+  "examFieldInstructions": "Instrucciones (opcional)",
+  "@examFieldInstructions": {
+    "description": "Campo del examen."
+  },
+  "examNoGroups": "Primero crea un grupo con tus estudiantes.",
+  "@examNoGroups": {
+    "description": "Aviso cuando no hay grupos para el examen."
+  },
+  "examCreateGroup": "Crear grupo",
+  "@examCreateGroup": {
+    "description": "Botón para ir a crear un grupo."
+  },
+  "examStatusDraft": "Borrador",
+  "@examStatusDraft": {
+    "description": "Estado del examen."
+  },
+  "examStatusReady": "Listo",
+  "@examStatusReady": {
+    "description": "Estado del examen."
+  },
+  "examStatusGraded": "Corregido",
+  "@examStatusGraded": {
+    "description": "Estado del examen."
+  },
+  "examMarkReady": "Marcar como listo",
+  "@examMarkReady": {
+    "description": "Acción para pasar el examen a listo."
+  },
+  "examMarkDraft": "Volver a borrador",
+  "@examMarkDraft": {
+    "description": "Acción para volver a borrador."
+  },
+  "examDelete": "Eliminar examen",
+  "@examDelete": {
+    "description": "Acción para eliminar un examen."
+  },
+  "examDeleteConfirm": "¿Eliminar el examen «{title}»? Las preguntas seguirán en tu banco.",
+  "@examDeleteConfirm": {
+    "description": "Confirmación antes de eliminar un examen.",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "examSummary": "{count, plural, =0{Sin preguntas} =1{1 pregunta} other{{count} preguntas}} · {points} pts",
+  "@examSummary": {
+    "description": "Resumen de un examen en la lista.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "points": {
+        "type": "String"
+      }
+    }
+  },
+  "examTotalPoints": "Puntaje total: {points}",
+  "@examTotalPoints": {
+    "description": "Puntaje total del examen.",
+    "placeholders": {
+      "points": {
+        "type": "String"
+      }
+    }
+  },
+  "examQuestionsEmpty": "El examen no tiene preguntas. Agrégalas desde tu banco o crea una nueva.",
+  "@examQuestionsEmpty": {
+    "description": "Estado vacío del editor."
+  },
+  "examAddFromBank": "Agregar del banco",
+  "@examAddFromBank": {
+    "description": "Botón para agregar preguntas del banco."
+  },
+  "examCreateQuestion": "Crear pregunta",
+  "@examCreateQuestion": {
+    "description": "Botón para crear una pregunta nueva desde el examen."
+  },
+  "examPreview": "Vista previa",
+  "@examPreview": {
+    "description": "Acción para ver el examen como lo verá el estudiante."
+  },
+  "examQuestionPoints": "Puntos",
+  "@examQuestionPoints": {
+    "description": "Campo de puntos de una pregunta del examen."
+  },
+  "examRemoveQuestion": "Quitar del examen",
+  "@examRemoveQuestion": {
+    "description": "Acción para quitar una pregunta del examen."
+  },
+  "examReorderHint": "Mantén presionada una pregunta y arrástrala para cambiar el orden.",
+  "@examReorderHint": {
+    "description": "Ayuda sobre el orden de las preguntas."
+  },
+  "examPickerTitle": "Elegir preguntas",
+  "@examPickerTitle": {
+    "description": "Título del selector de preguntas."
+  },
+  "examPickerAdd": "{count, plural, =1{Agregar 1 pregunta} other{Agregar {count} preguntas}}",
+  "@examPickerAdd": {
+    "description": "Botón para agregar las preguntas elegidas.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "examPickerAlreadyAdded": "Ya está en el examen",
+  "@examPickerAlreadyAdded": {
+    "description": "Indica que una pregunta ya está en el examen."
+  },
+  "examQuestionsAdded": "{count, plural, =1{Se agregó 1 pregunta.} other{Se agregaron {count} preguntas.}}",
+  "@examQuestionsAdded": {
+    "description": "Aviso tras agregar preguntas.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "examPreviewPoints": "({points} pts)",
+  "@examPreviewPoints": {
+    "description": "Puntos de una pregunta en la vista previa.",
+    "placeholders": {
+      "points": {
+        "type": "String"
+      }
+    }
+  },
+  "examPreviewNameLine": "Nombre: ____________________________",
+  "@examPreviewNameLine": {
+    "description": "Línea para el nombre en la vista previa."
+  },
+  "examLimitTitle": "Límite del plan gratis",
+  "@examLimitTitle": {
+    "description": "Título del aviso de límite."
+  },
+  "examLimitBody": "{count, plural, =1{El plan gratis permite 1 examen activo.} other{El plan gratis permite {count} exámenes activos.}} Marca uno como corregido o elimínalo para crear otro.",
+  "@examLimitBody": {
+    "description": "Texto del aviso de límite de exámenes.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ok": "Entendido",
+  "@ok": {
+    "description": "Botón para cerrar un aviso."
   }
 }

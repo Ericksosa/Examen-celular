@@ -26,6 +26,12 @@ class HomePlaceholderScreen extends StatelessWidget {
               ),
               const SizedBox(height: 32),
               FilledButton.icon(
+                onPressed: () => context.push(AppRoutes.exams),
+                icon: const Icon(Icons.assignment_outlined),
+                label: Text(l10n.homeOpenExams),
+              ),
+              const SizedBox(height: 12),
+              FilledButton.icon(
                 onPressed: () => context.push(AppRoutes.groups),
                 icon: const Icon(Icons.groups_outlined),
                 label: Text(l10n.homeOpenGroups),

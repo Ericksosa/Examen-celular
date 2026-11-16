@@ -21,7 +21,7 @@ void main() {
   ];
 
   test('schema version', () {
-    expect(db.schemaVersion, 4);
+    expect(db.schemaVersion, 5);
   });
 
   test('create group: client UUID and timestamps', () async {

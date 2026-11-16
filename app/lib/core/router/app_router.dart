@@ -1,6 +1,11 @@
 import 'package:go_router/go_router.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
+import '../../features/exams/presentation/exam_editor_screen.dart';
+import '../../features/exams/presentation/exam_form_screen.dart';
+import '../../features/exams/presentation/exam_preview_screen.dart';
+import '../../features/exams/presentation/exam_question_picker_screen.dart';
+import '../../features/exams/presentation/exams_list_screen.dart';
 import '../../features/groups/presentation/group_detail_screen.dart';
 import '../../features/groups/presentation/group_form_screen.dart';
 import '../../features/groups/presentation/groups_list_screen.dart';
@@ -29,6 +34,12 @@ abstract final class AppRoutes {
   static const String questions = '/questions';
   static const String questionNew = '/questions/new';
   static String question(String id) => '/questions/$id';
+  static const String exams = '/exams';
+  static const String examNew = '/exams/new';
+  static String exam(String id) => '/exams/$id';
+  static String examEdit(String id) => '/exams/$id/edit';
+  static String examPreview(String id) => '/exams/$id/preview';
+  static String examAddQuestions(String id) => '/exams/$id/add-questions';
 }
 
 @Riverpod(keepAlive: true)
@@ -89,6 +100,39 @@ GoRouter appRouter(Ref ref) {
             path: ':id',
             builder: (context, state) =>
                 QuestionEditorScreen(questionId: state.pathParameters['id']),
+          ),
+        ],
+      ),
+      GoRoute(
+        path: AppRoutes.exams,
+        builder: (context, state) => const ExamsListScreen(),
+        routes: [
+          GoRoute(
+            path: 'new',
+            builder: (context, state) => const ExamFormScreen(),
+          ),
+          GoRoute(
+            path: ':id',
+            builder: (context, state) =>
+                ExamEditorScreen(examId: state.pathParameters['id']!),
+            routes: [
+              GoRoute(
+                path: 'edit',
+                builder: (context, state) =>
+                    ExamFormScreen(examId: state.pathParameters['id']),
+              ),
+              GoRoute(
+                path: 'preview',
+                builder: (context, state) =>
+                    ExamPreviewScreen(examId: state.pathParameters['id']!),
+              ),
+              GoRoute(
+                path: 'add-questions',
+                builder: (context, state) => ExamQuestionPickerScreen(
+                  examId: state.pathParameters['id']!,
+                ),
+              ),
+            ],
           ),
         ],
       ),

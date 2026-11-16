@@ -4,6 +4,8 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../features/curriculum/data/curriculum_tables.dart';
 import '../../features/curriculum/domain/curriculum_module_spec.dart';
+import '../../features/exams/data/exam_tables.dart';
+import '../../features/exams/domain/exam_enums.dart';
 import '../../features/groups/data/groups_tables.dart';
 import '../../features/question_bank/data/question_tables.dart';
 import '../../features/question_bank/domain/question_draft.dart';
@@ -23,13 +25,15 @@ part 'app_database.g.dart';
     CurriculumNodes,
     QuestionImages,
     Questions,
+    Exams,
+    ExamQuestions,
   ],
 )
 class AppDatabase extends _$AppDatabase {
   AppDatabase([QueryExecutor? executor]) : super(executor ?? _openConnection());
 
   @override
-  int get schemaVersion => 4;
+  int get schemaVersion => 5;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -47,6 +51,10 @@ class AppDatabase extends _$AppDatabase {
       if (from < 4) {
         await m.createTable(questionImages);
         await m.createTable(questions);
+      }
+      if (from < 5) {
+        await m.createTable(exams);
+        await m.createTable(examQuestions);
       }
     },
     beforeOpen: (details) async {

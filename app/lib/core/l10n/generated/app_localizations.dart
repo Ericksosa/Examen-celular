@@ -885,6 +885,222 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'{points} pts'**
   String questionPointsShort(String points);
+
+  /// Botón del inicio para abrir los exámenes.
+  ///
+  /// In es, this message translates to:
+  /// **'Mis exámenes'**
+  String get homeOpenExams;
+
+  /// Título de la lista de exámenes.
+  ///
+  /// In es, this message translates to:
+  /// **'Mis exámenes'**
+  String get examsTitle;
+
+  /// Estado vacío de la lista de exámenes.
+  ///
+  /// In es, this message translates to:
+  /// **'Todavía no tienes exámenes. Crea uno, elige el grupo y agrega preguntas de tu banco.'**
+  String get examsEmpty;
+
+  /// Botón y título para crear un examen.
+  ///
+  /// In es, this message translates to:
+  /// **'Nuevo examen'**
+  String get examNew;
+
+  /// Acción y título para editar título, grupo e instrucciones.
+  ///
+  /// In es, this message translates to:
+  /// **'Editar datos del examen'**
+  String get examEditInfo;
+
+  /// Campo del examen.
+  ///
+  /// In es, this message translates to:
+  /// **'Título'**
+  String get examFieldTitle;
+
+  /// Ejemplo para el título.
+  ///
+  /// In es, this message translates to:
+  /// **'Ej.: Primer parcial de Matemática'**
+  String get examFieldTitleHint;
+
+  /// Campo del examen.
+  ///
+  /// In es, this message translates to:
+  /// **'Grupo'**
+  String get examFieldGroup;
+
+  /// Campo del examen.
+  ///
+  /// In es, this message translates to:
+  /// **'Instrucciones (opcional)'**
+  String get examFieldInstructions;
+
+  /// Aviso cuando no hay grupos para el examen.
+  ///
+  /// In es, this message translates to:
+  /// **'Primero crea un grupo con tus estudiantes.'**
+  String get examNoGroups;
+
+  /// Botón para ir a crear un grupo.
+  ///
+  /// In es, this message translates to:
+  /// **'Crear grupo'**
+  String get examCreateGroup;
+
+  /// Estado del examen.
+  ///
+  /// In es, this message translates to:
+  /// **'Borrador'**
+  String get examStatusDraft;
+
+  /// Estado del examen.
+  ///
+  /// In es, this message translates to:
+  /// **'Listo'**
+  String get examStatusReady;
+
+  /// Estado del examen.
+  ///
+  /// In es, this message translates to:
+  /// **'Corregido'**
+  String get examStatusGraded;
+
+  /// Acción para pasar el examen a listo.
+  ///
+  /// In es, this message translates to:
+  /// **'Marcar como listo'**
+  String get examMarkReady;
+
+  /// Acción para volver a borrador.
+  ///
+  /// In es, this message translates to:
+  /// **'Volver a borrador'**
+  String get examMarkDraft;
+
+  /// Acción para eliminar un examen.
+  ///
+  /// In es, this message translates to:
+  /// **'Eliminar examen'**
+  String get examDelete;
+
+  /// Confirmación antes de eliminar un examen.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Eliminar el examen «{title}»? Las preguntas seguirán en tu banco.'**
+  String examDeleteConfirm(String title);
+
+  /// Resumen de un examen en la lista.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =0{Sin preguntas} =1{1 pregunta} other{{count} preguntas}} · {points} pts'**
+  String examSummary(int count, String points);
+
+  /// Puntaje total del examen.
+  ///
+  /// In es, this message translates to:
+  /// **'Puntaje total: {points}'**
+  String examTotalPoints(String points);
+
+  /// Estado vacío del editor.
+  ///
+  /// In es, this message translates to:
+  /// **'El examen no tiene preguntas. Agrégalas desde tu banco o crea una nueva.'**
+  String get examQuestionsEmpty;
+
+  /// Botón para agregar preguntas del banco.
+  ///
+  /// In es, this message translates to:
+  /// **'Agregar del banco'**
+  String get examAddFromBank;
+
+  /// Botón para crear una pregunta nueva desde el examen.
+  ///
+  /// In es, this message translates to:
+  /// **'Crear pregunta'**
+  String get examCreateQuestion;
+
+  /// Acción para ver el examen como lo verá el estudiante.
+  ///
+  /// In es, this message translates to:
+  /// **'Vista previa'**
+  String get examPreview;
+
+  /// Campo de puntos de una pregunta del examen.
+  ///
+  /// In es, this message translates to:
+  /// **'Puntos'**
+  String get examQuestionPoints;
+
+  /// Acción para quitar una pregunta del examen.
+  ///
+  /// In es, this message translates to:
+  /// **'Quitar del examen'**
+  String get examRemoveQuestion;
+
+  /// Ayuda sobre el orden de las preguntas.
+  ///
+  /// In es, this message translates to:
+  /// **'Mantén presionada una pregunta y arrástrala para cambiar el orden.'**
+  String get examReorderHint;
+
+  /// Título del selector de preguntas.
+  ///
+  /// In es, this message translates to:
+  /// **'Elegir preguntas'**
+  String get examPickerTitle;
+
+  /// Botón para agregar las preguntas elegidas.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =1{Agregar 1 pregunta} other{Agregar {count} preguntas}}'**
+  String examPickerAdd(int count);
+
+  /// Indica que una pregunta ya está en el examen.
+  ///
+  /// In es, this message translates to:
+  /// **'Ya está en el examen'**
+  String get examPickerAlreadyAdded;
+
+  /// Aviso tras agregar preguntas.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =1{Se agregó 1 pregunta.} other{Se agregaron {count} preguntas.}}'**
+  String examQuestionsAdded(int count);
+
+  /// Puntos de una pregunta en la vista previa.
+  ///
+  /// In es, this message translates to:
+  /// **'({points} pts)'**
+  String examPreviewPoints(String points);
+
+  /// Línea para el nombre en la vista previa.
+  ///
+  /// In es, this message translates to:
+  /// **'Nombre: ____________________________'**
+  String get examPreviewNameLine;
+
+  /// Título del aviso de límite.
+  ///
+  /// In es, this message translates to:
+  /// **'Límite del plan gratis'**
+  String get examLimitTitle;
+
+  /// Texto del aviso de límite de exámenes.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =1{El plan gratis permite 1 examen activo.} other{El plan gratis permite {count} exámenes activos.}} Marca uno como corregido o elimínalo para crear otro.'**
+  String examLimitBody(int count);
+
+  /// Botón para cerrar un aviso.
+  ///
+  /// In es, this message translates to:
+  /// **'Entendido'**
+  String get ok;
 }
 
 class _AppLocalizationsDelegate

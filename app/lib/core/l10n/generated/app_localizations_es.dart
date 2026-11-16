@@ -494,4 +494,154 @@ class AppLocalizationsEs extends AppLocalizations {
   String questionPointsShort(String points) {
     return '$points pts';
   }
+
+  @override
+  String get homeOpenExams => 'Mis exámenes';
+
+  @override
+  String get examsTitle => 'Mis exámenes';
+
+  @override
+  String get examsEmpty =>
+      'Todavía no tienes exámenes. Crea uno, elige el grupo y agrega preguntas de tu banco.';
+
+  @override
+  String get examNew => 'Nuevo examen';
+
+  @override
+  String get examEditInfo => 'Editar datos del examen';
+
+  @override
+  String get examFieldTitle => 'Título';
+
+  @override
+  String get examFieldTitleHint => 'Ej.: Primer parcial de Matemática';
+
+  @override
+  String get examFieldGroup => 'Grupo';
+
+  @override
+  String get examFieldInstructions => 'Instrucciones (opcional)';
+
+  @override
+  String get examNoGroups => 'Primero crea un grupo con tus estudiantes.';
+
+  @override
+  String get examCreateGroup => 'Crear grupo';
+
+  @override
+  String get examStatusDraft => 'Borrador';
+
+  @override
+  String get examStatusReady => 'Listo';
+
+  @override
+  String get examStatusGraded => 'Corregido';
+
+  @override
+  String get examMarkReady => 'Marcar como listo';
+
+  @override
+  String get examMarkDraft => 'Volver a borrador';
+
+  @override
+  String get examDelete => 'Eliminar examen';
+
+  @override
+  String examDeleteConfirm(String title) {
+    return '¿Eliminar el examen «$title»? Las preguntas seguirán en tu banco.';
+  }
+
+  @override
+  String examSummary(int count, String points) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count preguntas',
+      one: '1 pregunta',
+      zero: 'Sin preguntas',
+    );
+    return '$_temp0 · $points pts';
+  }
+
+  @override
+  String examTotalPoints(String points) {
+    return 'Puntaje total: $points';
+  }
+
+  @override
+  String get examQuestionsEmpty =>
+      'El examen no tiene preguntas. Agrégalas desde tu banco o crea una nueva.';
+
+  @override
+  String get examAddFromBank => 'Agregar del banco';
+
+  @override
+  String get examCreateQuestion => 'Crear pregunta';
+
+  @override
+  String get examPreview => 'Vista previa';
+
+  @override
+  String get examQuestionPoints => 'Puntos';
+
+  @override
+  String get examRemoveQuestion => 'Quitar del examen';
+
+  @override
+  String get examReorderHint =>
+      'Mantén presionada una pregunta y arrástrala para cambiar el orden.';
+
+  @override
+  String get examPickerTitle => 'Elegir preguntas';
+
+  @override
+  String examPickerAdd(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Agregar $count preguntas',
+      one: 'Agregar 1 pregunta',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get examPickerAlreadyAdded => 'Ya está en el examen';
+
+  @override
+  String examQuestionsAdded(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Se agregaron $count preguntas.',
+      one: 'Se agregó 1 pregunta.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String examPreviewPoints(String points) {
+    return '($points pts)';
+  }
+
+  @override
+  String get examPreviewNameLine => 'Nombre: ____________________________';
+
+  @override
+  String get examLimitTitle => 'Límite del plan gratis';
+
+  @override
+  String examLimitBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'El plan gratis permite $count exámenes activos.',
+      one: 'El plan gratis permite 1 examen activo.',
+    );
+    return '$_temp0 Marca uno como corregido o elimínalo para crear otro.';
+  }
+
+  @override
+  String get ok => 'Entendido';
 }
