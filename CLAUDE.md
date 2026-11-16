@@ -4,7 +4,7 @@ App gratuita (con anuncios + premium) para que maestros creen exámenes, los cor
 
 ## Antes de empezar cualquier tarea
 
-1. Lee `VISION.md`. Es la fuente de verdad del producto.
+1. Lee `VISION.md`. Es la fuente de verdad del producto. Sigue `PLAN.md` en orden: es el plan de ejecución tarea por tarea.
 2. Revisa la sección **3. Decisiones tomadas**: no las cambies sin preguntarme.
 3. Revisa la **fase actual** (abajo) y trabaja solo en tareas de esa fase.
 4. Para cambios grandes (nueva arquitectura, nueva dependencia, cambio de modelo de datos), propón un plan corto y espera mi visto bueno.
