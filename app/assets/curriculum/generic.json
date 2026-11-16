@@ -1,0 +1,681 @@
+{
+  "id": "generic",
+  "country": "",
+  "name": "Genérico (grado y materia)",
+  "language": "es",
+  "version": 1,
+  "nodes": [
+    {
+      "id": "generic.g1",
+      "type": "grade",
+      "code": "1",
+      "name": "Grado 1",
+      "children": [
+        {
+          "id": "generic.g1.len",
+          "type": "area",
+          "code": "LEN",
+          "name": "Lengua"
+        },
+        {
+          "id": "generic.g1.mat",
+          "type": "area",
+          "code": "MAT",
+          "name": "Matemáticas"
+        },
+        {
+          "id": "generic.g1.nat",
+          "type": "area",
+          "code": "NAT",
+          "name": "Ciencias Naturales"
+        },
+        {
+          "id": "generic.g1.soc",
+          "type": "area",
+          "code": "SOC",
+          "name": "Ciencias Sociales"
+        },
+        {
+          "id": "generic.g1.idi",
+          "type": "area",
+          "code": "IDI",
+          "name": "Idioma extranjero"
+        },
+        {
+          "id": "generic.g1.art",
+          "type": "area",
+          "code": "ART",
+          "name": "Arte"
+        },
+        {
+          "id": "generic.g1.efi",
+          "type": "area",
+          "code": "EFI",
+          "name": "Educación Física"
+        },
+        {
+          "id": "generic.g1.tec",
+          "type": "area",
+          "code": "TEC",
+          "name": "Tecnología"
+        }
+      ]
+    },
+    {
+      "id": "generic.g2",
+      "type": "grade",
+      "code": "2",
+      "name": "Grado 2",
+      "children": [
+        {
+          "id": "generic.g2.len",
+          "type": "area",
+          "code": "LEN",
+          "name": "Lengua"
+        },
+        {
+          "id": "generic.g2.mat",
+          "type": "area",
+          "code": "MAT",
+          "name": "Matemáticas"
+        },
+        {
+          "id": "generic.g2.nat",
+          "type": "area",
+          "code": "NAT",
+          "name": "Ciencias Naturales"
+        },
+        {
+          "id": "generic.g2.soc",
+          "type": "area",
+          "code": "SOC",
+          "name": "Ciencias Sociales"
+        },
+        {
+          "id": "generic.g2.idi",
+          "type": "area",
+          "code": "IDI",
+          "name": "Idioma extranjero"
+        },
+        {
+          "id": "generic.g2.art",
+          "type": "area",
+          "code": "ART",
+          "name": "Arte"
+        },
+        {
+          "id": "generic.g2.efi",
+          "type": "area",
+          "code": "EFI",
+          "name": "Educación Física"
+        },
+        {
+          "id": "generic.g2.tec",
+          "type": "area",
+          "code": "TEC",
+          "name": "Tecnología"
+        }
+      ]
+    },
+    {
+      "id": "generic.g3",
+      "type": "grade",
+      "code": "3",
+      "name": "Grado 3",
+      "children": [
+        {
+          "id": "generic.g3.len",
+          "type": "area",
+          "code": "LEN",
+          "name": "Lengua"
+        },
+        {
+          "id": "generic.g3.mat",
+          "type": "area",
+          "code": "MAT",
+          "name": "Matemáticas"
+        },
+        {
+          "id": "generic.g3.nat",
+          "type": "area",
+          "code": "NAT",
+          "name": "Ciencias Naturales"
+        },
+        {
+          "id": "generic.g3.soc",
+          "type": "area",
+          "code": "SOC",
+          "name": "Ciencias Sociales"
+        },
+        {
+          "id": "generic.g3.idi",
+          "type": "area",
+          "code": "IDI",
+          "name": "Idioma extranjero"
+        },
+        {
+          "id": "generic.g3.art",
+          "type": "area",
+          "code": "ART",
+          "name": "Arte"
+        },
+        {
+          "id": "generic.g3.efi",
+          "type": "area",
+          "code": "EFI",
+          "name": "Educación Física"
+        },
+        {
+          "id": "generic.g3.tec",
+          "type": "area",
+          "code": "TEC",
+          "name": "Tecnología"
+        }
+      ]
+    },
+    {
+      "id": "generic.g4",
+      "type": "grade",
+      "code": "4",
+      "name": "Grado 4",
+      "children": [
+        {
+          "id": "generic.g4.len",
+          "type": "area",
+          "code": "LEN",
+          "name": "Lengua"
+        },
+        {
+          "id": "generic.g4.mat",
+          "type": "area",
+          "code": "MAT",
+          "name": "Matemáticas"
+        },
+        {
+          "id": "generic.g4.nat",
+          "type": "area",
+          "code": "NAT",
+          "name": "Ciencias Naturales"
+        },
+        {
+          "id": "generic.g4.soc",
+          "type": "area",
+          "code": "SOC",
+          "name": "Ciencias Sociales"
+        },
+        {
+          "id": "generic.g4.idi",
+          "type": "area",
+          "code": "IDI",
+          "name": "Idioma extranjero"
+        },
+        {
+          "id": "generic.g4.art",
+          "type": "area",
+          "code": "ART",
+          "name": "Arte"
+        },
+        {
+          "id": "generic.g4.efi",
+          "type": "area",
+          "code": "EFI",
+          "name": "Educación Física"
+        },
+        {
+          "id": "generic.g4.tec",
+          "type": "area",
+          "code": "TEC",
+          "name": "Tecnología"
+        }
+      ]
+    },
+    {
+      "id": "generic.g5",
+      "type": "grade",
+      "code": "5",
+      "name": "Grado 5",
+      "children": [
+        {
+          "id": "generic.g5.len",
+          "type": "area",
+          "code": "LEN",
+          "name": "Lengua"
+        },
+        {
+          "id": "generic.g5.mat",
+          "type": "area",
+          "code": "MAT",
+          "name": "Matemáticas"
+        },
+        {
+          "id": "generic.g5.nat",
+          "type": "area",
+          "code": "NAT",
+          "name": "Ciencias Naturales"
+        },
+        {
+          "id": "generic.g5.soc",
+          "type": "area",
+          "code": "SOC",
+          "name": "Ciencias Sociales"
+        },
+        {
+          "id": "generic.g5.idi",
+          "type": "area",
+          "code": "IDI",
+          "name": "Idioma extranjero"
+        },
+        {
+          "id": "generic.g5.art",
+          "type": "area",
+          "code": "ART",
+          "name": "Arte"
+        },
+        {
+          "id": "generic.g5.efi",
+          "type": "area",
+          "code": "EFI",
+          "name": "Educación Física"
+        },
+        {
+          "id": "generic.g5.tec",
+          "type": "area",
+          "code": "TEC",
+          "name": "Tecnología"
+        }
+      ]
+    },
+    {
+      "id": "generic.g6",
+      "type": "grade",
+      "code": "6",
+      "name": "Grado 6",
+      "children": [
+        {
+          "id": "generic.g6.len",
+          "type": "area",
+          "code": "LEN",
+          "name": "Lengua"
+        },
+        {
+          "id": "generic.g6.mat",
+          "type": "area",
+          "code": "MAT",
+          "name": "Matemáticas"
+        },
+        {
+          "id": "generic.g6.nat",
+          "type": "area",
+          "code": "NAT",
+          "name": "Ciencias Naturales"
+        },
+        {
+          "id": "generic.g6.soc",
+          "type": "area",
+          "code": "SOC",
+          "name": "Ciencias Sociales"
+        },
+        {
+          "id": "generic.g6.idi",
+          "type": "area",
+          "code": "IDI",
+          "name": "Idioma extranjero"
+        },
+        {
+          "id": "generic.g6.art",
+          "type": "area",
+          "code": "ART",
+          "name": "Arte"
+        },
+        {
+          "id": "generic.g6.efi",
+          "type": "area",
+          "code": "EFI",
+          "name": "Educación Física"
+        },
+        {
+          "id": "generic.g6.tec",
+          "type": "area",
+          "code": "TEC",
+          "name": "Tecnología"
+        }
+      ]
+    },
+    {
+      "id": "generic.g7",
+      "type": "grade",
+      "code": "7",
+      "name": "Grado 7",
+      "children": [
+        {
+          "id": "generic.g7.len",
+          "type": "area",
+          "code": "LEN",
+          "name": "Lengua"
+        },
+        {
+          "id": "generic.g7.mat",
+          "type": "area",
+          "code": "MAT",
+          "name": "Matemáticas"
+        },
+        {
+          "id": "generic.g7.nat",
+          "type": "area",
+          "code": "NAT",
+          "name": "Ciencias Naturales"
+        },
+        {
+          "id": "generic.g7.soc",
+          "type": "area",
+          "code": "SOC",
+          "name": "Ciencias Sociales"
+        },
+        {
+          "id": "generic.g7.idi",
+          "type": "area",
+          "code": "IDI",
+          "name": "Idioma extranjero"
+        },
+        {
+          "id": "generic.g7.art",
+          "type": "area",
+          "code": "ART",
+          "name": "Arte"
+        },
+        {
+          "id": "generic.g7.efi",
+          "type": "area",
+          "code": "EFI",
+          "name": "Educación Física"
+        },
+        {
+          "id": "generic.g7.tec",
+          "type": "area",
+          "code": "TEC",
+          "name": "Tecnología"
+        }
+      ]
+    },
+    {
+      "id": "generic.g8",
+      "type": "grade",
+      "code": "8",
+      "name": "Grado 8",
+      "children": [
+        {
+          "id": "generic.g8.len",
+          "type": "area",
+          "code": "LEN",
+          "name": "Lengua"
+        },
+        {
+          "id": "generic.g8.mat",
+          "type": "area",
+          "code": "MAT",
+          "name": "Matemáticas"
+        },
+        {
+          "id": "generic.g8.nat",
+          "type": "area",
+          "code": "NAT",
+          "name": "Ciencias Naturales"
+        },
+        {
+          "id": "generic.g8.soc",
+          "type": "area",
+          "code": "SOC",
+          "name": "Ciencias Sociales"
+        },
+        {
+          "id": "generic.g8.idi",
+          "type": "area",
+          "code": "IDI",
+          "name": "Idioma extranjero"
+        },
+        {
+          "id": "generic.g8.art",
+          "type": "area",
+          "code": "ART",
+          "name": "Arte"
+        },
+        {
+          "id": "generic.g8.efi",
+          "type": "area",
+          "code": "EFI",
+          "name": "Educación Física"
+        },
+        {
+          "id": "generic.g8.tec",
+          "type": "area",
+          "code": "TEC",
+          "name": "Tecnología"
+        }
+      ]
+    },
+    {
+      "id": "generic.g9",
+      "type": "grade",
+      "code": "9",
+      "name": "Grado 9",
+      "children": [
+        {
+          "id": "generic.g9.len",
+          "type": "area",
+          "code": "LEN",
+          "name": "Lengua"
+        },
+        {
+          "id": "generic.g9.mat",
+          "type": "area",
+          "code": "MAT",
+          "name": "Matemáticas"
+        },
+        {
+          "id": "generic.g9.nat",
+          "type": "area",
+          "code": "NAT",
+          "name": "Ciencias Naturales"
+        },
+        {
+          "id": "generic.g9.soc",
+          "type": "area",
+          "code": "SOC",
+          "name": "Ciencias Sociales"
+        },
+        {
+          "id": "generic.g9.idi",
+          "type": "area",
+          "code": "IDI",
+          "name": "Idioma extranjero"
+        },
+        {
+          "id": "generic.g9.art",
+          "type": "area",
+          "code": "ART",
+          "name": "Arte"
+        },
+        {
+          "id": "generic.g9.efi",
+          "type": "area",
+          "code": "EFI",
+          "name": "Educación Física"
+        },
+        {
+          "id": "generic.g9.tec",
+          "type": "area",
+          "code": "TEC",
+          "name": "Tecnología"
+        }
+      ]
+    },
+    {
+      "id": "generic.g10",
+      "type": "grade",
+      "code": "10",
+      "name": "Grado 10",
+      "children": [
+        {
+          "id": "generic.g10.len",
+          "type": "area",
+          "code": "LEN",
+          "name": "Lengua"
+        },
+        {
+          "id": "generic.g10.mat",
+          "type": "area",
+          "code": "MAT",
+          "name": "Matemáticas"
+        },
+        {
+          "id": "generic.g10.nat",
+          "type": "area",
+          "code": "NAT",
+          "name": "Ciencias Naturales"
+        },
+        {
+          "id": "generic.g10.soc",
+          "type": "area",
+          "code": "SOC",
+          "name": "Ciencias Sociales"
+        },
+        {
+          "id": "generic.g10.idi",
+          "type": "area",
+          "code": "IDI",
+          "name": "Idioma extranjero"
+        },
+        {
+          "id": "generic.g10.art",
+          "type": "area",
+          "code": "ART",
+          "name": "Arte"
+        },
+        {
+          "id": "generic.g10.efi",
+          "type": "area",
+          "code": "EFI",
+          "name": "Educación Física"
+        },
+        {
+          "id": "generic.g10.tec",
+          "type": "area",
+          "code": "TEC",
+          "name": "Tecnología"
+        }
+      ]
+    },
+    {
+      "id": "generic.g11",
+      "type": "grade",
+      "code": "11",
+      "name": "Grado 11",
+      "children": [
+        {
+          "id": "generic.g11.len",
+          "type": "area",
+          "code": "LEN",
+          "name": "Lengua"
+        },
+        {
+          "id": "generic.g11.mat",
+          "type": "area",
+          "code": "MAT",
+          "name": "Matemáticas"
+        },
+        {
+          "id": "generic.g11.nat",
+          "type": "area",
+          "code": "NAT",
+          "name": "Ciencias Naturales"
+        },
+        {
+          "id": "generic.g11.soc",
+          "type": "area",
+          "code": "SOC",
+          "name": "Ciencias Sociales"
+        },
+        {
+          "id": "generic.g11.idi",
+          "type": "area",
+          "code": "IDI",
+          "name": "Idioma extranjero"
+        },
+        {
+          "id": "generic.g11.art",
+          "type": "area",
+          "code": "ART",
+          "name": "Arte"
+        },
+        {
+          "id": "generic.g11.efi",
+          "type": "area",
+          "code": "EFI",
+          "name": "Educación Física"
+        },
+        {
+          "id": "generic.g11.tec",
+          "type": "area",
+          "code": "TEC",
+          "name": "Tecnología"
+        }
+      ]
+    },
+    {
+      "id": "generic.g12",
+      "type": "grade",
+      "code": "12",
+      "name": "Grado 12",
+      "children": [
+        {
+          "id": "generic.g12.len",
+          "type": "area",
+          "code": "LEN",
+          "name": "Lengua"
+        },
+        {
+          "id": "generic.g12.mat",
+          "type": "area",
+          "code": "MAT",
+          "name": "Matemáticas"
+        },
+        {
+          "id": "generic.g12.nat",
+          "type": "area",
+          "code": "NAT",
+          "name": "Ciencias Naturales"
+        },
+        {
+          "id": "generic.g12.soc",
+          "type": "area",
+          "code": "SOC",
+          "name": "Ciencias Sociales"
+        },
+        {
+          "id": "generic.g12.idi",
+          "type": "area",
+          "code": "IDI",
+          "name": "Idioma extranjero"
+        },
+        {
+          "id": "generic.g12.art",
+          "type": "area",
+          "code": "ART",
+          "name": "Arte"
+        },
+        {
+          "id": "generic.g12.efi",
+          "type": "area",
+          "code": "EFI",
+          "name": "Educación Física"
+        },
+        {
+          "id": "generic.g12.tec",
+          "type": "area",
+          "code": "TEC",
+          "name": "Tecnología"
+        }
+      ]
+    }
+  ]
+}

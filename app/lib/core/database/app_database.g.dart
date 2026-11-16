@@ -1026,16 +1026,895 @@ class StudentsCompanion extends UpdateCompanion<Student> {
   }
 }
 
+class $CurriculumModulesTable extends CurriculumModules
+    with TableInfo<$CurriculumModulesTable, CurriculumModule> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $CurriculumModulesTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _countryMeta = const VerificationMeta(
+    'country',
+  );
+  @override
+  late final GeneratedColumn<String> country = GeneratedColumn<String>(
+    'country',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(''),
+  );
+  static const VerificationMeta _nameMeta = const VerificationMeta('name');
+  @override
+  late final GeneratedColumn<String> name = GeneratedColumn<String>(
+    'name',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _languageMeta = const VerificationMeta(
+    'language',
+  );
+  @override
+  late final GeneratedColumn<String> language = GeneratedColumn<String>(
+    'language',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _versionMeta = const VerificationMeta(
+    'version',
+  );
+  @override
+  late final GeneratedColumn<int> version = GeneratedColumn<int>(
+    'version',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [id, country, name, language, version];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'curriculum_modules';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<CurriculumModule> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('country')) {
+      context.handle(
+        _countryMeta,
+        country.isAcceptableOrUnknown(data['country']!, _countryMeta),
+      );
+    }
+    if (data.containsKey('name')) {
+      context.handle(
+        _nameMeta,
+        name.isAcceptableOrUnknown(data['name']!, _nameMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_nameMeta);
+    }
+    if (data.containsKey('language')) {
+      context.handle(
+        _languageMeta,
+        language.isAcceptableOrUnknown(data['language']!, _languageMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_languageMeta);
+    }
+    if (data.containsKey('version')) {
+      context.handle(
+        _versionMeta,
+        version.isAcceptableOrUnknown(data['version']!, _versionMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_versionMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  CurriculumModule map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return CurriculumModule(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      country: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}country'],
+      )!,
+      name: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}name'],
+      )!,
+      language: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}language'],
+      )!,
+      version: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}version'],
+      )!,
+    );
+  }
+
+  @override
+  $CurriculumModulesTable createAlias(String alias) {
+    return $CurriculumModulesTable(attachedDatabase, alias);
+  }
+}
+
+class CurriculumModule extends DataClass
+    implements Insertable<CurriculumModule> {
+  final String id;
+
+  /// ISO 3166-1 alpha-2, empty for the generic module.
+  final String country;
+  final String name;
+  final String language;
+
+  /// Version imported; the loader re-imports when the asset's is higher.
+  final int version;
+  const CurriculumModule({
+    required this.id,
+    required this.country,
+    required this.name,
+    required this.language,
+    required this.version,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['country'] = Variable<String>(country);
+    map['name'] = Variable<String>(name);
+    map['language'] = Variable<String>(language);
+    map['version'] = Variable<int>(version);
+    return map;
+  }
+
+  CurriculumModulesCompanion toCompanion(bool nullToAbsent) {
+    return CurriculumModulesCompanion(
+      id: Value(id),
+      country: Value(country),
+      name: Value(name),
+      language: Value(language),
+      version: Value(version),
+    );
+  }
+
+  factory CurriculumModule.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return CurriculumModule(
+      id: serializer.fromJson<String>(json['id']),
+      country: serializer.fromJson<String>(json['country']),
+      name: serializer.fromJson<String>(json['name']),
+      language: serializer.fromJson<String>(json['language']),
+      version: serializer.fromJson<int>(json['version']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'country': serializer.toJson<String>(country),
+      'name': serializer.toJson<String>(name),
+      'language': serializer.toJson<String>(language),
+      'version': serializer.toJson<int>(version),
+    };
+  }
+
+  CurriculumModule copyWith({
+    String? id,
+    String? country,
+    String? name,
+    String? language,
+    int? version,
+  }) => CurriculumModule(
+    id: id ?? this.id,
+    country: country ?? this.country,
+    name: name ?? this.name,
+    language: language ?? this.language,
+    version: version ?? this.version,
+  );
+  CurriculumModule copyWithCompanion(CurriculumModulesCompanion data) {
+    return CurriculumModule(
+      id: data.id.present ? data.id.value : this.id,
+      country: data.country.present ? data.country.value : this.country,
+      name: data.name.present ? data.name.value : this.name,
+      language: data.language.present ? data.language.value : this.language,
+      version: data.version.present ? data.version.value : this.version,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('CurriculumModule(')
+          ..write('id: $id, ')
+          ..write('country: $country, ')
+          ..write('name: $name, ')
+          ..write('language: $language, ')
+          ..write('version: $version')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(id, country, name, language, version);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is CurriculumModule &&
+          other.id == this.id &&
+          other.country == this.country &&
+          other.name == this.name &&
+          other.language == this.language &&
+          other.version == this.version);
+}
+
+class CurriculumModulesCompanion extends UpdateCompanion<CurriculumModule> {
+  final Value<String> id;
+  final Value<String> country;
+  final Value<String> name;
+  final Value<String> language;
+  final Value<int> version;
+  final Value<int> rowid;
+  const CurriculumModulesCompanion({
+    this.id = const Value.absent(),
+    this.country = const Value.absent(),
+    this.name = const Value.absent(),
+    this.language = const Value.absent(),
+    this.version = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  CurriculumModulesCompanion.insert({
+    required String id,
+    this.country = const Value.absent(),
+    required String name,
+    required String language,
+    required int version,
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       name = Value(name),
+       language = Value(language),
+       version = Value(version);
+  static Insertable<CurriculumModule> custom({
+    Expression<String>? id,
+    Expression<String>? country,
+    Expression<String>? name,
+    Expression<String>? language,
+    Expression<int>? version,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (country != null) 'country': country,
+      if (name != null) 'name': name,
+      if (language != null) 'language': language,
+      if (version != null) 'version': version,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  CurriculumModulesCompanion copyWith({
+    Value<String>? id,
+    Value<String>? country,
+    Value<String>? name,
+    Value<String>? language,
+    Value<int>? version,
+    Value<int>? rowid,
+  }) {
+    return CurriculumModulesCompanion(
+      id: id ?? this.id,
+      country: country ?? this.country,
+      name: name ?? this.name,
+      language: language ?? this.language,
+      version: version ?? this.version,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (country.present) {
+      map['country'] = Variable<String>(country.value);
+    }
+    if (name.present) {
+      map['name'] = Variable<String>(name.value);
+    }
+    if (language.present) {
+      map['language'] = Variable<String>(language.value);
+    }
+    if (version.present) {
+      map['version'] = Variable<int>(version.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('CurriculumModulesCompanion(')
+          ..write('id: $id, ')
+          ..write('country: $country, ')
+          ..write('name: $name, ')
+          ..write('language: $language, ')
+          ..write('version: $version, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $CurriculumNodesTable extends CurriculumNodes
+    with TableInfo<$CurriculumNodesTable, CurriculumNode> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $CurriculumNodesTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _moduleIdMeta = const VerificationMeta(
+    'moduleId',
+  );
+  @override
+  late final GeneratedColumn<String> moduleId = GeneratedColumn<String>(
+    'module_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES curriculum_modules (id)',
+    ),
+  );
+  static const VerificationMeta _parentIdMeta = const VerificationMeta(
+    'parentId',
+  );
+  @override
+  late final GeneratedColumn<String> parentId = GeneratedColumn<String>(
+    'parent_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  @override
+  late final GeneratedColumnWithTypeConverter<CurriculumNodeType, String> type =
+      GeneratedColumn<String>(
+        'type',
+        aliasedName,
+        false,
+        type: DriftSqlType.string,
+        requiredDuringInsert: true,
+      ).withConverter<CurriculumNodeType>($CurriculumNodesTable.$convertertype);
+  static const VerificationMeta _codeMeta = const VerificationMeta('code');
+  @override
+  late final GeneratedColumn<String> code = GeneratedColumn<String>(
+    'code',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(''),
+  );
+  static const VerificationMeta _nameMeta = const VerificationMeta('name');
+  @override
+  late final GeneratedColumn<String> name = GeneratedColumn<String>(
+    'name',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _sortOrderMeta = const VerificationMeta(
+    'sortOrder',
+  );
+  @override
+  late final GeneratedColumn<int> sortOrder = GeneratedColumn<int>(
+    'sort_order',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _retiredMeta = const VerificationMeta(
+    'retired',
+  );
+  @override
+  late final GeneratedColumn<bool> retired = GeneratedColumn<bool>(
+    'retired',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("retired" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    moduleId,
+    parentId,
+    type,
+    code,
+    name,
+    sortOrder,
+    retired,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'curriculum_nodes';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<CurriculumNode> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('module_id')) {
+      context.handle(
+        _moduleIdMeta,
+        moduleId.isAcceptableOrUnknown(data['module_id']!, _moduleIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_moduleIdMeta);
+    }
+    if (data.containsKey('parent_id')) {
+      context.handle(
+        _parentIdMeta,
+        parentId.isAcceptableOrUnknown(data['parent_id']!, _parentIdMeta),
+      );
+    }
+    if (data.containsKey('code')) {
+      context.handle(
+        _codeMeta,
+        code.isAcceptableOrUnknown(data['code']!, _codeMeta),
+      );
+    }
+    if (data.containsKey('name')) {
+      context.handle(
+        _nameMeta,
+        name.isAcceptableOrUnknown(data['name']!, _nameMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_nameMeta);
+    }
+    if (data.containsKey('sort_order')) {
+      context.handle(
+        _sortOrderMeta,
+        sortOrder.isAcceptableOrUnknown(data['sort_order']!, _sortOrderMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_sortOrderMeta);
+    }
+    if (data.containsKey('retired')) {
+      context.handle(
+        _retiredMeta,
+        retired.isAcceptableOrUnknown(data['retired']!, _retiredMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  CurriculumNode map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return CurriculumNode(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      moduleId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}module_id'],
+      )!,
+      parentId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}parent_id'],
+      ),
+      type: $CurriculumNodesTable.$convertertype.fromSql(
+        attachedDatabase.typeMapping.read(
+          DriftSqlType.string,
+          data['${effectivePrefix}type'],
+        )!,
+      ),
+      code: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}code'],
+      )!,
+      name: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}name'],
+      )!,
+      sortOrder: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}sort_order'],
+      )!,
+      retired: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}retired'],
+      )!,
+    );
+  }
+
+  @override
+  $CurriculumNodesTable createAlias(String alias) {
+    return $CurriculumNodesTable(attachedDatabase, alias);
+  }
+
+  static JsonTypeConverter2<CurriculumNodeType, String, String> $convertertype =
+      const EnumNameConverter<CurriculumNodeType>(CurriculumNodeType.values);
+}
+
+class CurriculumNode extends DataClass implements Insertable<CurriculumNode> {
+  /// Stable id from the JSON; question tags reference it.
+  final String id;
+  final String moduleId;
+  final String? parentId;
+  final CurriculumNodeType type;
+  final String code;
+  final String name;
+  final int sortOrder;
+
+  /// Removed from the asset in a later version. Kept (never deleted) so
+  /// questions already tagged with it keep their tag.
+  final bool retired;
+  const CurriculumNode({
+    required this.id,
+    required this.moduleId,
+    this.parentId,
+    required this.type,
+    required this.code,
+    required this.name,
+    required this.sortOrder,
+    required this.retired,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['module_id'] = Variable<String>(moduleId);
+    if (!nullToAbsent || parentId != null) {
+      map['parent_id'] = Variable<String>(parentId);
+    }
+    {
+      map['type'] = Variable<String>(
+        $CurriculumNodesTable.$convertertype.toSql(type),
+      );
+    }
+    map['code'] = Variable<String>(code);
+    map['name'] = Variable<String>(name);
+    map['sort_order'] = Variable<int>(sortOrder);
+    map['retired'] = Variable<bool>(retired);
+    return map;
+  }
+
+  CurriculumNodesCompanion toCompanion(bool nullToAbsent) {
+    return CurriculumNodesCompanion(
+      id: Value(id),
+      moduleId: Value(moduleId),
+      parentId: parentId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(parentId),
+      type: Value(type),
+      code: Value(code),
+      name: Value(name),
+      sortOrder: Value(sortOrder),
+      retired: Value(retired),
+    );
+  }
+
+  factory CurriculumNode.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return CurriculumNode(
+      id: serializer.fromJson<String>(json['id']),
+      moduleId: serializer.fromJson<String>(json['moduleId']),
+      parentId: serializer.fromJson<String?>(json['parentId']),
+      type: $CurriculumNodesTable.$convertertype.fromJson(
+        serializer.fromJson<String>(json['type']),
+      ),
+      code: serializer.fromJson<String>(json['code']),
+      name: serializer.fromJson<String>(json['name']),
+      sortOrder: serializer.fromJson<int>(json['sortOrder']),
+      retired: serializer.fromJson<bool>(json['retired']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'moduleId': serializer.toJson<String>(moduleId),
+      'parentId': serializer.toJson<String?>(parentId),
+      'type': serializer.toJson<String>(
+        $CurriculumNodesTable.$convertertype.toJson(type),
+      ),
+      'code': serializer.toJson<String>(code),
+      'name': serializer.toJson<String>(name),
+      'sortOrder': serializer.toJson<int>(sortOrder),
+      'retired': serializer.toJson<bool>(retired),
+    };
+  }
+
+  CurriculumNode copyWith({
+    String? id,
+    String? moduleId,
+    Value<String?> parentId = const Value.absent(),
+    CurriculumNodeType? type,
+    String? code,
+    String? name,
+    int? sortOrder,
+    bool? retired,
+  }) => CurriculumNode(
+    id: id ?? this.id,
+    moduleId: moduleId ?? this.moduleId,
+    parentId: parentId.present ? parentId.value : this.parentId,
+    type: type ?? this.type,
+    code: code ?? this.code,
+    name: name ?? this.name,
+    sortOrder: sortOrder ?? this.sortOrder,
+    retired: retired ?? this.retired,
+  );
+  CurriculumNode copyWithCompanion(CurriculumNodesCompanion data) {
+    return CurriculumNode(
+      id: data.id.present ? data.id.value : this.id,
+      moduleId: data.moduleId.present ? data.moduleId.value : this.moduleId,
+      parentId: data.parentId.present ? data.parentId.value : this.parentId,
+      type: data.type.present ? data.type.value : this.type,
+      code: data.code.present ? data.code.value : this.code,
+      name: data.name.present ? data.name.value : this.name,
+      sortOrder: data.sortOrder.present ? data.sortOrder.value : this.sortOrder,
+      retired: data.retired.present ? data.retired.value : this.retired,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('CurriculumNode(')
+          ..write('id: $id, ')
+          ..write('moduleId: $moduleId, ')
+          ..write('parentId: $parentId, ')
+          ..write('type: $type, ')
+          ..write('code: $code, ')
+          ..write('name: $name, ')
+          ..write('sortOrder: $sortOrder, ')
+          ..write('retired: $retired')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode =>
+      Object.hash(id, moduleId, parentId, type, code, name, sortOrder, retired);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is CurriculumNode &&
+          other.id == this.id &&
+          other.moduleId == this.moduleId &&
+          other.parentId == this.parentId &&
+          other.type == this.type &&
+          other.code == this.code &&
+          other.name == this.name &&
+          other.sortOrder == this.sortOrder &&
+          other.retired == this.retired);
+}
+
+class CurriculumNodesCompanion extends UpdateCompanion<CurriculumNode> {
+  final Value<String> id;
+  final Value<String> moduleId;
+  final Value<String?> parentId;
+  final Value<CurriculumNodeType> type;
+  final Value<String> code;
+  final Value<String> name;
+  final Value<int> sortOrder;
+  final Value<bool> retired;
+  final Value<int> rowid;
+  const CurriculumNodesCompanion({
+    this.id = const Value.absent(),
+    this.moduleId = const Value.absent(),
+    this.parentId = const Value.absent(),
+    this.type = const Value.absent(),
+    this.code = const Value.absent(),
+    this.name = const Value.absent(),
+    this.sortOrder = const Value.absent(),
+    this.retired = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  CurriculumNodesCompanion.insert({
+    required String id,
+    required String moduleId,
+    this.parentId = const Value.absent(),
+    required CurriculumNodeType type,
+    this.code = const Value.absent(),
+    required String name,
+    required int sortOrder,
+    this.retired = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       moduleId = Value(moduleId),
+       type = Value(type),
+       name = Value(name),
+       sortOrder = Value(sortOrder);
+  static Insertable<CurriculumNode> custom({
+    Expression<String>? id,
+    Expression<String>? moduleId,
+    Expression<String>? parentId,
+    Expression<String>? type,
+    Expression<String>? code,
+    Expression<String>? name,
+    Expression<int>? sortOrder,
+    Expression<bool>? retired,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (moduleId != null) 'module_id': moduleId,
+      if (parentId != null) 'parent_id': parentId,
+      if (type != null) 'type': type,
+      if (code != null) 'code': code,
+      if (name != null) 'name': name,
+      if (sortOrder != null) 'sort_order': sortOrder,
+      if (retired != null) 'retired': retired,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  CurriculumNodesCompanion copyWith({
+    Value<String>? id,
+    Value<String>? moduleId,
+    Value<String?>? parentId,
+    Value<CurriculumNodeType>? type,
+    Value<String>? code,
+    Value<String>? name,
+    Value<int>? sortOrder,
+    Value<bool>? retired,
+    Value<int>? rowid,
+  }) {
+    return CurriculumNodesCompanion(
+      id: id ?? this.id,
+      moduleId: moduleId ?? this.moduleId,
+      parentId: parentId ?? this.parentId,
+      type: type ?? this.type,
+      code: code ?? this.code,
+      name: name ?? this.name,
+      sortOrder: sortOrder ?? this.sortOrder,
+      retired: retired ?? this.retired,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (moduleId.present) {
+      map['module_id'] = Variable<String>(moduleId.value);
+    }
+    if (parentId.present) {
+      map['parent_id'] = Variable<String>(parentId.value);
+    }
+    if (type.present) {
+      map['type'] = Variable<String>(
+        $CurriculumNodesTable.$convertertype.toSql(type.value),
+      );
+    }
+    if (code.present) {
+      map['code'] = Variable<String>(code.value);
+    }
+    if (name.present) {
+      map['name'] = Variable<String>(name.value);
+    }
+    if (sortOrder.present) {
+      map['sort_order'] = Variable<int>(sortOrder.value);
+    }
+    if (retired.present) {
+      map['retired'] = Variable<bool>(retired.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('CurriculumNodesCompanion(')
+          ..write('id: $id, ')
+          ..write('moduleId: $moduleId, ')
+          ..write('parentId: $parentId, ')
+          ..write('type: $type, ')
+          ..write('code: $code, ')
+          ..write('name: $name, ')
+          ..write('sortOrder: $sortOrder, ')
+          ..write('retired: $retired, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
   late final $GroupsTable groups = $GroupsTable(this);
   late final $StudentsTable students = $StudentsTable(this);
+  late final $CurriculumModulesTable curriculumModules =
+      $CurriculumModulesTable(this);
+  late final $CurriculumNodesTable curriculumNodes = $CurriculumNodesTable(
+    this,
+  );
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
   @override
-  List<DatabaseSchemaEntity> get allSchemaEntities => [groups, students];
+  List<DatabaseSchemaEntity> get allSchemaEntities => [
+    groups,
+    students,
+    curriculumModules,
+    curriculumNodes,
+  ];
   @override
   DriftDatabaseOptions get options =>
       const DriftDatabaseOptions(storeDateTimeAsText: true);
@@ -1777,6 +2656,712 @@ typedef $$StudentsTableProcessedTableManager =
       Student,
       PrefetchHooks Function({bool groupId})
     >;
+typedef $$CurriculumModulesTableCreateCompanionBuilder =
+    CurriculumModulesCompanion Function({
+      required String id,
+      Value<String> country,
+      required String name,
+      required String language,
+      required int version,
+      Value<int> rowid,
+    });
+typedef $$CurriculumModulesTableUpdateCompanionBuilder =
+    CurriculumModulesCompanion Function({
+      Value<String> id,
+      Value<String> country,
+      Value<String> name,
+      Value<String> language,
+      Value<int> version,
+      Value<int> rowid,
+    });
+
+final class $$CurriculumModulesTableReferences
+    extends
+        BaseReferences<
+          _$AppDatabase,
+          $CurriculumModulesTable,
+          CurriculumModule
+        > {
+  $$CurriculumModulesTableReferences(
+    super.$_db,
+    super.$_table,
+    super.$_typedResult,
+  );
+
+  static MultiTypedResultKey<$CurriculumNodesTable, List<CurriculumNode>>
+  _curriculumNodesRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
+    db.curriculumNodes,
+    aliasName: 'curriculum_modules__id__curriculum_nodes__module_id',
+  );
+
+  $$CurriculumNodesTableProcessedTableManager get curriculumNodesRefs {
+    final manager = $$CurriculumNodesTableTableManager(
+      $_db,
+      $_db.curriculumNodes,
+    ).filter((f) => f.moduleId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(
+      _curriculumNodesRefsTable($_db),
+    );
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+}
+
+class $$CurriculumModulesTableFilterComposer
+    extends Composer<_$AppDatabase, $CurriculumModulesTable> {
+  $$CurriculumModulesTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get country => $composableBuilder(
+    column: $table.country,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get name => $composableBuilder(
+    column: $table.name,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get language => $composableBuilder(
+    column: $table.language,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get version => $composableBuilder(
+    column: $table.version,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  Expression<bool> curriculumNodesRefs(
+    Expression<bool> Function($$CurriculumNodesTableFilterComposer f) f,
+  ) {
+    final $$CurriculumNodesTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.curriculumNodes,
+      getReferencedColumn: (t) => t.moduleId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$CurriculumNodesTableFilterComposer(
+            $db: $db,
+            $table: $db.curriculumNodes,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+}
+
+class $$CurriculumModulesTableOrderingComposer
+    extends Composer<_$AppDatabase, $CurriculumModulesTable> {
+  $$CurriculumModulesTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get country => $composableBuilder(
+    column: $table.country,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get name => $composableBuilder(
+    column: $table.name,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get language => $composableBuilder(
+    column: $table.language,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get version => $composableBuilder(
+    column: $table.version,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$CurriculumModulesTableAnnotationComposer
+    extends Composer<_$AppDatabase, $CurriculumModulesTable> {
+  $$CurriculumModulesTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get country =>
+      $composableBuilder(column: $table.country, builder: (column) => column);
+
+  GeneratedColumn<String> get name =>
+      $composableBuilder(column: $table.name, builder: (column) => column);
+
+  GeneratedColumn<String> get language =>
+      $composableBuilder(column: $table.language, builder: (column) => column);
+
+  GeneratedColumn<int> get version =>
+      $composableBuilder(column: $table.version, builder: (column) => column);
+
+  Expression<T> curriculumNodesRefs<T extends Object>(
+    Expression<T> Function($$CurriculumNodesTableAnnotationComposer a) f,
+  ) {
+    final $$CurriculumNodesTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.curriculumNodes,
+      getReferencedColumn: (t) => t.moduleId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$CurriculumNodesTableAnnotationComposer(
+            $db: $db,
+            $table: $db.curriculumNodes,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+}
+
+class $$CurriculumModulesTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $CurriculumModulesTable,
+          CurriculumModule,
+          $$CurriculumModulesTableFilterComposer,
+          $$CurriculumModulesTableOrderingComposer,
+          $$CurriculumModulesTableAnnotationComposer,
+          $$CurriculumModulesTableCreateCompanionBuilder,
+          $$CurriculumModulesTableUpdateCompanionBuilder,
+          (CurriculumModule, $$CurriculumModulesTableReferences),
+          CurriculumModule,
+          PrefetchHooks Function({bool curriculumNodesRefs})
+        > {
+  $$CurriculumModulesTableTableManager(
+    _$AppDatabase db,
+    $CurriculumModulesTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$CurriculumModulesTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$CurriculumModulesTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$CurriculumModulesTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> country = const Value.absent(),
+                Value<String> name = const Value.absent(),
+                Value<String> language = const Value.absent(),
+                Value<int> version = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => CurriculumModulesCompanion(
+                id: id,
+                country: country,
+                name: name,
+                language: language,
+                version: version,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                Value<String> country = const Value.absent(),
+                required String name,
+                required String language,
+                required int version,
+                Value<int> rowid = const Value.absent(),
+              }) => CurriculumModulesCompanion.insert(
+                id: id,
+                country: country,
+                name: name,
+                language: language,
+                version: version,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$CurriculumModulesTable, CurriculumModule>(table),
+                  $$CurriculumModulesTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: ({curriculumNodesRefs = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [
+                if (curriculumNodesRefs) db.curriculumNodes,
+              ],
+              addJoins: null,
+              getPrefetchedDataCallback: (items) async {
+                return [
+                  if (curriculumNodesRefs)
+                    await $_getPrefetchedDataByColumns<
+                      CurriculumModule,
+                      $CurriculumModulesTable,
+                      CurriculumNode,
+                      $CurriculumNodesTable
+                    >(
+                      currentTable: table,
+                      referencedTable: $$CurriculumModulesTableReferences
+                          ._curriculumNodesRefsTable(db),
+                      managerFromTypedResult: (p0) =>
+                          $$CurriculumModulesTableReferences(
+                            db,
+                            table,
+                            p0,
+                          ).curriculumNodesRefs,
+                      currentColumn: 'id',
+                      referencedColumn: 'module_id',
+                      typedResults: items,
+                    ),
+                ];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$CurriculumModulesTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $CurriculumModulesTable,
+      CurriculumModule,
+      $$CurriculumModulesTableFilterComposer,
+      $$CurriculumModulesTableOrderingComposer,
+      $$CurriculumModulesTableAnnotationComposer,
+      $$CurriculumModulesTableCreateCompanionBuilder,
+      $$CurriculumModulesTableUpdateCompanionBuilder,
+      (CurriculumModule, $$CurriculumModulesTableReferences),
+      CurriculumModule,
+      PrefetchHooks Function({bool curriculumNodesRefs})
+    >;
+typedef $$CurriculumNodesTableCreateCompanionBuilder =
+    CurriculumNodesCompanion Function({
+      required String id,
+      required String moduleId,
+      Value<String?> parentId,
+      required CurriculumNodeType type,
+      Value<String> code,
+      required String name,
+      required int sortOrder,
+      Value<bool> retired,
+      Value<int> rowid,
+    });
+typedef $$CurriculumNodesTableUpdateCompanionBuilder =
+    CurriculumNodesCompanion Function({
+      Value<String> id,
+      Value<String> moduleId,
+      Value<String?> parentId,
+      Value<CurriculumNodeType> type,
+      Value<String> code,
+      Value<String> name,
+      Value<int> sortOrder,
+      Value<bool> retired,
+      Value<int> rowid,
+    });
+
+final class $$CurriculumNodesTableReferences
+    extends
+        BaseReferences<_$AppDatabase, $CurriculumNodesTable, CurriculumNode> {
+  $$CurriculumNodesTableReferences(
+    super.$_db,
+    super.$_table,
+    super.$_typedResult,
+  );
+
+  static $CurriculumModulesTable _moduleIdTable(_$AppDatabase db) => db
+      .curriculumModules
+      .createAlias('curriculum_nodes__module_id__curriculum_modules__id');
+
+  $$CurriculumModulesTableProcessedTableManager get moduleId {
+    final $_column = $_itemColumn<String>('module_id')!;
+
+    final manager = $$CurriculumModulesTableTableManager(
+      $_db,
+      $_db.curriculumModules,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_moduleIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+}
+
+class $$CurriculumNodesTableFilterComposer
+    extends Composer<_$AppDatabase, $CurriculumNodesTable> {
+  $$CurriculumNodesTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get parentId => $composableBuilder(
+    column: $table.parentId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnWithTypeConverterFilters<CurriculumNodeType, CurriculumNodeType, String>
+  get type => $composableBuilder(
+    column: $table.type,
+    builder: (column) => ColumnWithTypeConverterFilters(column),
+  );
+
+  ColumnFilters<String> get code => $composableBuilder(
+    column: $table.code,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get name => $composableBuilder(
+    column: $table.name,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get sortOrder => $composableBuilder(
+    column: $table.sortOrder,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get retired => $composableBuilder(
+    column: $table.retired,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  $$CurriculumModulesTableFilterComposer get moduleId {
+    final $$CurriculumModulesTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.moduleId,
+      referencedTable: $db.curriculumModules,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$CurriculumModulesTableFilterComposer(
+            $db: $db,
+            $table: $db.curriculumModules,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$CurriculumNodesTableOrderingComposer
+    extends Composer<_$AppDatabase, $CurriculumNodesTable> {
+  $$CurriculumNodesTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get parentId => $composableBuilder(
+    column: $table.parentId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get type => $composableBuilder(
+    column: $table.type,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get code => $composableBuilder(
+    column: $table.code,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get name => $composableBuilder(
+    column: $table.name,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get sortOrder => $composableBuilder(
+    column: $table.sortOrder,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get retired => $composableBuilder(
+    column: $table.retired,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$CurriculumModulesTableOrderingComposer get moduleId {
+    final $$CurriculumModulesTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.moduleId,
+      referencedTable: $db.curriculumModules,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$CurriculumModulesTableOrderingComposer(
+            $db: $db,
+            $table: $db.curriculumModules,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$CurriculumNodesTableAnnotationComposer
+    extends Composer<_$AppDatabase, $CurriculumNodesTable> {
+  $$CurriculumNodesTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get parentId =>
+      $composableBuilder(column: $table.parentId, builder: (column) => column);
+
+  GeneratedColumnWithTypeConverter<CurriculumNodeType, String> get type =>
+      $composableBuilder(column: $table.type, builder: (column) => column);
+
+  GeneratedColumn<String> get code =>
+      $composableBuilder(column: $table.code, builder: (column) => column);
+
+  GeneratedColumn<String> get name =>
+      $composableBuilder(column: $table.name, builder: (column) => column);
+
+  GeneratedColumn<int> get sortOrder =>
+      $composableBuilder(column: $table.sortOrder, builder: (column) => column);
+
+  GeneratedColumn<bool> get retired =>
+      $composableBuilder(column: $table.retired, builder: (column) => column);
+
+  $$CurriculumModulesTableAnnotationComposer get moduleId {
+    final $$CurriculumModulesTableAnnotationComposer composer =
+        $composerBuilder(
+          composer: this,
+          getCurrentColumn: (t) => t.moduleId,
+          referencedTable: $db.curriculumModules,
+          getReferencedColumn: (t) => t.id,
+          builder:
+              (
+                joinBuilder, {
+                $addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer,
+              }) => $$CurriculumModulesTableAnnotationComposer(
+                $db: $db,
+                $table: $db.curriculumModules,
+                $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                joinBuilder: joinBuilder,
+                $removeJoinBuilderFromRootComposer:
+                    $removeJoinBuilderFromRootComposer,
+              ),
+        );
+    return composer;
+  }
+}
+
+class $$CurriculumNodesTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $CurriculumNodesTable,
+          CurriculumNode,
+          $$CurriculumNodesTableFilterComposer,
+          $$CurriculumNodesTableOrderingComposer,
+          $$CurriculumNodesTableAnnotationComposer,
+          $$CurriculumNodesTableCreateCompanionBuilder,
+          $$CurriculumNodesTableUpdateCompanionBuilder,
+          (CurriculumNode, $$CurriculumNodesTableReferences),
+          CurriculumNode,
+          PrefetchHooks Function({bool moduleId})
+        > {
+  $$CurriculumNodesTableTableManager(
+    _$AppDatabase db,
+    $CurriculumNodesTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$CurriculumNodesTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$CurriculumNodesTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$CurriculumNodesTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> moduleId = const Value.absent(),
+                Value<String?> parentId = const Value.absent(),
+                Value<CurriculumNodeType> type = const Value.absent(),
+                Value<String> code = const Value.absent(),
+                Value<String> name = const Value.absent(),
+                Value<int> sortOrder = const Value.absent(),
+                Value<bool> retired = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => CurriculumNodesCompanion(
+                id: id,
+                moduleId: moduleId,
+                parentId: parentId,
+                type: type,
+                code: code,
+                name: name,
+                sortOrder: sortOrder,
+                retired: retired,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String moduleId,
+                Value<String?> parentId = const Value.absent(),
+                required CurriculumNodeType type,
+                Value<String> code = const Value.absent(),
+                required String name,
+                required int sortOrder,
+                Value<bool> retired = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => CurriculumNodesCompanion.insert(
+                id: id,
+                moduleId: moduleId,
+                parentId: parentId,
+                type: type,
+                code: code,
+                name: name,
+                sortOrder: sortOrder,
+                retired: retired,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$CurriculumNodesTable, CurriculumNode>(table),
+                  $$CurriculumNodesTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: ({moduleId = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [],
+              addJoins:
+                  <
+                    T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic
+                    >
+                  >(state) {
+                    if (moduleId) {
+                      state =
+                          state.withJoin(
+                                currentTable: table,
+                                currentColumn: table.moduleId,
+                                referencedTable:
+                                    $$CurriculumNodesTableReferences
+                                        ._moduleIdTable(db),
+                                referencedColumn:
+                                    $$CurriculumNodesTableReferences
+                                        ._moduleIdTable(db)
+                                        .id,
+                              )
+                              as T;
+                    }
+
+                    return state;
+                  },
+              getPrefetchedDataCallback: (items) async {
+                return [];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$CurriculumNodesTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $CurriculumNodesTable,
+      CurriculumNode,
+      $$CurriculumNodesTableFilterComposer,
+      $$CurriculumNodesTableOrderingComposer,
+      $$CurriculumNodesTableAnnotationComposer,
+      $$CurriculumNodesTableCreateCompanionBuilder,
+      $$CurriculumNodesTableUpdateCompanionBuilder,
+      (CurriculumNode, $$CurriculumNodesTableReferences),
+      CurriculumNode,
+      PrefetchHooks Function({bool moduleId})
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -1785,6 +3370,10 @@ class $AppDatabaseManager {
       $$GroupsTableTableManager(_db, _db.groups);
   $$StudentsTableTableManager get students =>
       $$StudentsTableTableManager(_db, _db.students);
+  $$CurriculumModulesTableTableManager get curriculumModules =>
+      $$CurriculumModulesTableTableManager(_db, _db.curriculumModules);
+  $$CurriculumNodesTableTableManager get curriculumNodes =>
+      $$CurriculumNodesTableTableManager(_db, _db.curriculumNodes);
 }
 
 // **************************************************************************

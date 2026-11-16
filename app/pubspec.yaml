@@ -70,6 +70,11 @@ flutter:
   uses-material-design: true
   generate: true
 
+  # Curriculum modules (data, not code): every JSON here is imported on first
+  # launch. Format: docs/formato-curriculo.md.
+  assets:
+    - assets/curriculum/
+
   # Bundled locally (OFL, see assets/fonts/OFL-*.txt) so text renders the same
   # on every platform and the web build never fetches fonts from the internet.
   # NotoSans is variable: one file covers weights 100-900 (`wght` axis).

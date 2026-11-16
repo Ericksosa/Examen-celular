@@ -1,0 +1,736 @@
+{
+  "id": "do",
+  "country": "DO",
+  "name": "República Dominicana (MINERD)",
+  "language": "es",
+  "version": 1,
+  "_todo": [
+    "TODO(erick): validar toda la estructura con los documentos oficiales vigentes del MINERD y con 2-3 maestros antes de publicar.",
+    "TODO(erick): competencias específicas e indicadores de logro por grado y área: vacíos a propósito; no se inventa contenido curricular.",
+    "TODO(erick): Nivel Inicial no incluido; confirmar si hace falta.",
+    "TODO(erick): Secundario segundo ciclo tiene modalidades (Académica, Técnico Profesional, Artes) con áreas propias; confirmar cómo modelarlas.",
+    "TODO(erick): confirmar si Lenguas Extranjeras se imparte en Primario y desde qué grado."
+  ],
+  "nodes": [
+    {
+      "id": "do.pri",
+      "type": "level",
+      "code": "PRI",
+      "name": "Nivel Primario",
+      "children": [
+        {
+          "id": "do.pri.c1",
+          "type": "cycle",
+          "code": "PRI-C1",
+          "name": "Primer ciclo",
+          "children": [
+            {
+              "id": "do.pri.1",
+              "type": "grade",
+              "code": "PRI-1",
+              "name": "1.º de Primaria",
+              "children": [
+                {
+                  "id": "do.pri.1.len",
+                  "type": "area",
+                  "code": "LEN",
+                  "name": "Lengua Española"
+                },
+                {
+                  "id": "do.pri.1.mat",
+                  "type": "area",
+                  "code": "MAT",
+                  "name": "Matemática"
+                },
+                {
+                  "id": "do.pri.1.soc",
+                  "type": "area",
+                  "code": "SOC",
+                  "name": "Ciencias Sociales"
+                },
+                {
+                  "id": "do.pri.1.nat",
+                  "type": "area",
+                  "code": "NAT",
+                  "name": "Ciencias de la Naturaleza"
+                },
+                {
+                  "id": "do.pri.1.art",
+                  "type": "area",
+                  "code": "ART",
+                  "name": "Educación Artística"
+                },
+                {
+                  "id": "do.pri.1.efi",
+                  "type": "area",
+                  "code": "EFI",
+                  "name": "Educación Física"
+                },
+                {
+                  "id": "do.pri.1.fih",
+                  "type": "area",
+                  "code": "FIH",
+                  "name": "Formación Integral Humana y Religiosa"
+                }
+              ]
+            },
+            {
+              "id": "do.pri.2",
+              "type": "grade",
+              "code": "PRI-2",
+              "name": "2.º de Primaria",
+              "children": [
+                {
+                  "id": "do.pri.2.len",
+                  "type": "area",
+                  "code": "LEN",
+                  "name": "Lengua Española"
+                },
+                {
+                  "id": "do.pri.2.mat",
+                  "type": "area",
+                  "code": "MAT",
+                  "name": "Matemática"
+                },
+                {
+                  "id": "do.pri.2.soc",
+                  "type": "area",
+                  "code": "SOC",
+                  "name": "Ciencias Sociales"
+                },
+                {
+                  "id": "do.pri.2.nat",
+                  "type": "area",
+                  "code": "NAT",
+                  "name": "Ciencias de la Naturaleza"
+                },
+                {
+                  "id": "do.pri.2.art",
+                  "type": "area",
+                  "code": "ART",
+                  "name": "Educación Artística"
+                },
+                {
+                  "id": "do.pri.2.efi",
+                  "type": "area",
+                  "code": "EFI",
+                  "name": "Educación Física"
+                },
+                {
+                  "id": "do.pri.2.fih",
+                  "type": "area",
+                  "code": "FIH",
+                  "name": "Formación Integral Humana y Religiosa"
+                }
+              ]
+            },
+            {
+              "id": "do.pri.3",
+              "type": "grade",
+              "code": "PRI-3",
+              "name": "3.º de Primaria",
+              "children": [
+                {
+                  "id": "do.pri.3.len",
+                  "type": "area",
+                  "code": "LEN",
+                  "name": "Lengua Española"
+                },
+                {
+                  "id": "do.pri.3.mat",
+                  "type": "area",
+                  "code": "MAT",
+                  "name": "Matemática"
+                },
+                {
+                  "id": "do.pri.3.soc",
+                  "type": "area",
+                  "code": "SOC",
+                  "name": "Ciencias Sociales"
+                },
+                {
+                  "id": "do.pri.3.nat",
+                  "type": "area",
+                  "code": "NAT",
+                  "name": "Ciencias de la Naturaleza"
+                },
+                {
+                  "id": "do.pri.3.art",
+                  "type": "area",
+                  "code": "ART",
+                  "name": "Educación Artística"
+                },
+                {
+                  "id": "do.pri.3.efi",
+                  "type": "area",
+                  "code": "EFI",
+                  "name": "Educación Física"
+                },
+                {
+                  "id": "do.pri.3.fih",
+                  "type": "area",
+                  "code": "FIH",
+                  "name": "Formación Integral Humana y Religiosa"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "do.pri.c2",
+          "type": "cycle",
+          "code": "PRI-C2",
+          "name": "Segundo ciclo",
+          "children": [
+            {
+              "id": "do.pri.4",
+              "type": "grade",
+              "code": "PRI-4",
+              "name": "4.º de Primaria",
+              "children": [
+                {
+                  "id": "do.pri.4.len",
+                  "type": "area",
+                  "code": "LEN",
+                  "name": "Lengua Española"
+                },
+                {
+                  "id": "do.pri.4.mat",
+                  "type": "area",
+                  "code": "MAT",
+                  "name": "Matemática"
+                },
+                {
+                  "id": "do.pri.4.soc",
+                  "type": "area",
+                  "code": "SOC",
+                  "name": "Ciencias Sociales"
+                },
+                {
+                  "id": "do.pri.4.nat",
+                  "type": "area",
+                  "code": "NAT",
+                  "name": "Ciencias de la Naturaleza"
+                },
+                {
+                  "id": "do.pri.4.art",
+                  "type": "area",
+                  "code": "ART",
+                  "name": "Educación Artística"
+                },
+                {
+                  "id": "do.pri.4.efi",
+                  "type": "area",
+                  "code": "EFI",
+                  "name": "Educación Física"
+                },
+                {
+                  "id": "do.pri.4.fih",
+                  "type": "area",
+                  "code": "FIH",
+                  "name": "Formación Integral Humana y Religiosa"
+                }
+              ]
+            },
+            {
+              "id": "do.pri.5",
+              "type": "grade",
+              "code": "PRI-5",
+              "name": "5.º de Primaria",
+              "children": [
+                {
+                  "id": "do.pri.5.len",
+                  "type": "area",
+                  "code": "LEN",
+                  "name": "Lengua Española"
+                },
+                {
+                  "id": "do.pri.5.mat",
+                  "type": "area",
+                  "code": "MAT",
+                  "name": "Matemática"
+                },
+                {
+                  "id": "do.pri.5.soc",
+                  "type": "area",
+                  "code": "SOC",
+                  "name": "Ciencias Sociales"
+                },
+                {
+                  "id": "do.pri.5.nat",
+                  "type": "area",
+                  "code": "NAT",
+                  "name": "Ciencias de la Naturaleza"
+                },
+                {
+                  "id": "do.pri.5.art",
+                  "type": "area",
+                  "code": "ART",
+                  "name": "Educación Artística"
+                },
+                {
+                  "id": "do.pri.5.efi",
+                  "type": "area",
+                  "code": "EFI",
+                  "name": "Educación Física"
+                },
+                {
+                  "id": "do.pri.5.fih",
+                  "type": "area",
+                  "code": "FIH",
+                  "name": "Formación Integral Humana y Religiosa"
+                }
+              ]
+            },
+            {
+              "id": "do.pri.6",
+              "type": "grade",
+              "code": "PRI-6",
+              "name": "6.º de Primaria",
+              "children": [
+                {
+                  "id": "do.pri.6.len",
+                  "type": "area",
+                  "code": "LEN",
+                  "name": "Lengua Española"
+                },
+                {
+                  "id": "do.pri.6.mat",
+                  "type": "area",
+                  "code": "MAT",
+                  "name": "Matemática"
+                },
+                {
+                  "id": "do.pri.6.soc",
+                  "type": "area",
+                  "code": "SOC",
+                  "name": "Ciencias Sociales"
+                },
+                {
+                  "id": "do.pri.6.nat",
+                  "type": "area",
+                  "code": "NAT",
+                  "name": "Ciencias de la Naturaleza"
+                },
+                {
+                  "id": "do.pri.6.art",
+                  "type": "area",
+                  "code": "ART",
+                  "name": "Educación Artística"
+                },
+                {
+                  "id": "do.pri.6.efi",
+                  "type": "area",
+                  "code": "EFI",
+                  "name": "Educación Física"
+                },
+                {
+                  "id": "do.pri.6.fih",
+                  "type": "area",
+                  "code": "FIH",
+                  "name": "Formación Integral Humana y Religiosa"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "do.sec",
+      "type": "level",
+      "code": "SEC",
+      "name": "Nivel Secundario",
+      "children": [
+        {
+          "id": "do.sec.c1",
+          "type": "cycle",
+          "code": "SEC-C1",
+          "name": "Primer ciclo",
+          "children": [
+            {
+              "id": "do.sec.1",
+              "type": "grade",
+              "code": "SEC-1",
+              "name": "1.º de Secundaria",
+              "children": [
+                {
+                  "id": "do.sec.1.len",
+                  "type": "area",
+                  "code": "LEN",
+                  "name": "Lengua Española"
+                },
+                {
+                  "id": "do.sec.1.ing",
+                  "type": "area",
+                  "code": "ING",
+                  "name": "Lenguas Extranjeras (Inglés)"
+                },
+                {
+                  "id": "do.sec.1.fra",
+                  "type": "area",
+                  "code": "FRA",
+                  "name": "Lenguas Extranjeras (Francés)"
+                },
+                {
+                  "id": "do.sec.1.mat",
+                  "type": "area",
+                  "code": "MAT",
+                  "name": "Matemática"
+                },
+                {
+                  "id": "do.sec.1.soc",
+                  "type": "area",
+                  "code": "SOC",
+                  "name": "Ciencias Sociales"
+                },
+                {
+                  "id": "do.sec.1.nat",
+                  "type": "area",
+                  "code": "NAT",
+                  "name": "Ciencias de la Naturaleza"
+                },
+                {
+                  "id": "do.sec.1.art",
+                  "type": "area",
+                  "code": "ART",
+                  "name": "Educación Artística"
+                },
+                {
+                  "id": "do.sec.1.efi",
+                  "type": "area",
+                  "code": "EFI",
+                  "name": "Educación Física"
+                },
+                {
+                  "id": "do.sec.1.fih",
+                  "type": "area",
+                  "code": "FIH",
+                  "name": "Formación Integral Humana y Religiosa"
+                }
+              ]
+            },
+            {
+              "id": "do.sec.2",
+              "type": "grade",
+              "code": "SEC-2",
+              "name": "2.º de Secundaria",
+              "children": [
+                {
+                  "id": "do.sec.2.len",
+                  "type": "area",
+                  "code": "LEN",
+                  "name": "Lengua Española"
+                },
+                {
+                  "id": "do.sec.2.ing",
+                  "type": "area",
+                  "code": "ING",
+                  "name": "Lenguas Extranjeras (Inglés)"
+                },
+                {
+                  "id": "do.sec.2.fra",
+                  "type": "area",
+                  "code": "FRA",
+                  "name": "Lenguas Extranjeras (Francés)"
+                },
+                {
+                  "id": "do.sec.2.mat",
+                  "type": "area",
+                  "code": "MAT",
+                  "name": "Matemática"
+                },
+                {
+                  "id": "do.sec.2.soc",
+                  "type": "area",
+                  "code": "SOC",
+                  "name": "Ciencias Sociales"
+                },
+                {
+                  "id": "do.sec.2.nat",
+                  "type": "area",
+                  "code": "NAT",
+                  "name": "Ciencias de la Naturaleza"
+                },
+                {
+                  "id": "do.sec.2.art",
+                  "type": "area",
+                  "code": "ART",
+                  "name": "Educación Artística"
+                },
+                {
+                  "id": "do.sec.2.efi",
+                  "type": "area",
+                  "code": "EFI",
+                  "name": "Educación Física"
+                },
+                {
+                  "id": "do.sec.2.fih",
+                  "type": "area",
+                  "code": "FIH",
+                  "name": "Formación Integral Humana y Religiosa"
+                }
+              ]
+            },
+            {
+              "id": "do.sec.3",
+              "type": "grade",
+              "code": "SEC-3",
+              "name": "3.º de Secundaria",
+              "children": [
+                {
+                  "id": "do.sec.3.len",
+                  "type": "area",
+                  "code": "LEN",
+                  "name": "Lengua Española"
+                },
+                {
+                  "id": "do.sec.3.ing",
+                  "type": "area",
+                  "code": "ING",
+                  "name": "Lenguas Extranjeras (Inglés)"
+                },
+                {
+                  "id": "do.sec.3.fra",
+                  "type": "area",
+                  "code": "FRA",
+                  "name": "Lenguas Extranjeras (Francés)"
+                },
+                {
+                  "id": "do.sec.3.mat",
+                  "type": "area",
+                  "code": "MAT",
+                  "name": "Matemática"
+                },
+                {
+                  "id": "do.sec.3.soc",
+                  "type": "area",
+                  "code": "SOC",
+                  "name": "Ciencias Sociales"
+                },
+                {
+                  "id": "do.sec.3.nat",
+                  "type": "area",
+                  "code": "NAT",
+                  "name": "Ciencias de la Naturaleza"
+                },
+                {
+                  "id": "do.sec.3.art",
+                  "type": "area",
+                  "code": "ART",
+                  "name": "Educación Artística"
+                },
+                {
+                  "id": "do.sec.3.efi",
+                  "type": "area",
+                  "code": "EFI",
+                  "name": "Educación Física"
+                },
+                {
+                  "id": "do.sec.3.fih",
+                  "type": "area",
+                  "code": "FIH",
+                  "name": "Formación Integral Humana y Religiosa"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "do.sec.c2",
+          "type": "cycle",
+          "code": "SEC-C2",
+          "name": "Segundo ciclo",
+          "children": [
+            {
+              "id": "do.sec.4",
+              "type": "grade",
+              "code": "SEC-4",
+              "name": "4.º de Secundaria",
+              "children": [
+                {
+                  "id": "do.sec.4.len",
+                  "type": "area",
+                  "code": "LEN",
+                  "name": "Lengua Española"
+                },
+                {
+                  "id": "do.sec.4.ing",
+                  "type": "area",
+                  "code": "ING",
+                  "name": "Lenguas Extranjeras (Inglés)"
+                },
+                {
+                  "id": "do.sec.4.fra",
+                  "type": "area",
+                  "code": "FRA",
+                  "name": "Lenguas Extranjeras (Francés)"
+                },
+                {
+                  "id": "do.sec.4.mat",
+                  "type": "area",
+                  "code": "MAT",
+                  "name": "Matemática"
+                },
+                {
+                  "id": "do.sec.4.soc",
+                  "type": "area",
+                  "code": "SOC",
+                  "name": "Ciencias Sociales"
+                },
+                {
+                  "id": "do.sec.4.nat",
+                  "type": "area",
+                  "code": "NAT",
+                  "name": "Ciencias de la Naturaleza"
+                },
+                {
+                  "id": "do.sec.4.art",
+                  "type": "area",
+                  "code": "ART",
+                  "name": "Educación Artística"
+                },
+                {
+                  "id": "do.sec.4.efi",
+                  "type": "area",
+                  "code": "EFI",
+                  "name": "Educación Física"
+                },
+                {
+                  "id": "do.sec.4.fih",
+                  "type": "area",
+                  "code": "FIH",
+                  "name": "Formación Integral Humana y Religiosa"
+                }
+              ]
+            },
+            {
+              "id": "do.sec.5",
+              "type": "grade",
+              "code": "SEC-5",
+              "name": "5.º de Secundaria",
+              "children": [
+                {
+                  "id": "do.sec.5.len",
+                  "type": "area",
+                  "code": "LEN",
+                  "name": "Lengua Española"
+                },
+                {
+                  "id": "do.sec.5.ing",
+                  "type": "area",
+                  "code": "ING",
+                  "name": "Lenguas Extranjeras (Inglés)"
+                },
+                {
+                  "id": "do.sec.5.fra",
+                  "type": "area",
+                  "code": "FRA",
+                  "name": "Lenguas Extranjeras (Francés)"
+                },
+                {
+                  "id": "do.sec.5.mat",
+                  "type": "area",
+                  "code": "MAT",
+                  "name": "Matemática"
+                },
+                {
+                  "id": "do.sec.5.soc",
+                  "type": "area",
+                  "code": "SOC",
+                  "name": "Ciencias Sociales"
+                },
+                {
+                  "id": "do.sec.5.nat",
+                  "type": "area",
+                  "code": "NAT",
+                  "name": "Ciencias de la Naturaleza"
+                },
+                {
+                  "id": "do.sec.5.art",
+                  "type": "area",
+                  "code": "ART",
+                  "name": "Educación Artística"
+                },
+                {
+                  "id": "do.sec.5.efi",
+                  "type": "area",
+                  "code": "EFI",
+                  "name": "Educación Física"
+                },
+                {
+                  "id": "do.sec.5.fih",
+                  "type": "area",
+                  "code": "FIH",
+                  "name": "Formación Integral Humana y Religiosa"
+                }
+              ]
+            },
+            {
+              "id": "do.sec.6",
+              "type": "grade",
+              "code": "SEC-6",
+              "name": "6.º de Secundaria",
+              "children": [
+                {
+                  "id": "do.sec.6.len",
+                  "type": "area",
+                  "code": "LEN",
+                  "name": "Lengua Española"
+                },
+                {
+                  "id": "do.sec.6.ing",
+                  "type": "area",
+                  "code": "ING",
+                  "name": "Lenguas Extranjeras (Inglés)"
+                },
+                {
+                  "id": "do.sec.6.fra",
+                  "type": "area",
+                  "code": "FRA",
+                  "name": "Lenguas Extranjeras (Francés)"
+                },
+                {
+                  "id": "do.sec.6.mat",
+                  "type": "area",
+                  "code": "MAT",
+                  "name": "Matemática"
+                },
+                {
+                  "id": "do.sec.6.soc",
+                  "type": "area",
+                  "code": "SOC",
+                  "name": "Ciencias Sociales"
+                },
+                {
+                  "id": "do.sec.6.nat",
+                  "type": "area",
+                  "code": "NAT",
+                  "name": "Ciencias de la Naturaleza"
+                },
+                {
+                  "id": "do.sec.6.art",
+                  "type": "area",
+                  "code": "ART",
+                  "name": "Educación Artística"
+                },
+                {
+                  "id": "do.sec.6.efi",
+                  "type": "area",
+                  "code": "EFI",
+                  "name": "Educación Física"
+                },
+                {
+                  "id": "do.sec.6.fih",
+                  "type": "area",
+                  "code": "FIH",
+                  "name": "Formación Integral Humana y Religiosa"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

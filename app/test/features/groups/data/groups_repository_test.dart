@@ -20,8 +20,8 @@ void main() {
     for (final s in await repo.getStudents(groupId)) (s.listNumber, s.name),
   ];
 
-  test('schema v2 with groups and students', () {
-    expect(db.schemaVersion, 2);
+  test('schema version', () {
+    expect(db.schemaVersion, 3);
   });
 
   test('create group: client UUID and timestamps', () async {
