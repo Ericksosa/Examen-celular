@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 import '../l10n/l10n.dart';
+import '../router/app_router.dart';
 
 /// Temporary home screen until the first feature screens exist.
 class HomePlaceholderScreen extends StatelessWidget {
@@ -14,10 +16,28 @@ class HomePlaceholderScreen extends StatelessWidget {
       body: Center(
         child: Padding(
           padding: const EdgeInsets.all(24),
-          child: Text(
-            l10n.homeWelcome,
-            textAlign: TextAlign.center,
-            style: Theme.of(context).textTheme.titleMedium,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(
+                l10n.homeWelcome,
+                textAlign: TextAlign.center,
+                style: Theme.of(context).textTheme.titleMedium,
+              ),
+              const SizedBox(height: 32),
+              // Prototype entry points (scanner task).
+              FilledButton.tonalIcon(
+                onPressed: () => context.push(AppRoutes.answerSheet),
+                icon: const Icon(Icons.print_outlined),
+                label: Text(l10n.homeOpenAnswerSheet),
+              ),
+              const SizedBox(height: 12),
+              FilledButton.icon(
+                onPressed: () => context.push(AppRoutes.scanner),
+                icon: const Icon(Icons.document_scanner_outlined),
+                label: Text(l10n.homeOpenScanner),
+              ),
+            ],
           ),
         ),
       ),

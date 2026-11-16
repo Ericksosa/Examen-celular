@@ -32,6 +32,25 @@ dependencies:
   # i18n (version pinned by flutter_localizations)
   intl: ^0.20.2
 
+  # Answer sheet PDF (QR drawn locally via package:barcode, re-exported by pdf)
+  pdf: ^3.13.1
+  printing: ^5.15.1
+
+  # Scanner: camera + on-device OpenCV (FFI, not available on web)
+  camera: ^0.12.2
+  opencv_dart: ^2.2.2
+
+# Only the OpenCV modules the scanner uses, to keep the app small.
+hooks:
+  user_defines:
+    dartcv4:
+      include_modules:
+        - imgproc # warp, blur, thresholds
+        - imgcodecs # decode camera JPEG / fixture images
+        - objdetect # QRCodeDetector
+        - calib3d # required by objdetect (pulls features2d + flann)
+        - aruco # corner fiducials
+
 dev_dependencies:
   flutter_test:
     sdk: flutter

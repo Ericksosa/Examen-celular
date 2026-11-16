@@ -15,5 +15,145 @@
   "goHome": "Ir al inicio",
   "@goHome": {
     "description": "Botón para volver a la pantalla de inicio."
+  },
+  "homeOpenAnswerSheet": "Hoja de respuestas (prueba)",
+  "@homeOpenAnswerSheet": {
+    "description": "Botón provisional en el inicio para ver la hoja de respuestas de ejemplo."
+  },
+  "homeOpenScanner": "Escanear hoja (prueba)",
+  "@homeOpenScanner": {
+    "description": "Botón provisional en el inicio para abrir el escáner."
+  },
+  "answerSheetTitle": "Hoja de respuestas",
+  "@answerSheetTitle": {
+    "description": "Título impreso en la hoja de respuestas."
+  },
+  "answerSheetInfo": "{exam} · Versión {version} · Estudiante {student}",
+  "@answerSheetInfo": {
+    "description": "Línea impresa bajo el título con el examen, la versión y el número del estudiante.",
+    "placeholders": {
+      "exam": {
+        "type": "String"
+      },
+      "version": {
+        "type": "String"
+      },
+      "student": {
+        "type": "String"
+      }
+    }
+  },
+  "answerSheetNameLabel": "Nombre:",
+  "@answerSheetNameLabel": {
+    "description": "Etiqueta del campo para escribir el nombre a mano."
+  },
+  "answerSheetInstructions": "Rellena por completo un solo círculo por pregunta, con lápiz o bolígrafo oscuro. Si te equivocas, borra bien.",
+  "@answerSheetInstructions": {
+    "description": "Instrucciones impresas en la hoja de respuestas."
+  },
+  "answerSheetSampleExam": "Examen de prueba",
+  "@answerSheetSampleExam": {
+    "description": "Nombre del examen de ejemplo en la vista previa del prototipo."
+  },
+  "answerSheetPreviewTitle": "Hoja de respuestas",
+  "@answerSheetPreviewTitle": {
+    "description": "Título de la pantalla de vista previa de la hoja."
+  },
+  "scannerTitle": "Escanear hoja",
+  "@scannerTitle": {
+    "description": "Título de la pantalla del escáner."
+  },
+  "scannerHint": "Encuadra la hoja completa: que se vean las 4 esquinas.",
+  "@scannerHint": {
+    "description": "Guía sobre la vista de la cámara."
+  },
+  "scannerCapture": "Tomar foto",
+  "@scannerCapture": {
+    "description": "Botón para tomar la foto manualmente."
+  },
+  "scannerProcessing": "Leyendo la hoja…",
+  "@scannerProcessing": {
+    "description": "Mensaje mientras se procesa la foto."
+  },
+  "scannerPermissionDenied": "Sin permiso de cámara no podemos leer las hojas. Actívalo en los ajustes del teléfono.",
+  "@scannerPermissionDenied": {
+    "description": "Error cuando se niega el permiso de cámara."
+  },
+  "scannerNoCamera": "No encontramos una cámara en este dispositivo.",
+  "@scannerNoCamera": {
+    "description": "Error cuando no hay cámara."
+  },
+  "scannerUnsupported": "El escáner todavía no está disponible en esta plataforma.",
+  "@scannerUnsupported": {
+    "description": "Mensaje en plataformas sin escáner (por ejemplo, web)."
+  },
+  "scanErrorSheetNotFound": "No encontramos la hoja. Asegúrate de que se vean las 4 esquinas y vuelve a intentarlo.",
+  "@scanErrorSheetNotFound": {
+    "description": "Error cuando no se detectan los marcadores de la hoja."
+  },
+  "scanReviewTitle": "Revisar respuestas",
+  "@scanReviewTitle": {
+    "description": "Título de la pantalla de revisión."
+  },
+  "scanReviewSheetInfo": "Examen {examId} · Versión {version} · Estudiante {studentId}",
+  "@scanReviewSheetInfo": {
+    "description": "Datos leídos del código QR.",
+    "placeholders": {
+      "examId": {
+        "type": "String"
+      },
+      "version": {
+        "type": "String"
+      },
+      "studentId": {
+        "type": "String"
+      }
+    }
+  },
+  "scanReviewQrMissing": "No se pudo leer el código QR. Tendrás que indicar el estudiante a mano.",
+  "@scanReviewQrMissing": {
+    "description": "Aviso cuando el QR no se pudo leer."
+  },
+  "scanReviewDoubtfulCount": "{count, plural, =0{Sin respuestas dudosas} =1{1 respuesta dudosa: revísala} other{{count} respuestas dudosas: revísalas}}",
+  "@scanReviewDoubtfulCount": {
+    "description": "Resumen de respuestas dudosas.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "scanReasonMultiple": "Más de una marca",
+  "@scanReasonMultiple": {
+    "description": "Motivo de duda: varias burbujas marcadas."
+  },
+  "scanReasonUncertain": "Marca débil o borrada",
+  "@scanReasonUncertain": {
+    "description": "Motivo de duda: marca tenue o borrada a medias."
+  },
+  "scanReasonBlank": "En blanco",
+  "@scanReasonBlank": {
+    "description": "Pregunta sin respuesta."
+  },
+  "scanReviewEdited": "Corregida a mano",
+  "@scanReviewEdited": {
+    "description": "Indica que el maestro cambió la respuesta."
+  },
+  "scanReviewTapHint": "Toca una burbuja para corregirla.",
+  "@scanReviewTapHint": {
+    "description": "Ayuda en la pantalla de revisión."
+  },
+  "scanAgain": "Escanear otra hoja",
+  "@scanAgain": {
+    "description": "Botón para volver al escáner."
+  },
+  "scanReadTime": "Leída en {ms} ms",
+  "@scanReadTime": {
+    "description": "Tiempo que tomó leer la hoja.",
+    "placeholders": {
+      "ms": {
+        "type": "int"
+      }
+    }
   }
 }

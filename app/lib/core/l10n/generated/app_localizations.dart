@@ -117,6 +117,168 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Ir al inicio'**
   String get goHome;
+
+  /// Botón provisional en el inicio para ver la hoja de respuestas de ejemplo.
+  ///
+  /// In es, this message translates to:
+  /// **'Hoja de respuestas (prueba)'**
+  String get homeOpenAnswerSheet;
+
+  /// Botón provisional en el inicio para abrir el escáner.
+  ///
+  /// In es, this message translates to:
+  /// **'Escanear hoja (prueba)'**
+  String get homeOpenScanner;
+
+  /// Título impreso en la hoja de respuestas.
+  ///
+  /// In es, this message translates to:
+  /// **'Hoja de respuestas'**
+  String get answerSheetTitle;
+
+  /// Línea impresa bajo el título con el examen, la versión y el número del estudiante.
+  ///
+  /// In es, this message translates to:
+  /// **'{exam} · Versión {version} · Estudiante {student}'**
+  String answerSheetInfo(String exam, String version, String student);
+
+  /// Etiqueta del campo para escribir el nombre a mano.
+  ///
+  /// In es, this message translates to:
+  /// **'Nombre:'**
+  String get answerSheetNameLabel;
+
+  /// Instrucciones impresas en la hoja de respuestas.
+  ///
+  /// In es, this message translates to:
+  /// **'Rellena por completo un solo círculo por pregunta, con lápiz o bolígrafo oscuro. Si te equivocas, borra bien.'**
+  String get answerSheetInstructions;
+
+  /// Nombre del examen de ejemplo en la vista previa del prototipo.
+  ///
+  /// In es, this message translates to:
+  /// **'Examen de prueba'**
+  String get answerSheetSampleExam;
+
+  /// Título de la pantalla de vista previa de la hoja.
+  ///
+  /// In es, this message translates to:
+  /// **'Hoja de respuestas'**
+  String get answerSheetPreviewTitle;
+
+  /// Título de la pantalla del escáner.
+  ///
+  /// In es, this message translates to:
+  /// **'Escanear hoja'**
+  String get scannerTitle;
+
+  /// Guía sobre la vista de la cámara.
+  ///
+  /// In es, this message translates to:
+  /// **'Encuadra la hoja completa: que se vean las 4 esquinas.'**
+  String get scannerHint;
+
+  /// Botón para tomar la foto manualmente.
+  ///
+  /// In es, this message translates to:
+  /// **'Tomar foto'**
+  String get scannerCapture;
+
+  /// Mensaje mientras se procesa la foto.
+  ///
+  /// In es, this message translates to:
+  /// **'Leyendo la hoja…'**
+  String get scannerProcessing;
+
+  /// Error cuando se niega el permiso de cámara.
+  ///
+  /// In es, this message translates to:
+  /// **'Sin permiso de cámara no podemos leer las hojas. Actívalo en los ajustes del teléfono.'**
+  String get scannerPermissionDenied;
+
+  /// Error cuando no hay cámara.
+  ///
+  /// In es, this message translates to:
+  /// **'No encontramos una cámara en este dispositivo.'**
+  String get scannerNoCamera;
+
+  /// Mensaje en plataformas sin escáner (por ejemplo, web).
+  ///
+  /// In es, this message translates to:
+  /// **'El escáner todavía no está disponible en esta plataforma.'**
+  String get scannerUnsupported;
+
+  /// Error cuando no se detectan los marcadores de la hoja.
+  ///
+  /// In es, this message translates to:
+  /// **'No encontramos la hoja. Asegúrate de que se vean las 4 esquinas y vuelve a intentarlo.'**
+  String get scanErrorSheetNotFound;
+
+  /// Título de la pantalla de revisión.
+  ///
+  /// In es, this message translates to:
+  /// **'Revisar respuestas'**
+  String get scanReviewTitle;
+
+  /// Datos leídos del código QR.
+  ///
+  /// In es, this message translates to:
+  /// **'Examen {examId} · Versión {version} · Estudiante {studentId}'**
+  String scanReviewSheetInfo(String examId, String version, String studentId);
+
+  /// Aviso cuando el QR no se pudo leer.
+  ///
+  /// In es, this message translates to:
+  /// **'No se pudo leer el código QR. Tendrás que indicar el estudiante a mano.'**
+  String get scanReviewQrMissing;
+
+  /// Resumen de respuestas dudosas.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =0{Sin respuestas dudosas} =1{1 respuesta dudosa: revísala} other{{count} respuestas dudosas: revísalas}}'**
+  String scanReviewDoubtfulCount(int count);
+
+  /// Motivo de duda: varias burbujas marcadas.
+  ///
+  /// In es, this message translates to:
+  /// **'Más de una marca'**
+  String get scanReasonMultiple;
+
+  /// Motivo de duda: marca tenue o borrada a medias.
+  ///
+  /// In es, this message translates to:
+  /// **'Marca débil o borrada'**
+  String get scanReasonUncertain;
+
+  /// Pregunta sin respuesta.
+  ///
+  /// In es, this message translates to:
+  /// **'En blanco'**
+  String get scanReasonBlank;
+
+  /// Indica que el maestro cambió la respuesta.
+  ///
+  /// In es, this message translates to:
+  /// **'Corregida a mano'**
+  String get scanReviewEdited;
+
+  /// Ayuda en la pantalla de revisión.
+  ///
+  /// In es, this message translates to:
+  /// **'Toca una burbuja para corregirla.'**
+  String get scanReviewTapHint;
+
+  /// Botón para volver al escáner.
+  ///
+  /// In es, this message translates to:
+  /// **'Escanear otra hoja'**
+  String get scanAgain;
+
+  /// Tiempo que tomó leer la hoja.
+  ///
+  /// In es, this message translates to:
+  /// **'Leída en {ms} ms'**
+  String scanReadTime(int ms);
 }
 
 class _AppLocalizationsDelegate
