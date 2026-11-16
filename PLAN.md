@@ -90,12 +90,12 @@
 - [x] Tests: validación (al menos una correcta, opciones no vacías), filtros.
 
 ### 1.4 Editor de exámenes (`features/exams`)
-- [ ] Tablas: `exams` (id, teacher, group_id, título, instrucciones, modo: `printed` en fase 1, puntaje total, escala, estado: borrador/listo/corregido, timestamps), `exam_questions` (exam_id, question_id, orden, puntos).
-- [ ] Crear examen: elegir grupo, título, instrucciones; agregar preguntas desde el banco o crear nuevas en el momento (se guardan en el banco).
-- [ ] Reordenar preguntas, asignar puntos, ver puntaje total.
-- [ ] Vista previa del examen.
-- [ ] Límite del plan gratis aplicado vía un servicio de "entitlements" (ver 1.14; en esta tarea solo el gancho, sin compras).
-- [ ] Tests: puntaje total, reordenamiento, edición de una pregunta compartida entre exámenes.
+- [x] Tablas: `exams` (id, teacher, group_id, título, instrucciones, modo: `printed` en fase 1, puntaje total, escala, estado: borrador/listo/corregido, timestamps), `exam_questions` (exam_id, question_id, orden, puntos). *(El puntaje total no se guarda: se calcula sumando `exam_questions.points`.)*
+- [x] Crear examen: elegir grupo, título, instrucciones; agregar preguntas desde el banco o crear nuevas en el momento (se guardan en el banco).
+- [x] Reordenar preguntas, asignar puntos, ver puntaje total.
+- [x] Vista previa del examen.
+- [x] Límite del plan gratis aplicado vía un servicio de "entitlements" (ver 1.14; en esta tarea solo el gancho, sin compras).
+- [x] Tests: puntaje total, reordenamiento, edición de una pregunta compartida entre exámenes.
 
 ### 1.5 Versiones A/B/C/D (`features/exams`)
 - [ ] Tabla `exam_versions`: id, exam_id, letra, semilla, orden de preguntas, orden de opciones por pregunta, clave de respuestas.
