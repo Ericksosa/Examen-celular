@@ -65,11 +65,11 @@
 **Criterio:** ≥ 99% y ninguna doble marca leída como respuesta válida (debe quedar como "dudosa").
 
 ### 1.1 Grupos y estudiantes (`features/groups`)
-- [ ] Tablas Drift: `groups` (id UUID, nombre, grado, área, año escolar, archivado, timestamps, `deleted_at`), `students` (id UUID, group_id, nombre, número de lista, timestamps, `deleted_at`).
-- [ ] **Todas las tablas sincronizables** usan UUID generado en el cliente, `updated_at` y borrado lógico (`deleted_at`). Aplicar este patrón al resto del plan.
-- [ ] Pantallas: lista de grupos, crear/editar/archivar grupo, detalle con estudiantes, agregar/editar/eliminar estudiante, reordenar número de lista.
-- [ ] Importar estudiantes desde Excel (.xlsx) y CSV con vista previa, mapeo de columnas y reporte de filas descartadas.
-- [ ] Tests: importación con columnas en otro orden, filas vacías, duplicados, tildes y ñ, archivos de 200+ filas.
+- [x] Tablas Drift: `groups` (id UUID, nombre, grado, área, año escolar, archivado, timestamps, `deleted_at`), `students` (id UUID, group_id, nombre, número de lista, timestamps, `deleted_at`).
+- [x] **Todas las tablas sincronizables** usan UUID generado en el cliente, `updated_at` y borrado lógico (`deleted_at`). Aplicar este patrón al resto del plan.
+- [x] Pantallas: lista de grupos, crear/editar/archivar grupo, detalle con estudiantes, agregar/editar/eliminar estudiante, reordenar número de lista.
+- [x] Importar estudiantes desde Excel (.xlsx) y CSV con vista previa, mapeo de columnas y reporte de filas descartadas.
+- [x] Tests: importación con columnas en otro orden, filas vacías, duplicados, tildes y ñ, archivos de 200+ filas.
 **Criterio:** crear un grupo con 40 estudiantes importados desde Excel sin internet.
 
 ### 1.2 Módulos de currículo (`features/curriculum`)

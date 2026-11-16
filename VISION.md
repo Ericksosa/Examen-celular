@@ -267,7 +267,7 @@ Inversión: ~US$2,000 en efectivo el primer año; ~1,400 horas de desarrollo en 
 ### Fase 1 — Primera versión (meses 1–4)
 **Objetivo:** competir con ZipGrade, con currículo de RD.
 - [ ] Cuentas de maestro (correo, Google, Apple).
-- [ ] Grupos y listas de estudiantes (importar desde Excel/CSV).
+- [x] Grupos y listas de estudiantes (importar desde Excel/CSV).
 - [ ] Editor de exámenes (selección múltiple y verdadero/falso primero).
 - [ ] Banco de preguntas personal con la estructura del currículo de RD.
 - [ ] Versiones A/B/C/D.
