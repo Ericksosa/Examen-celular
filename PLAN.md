@@ -73,13 +73,13 @@
 **Criterio:** crear un grupo con 40 estudiantes importados desde Excel sin internet.
 
 ### 1.2 Módulos de currículo (`features/curriculum`)
-- [ ] Tablas Drift: `curriculum_modules` (id, país, nombre, versión, idioma), `curriculum_nodes` (id, module_id, parent_id, tipo: nivel/ciclo/grado/área/competencia/indicador, código, nombre, orden).
-- [ ] Formato de módulo como **JSON en assets** (`assets/curriculum/<pais>.json`) + cargador que lo importa a Drift en el primer arranque y al actualizar versión.
-- [ ] Módulo **genérico** (materias y grados universales) para países sin módulo.
-- [ ] Módulo **RD**: solo estructura de niveles, ciclos, grados y áreas. Competencias e indicadores **vacíos** con `TODO(erick): validar con documentos oficiales del MINERD` 🛑 (no inventar contenido curricular).
-- [ ] Selector de país/currículo en el onboarding (se usa en 1.10).
-- [ ] Documentar el formato en `docs/formato-curriculo.md` para agregar países sin tocar código.
-- [ ] Tests: carga del JSON, árbol consistente, actualización de versión sin perder datos del maestro.
+- [x] Tablas Drift: `curriculum_modules` (id, país, nombre, versión, idioma), `curriculum_nodes` (id, module_id, parent_id, tipo: nivel/ciclo/grado/área/competencia/indicador, código, nombre, orden).
+- [x] Formato de módulo como **JSON en assets** (`assets/curriculum/<pais>.json`) + cargador que lo importa a Drift en el primer arranque y al actualizar versión.
+- [x] Módulo **genérico** (materias y grados universales) para países sin módulo.
+- [ ] Módulo **RD**: solo estructura de niveles, ciclos, grados y áreas. Competencias e indicadores **vacíos** con `TODO(erick): validar con documentos oficiales del MINERD` 🛑 (no inventar contenido curricular). *(Estructura en borrador hecha en `assets/curriculum/do.json`; falta la validación de Erick, ver §5.)*
+- [ ] Selector de país/currículo en el onboarding (se usa en 1.10). *(Listo el proveedor `curriculumModulesProvider`; la pantalla se hace en 1.10.)*
+- [x] Documentar el formato en `docs/formato-curriculo.md` para agregar países sin tocar código.
+- [x] Tests: carga del JSON, árbol consistente, actualización de versión sin perder datos del maestro.
 
 ### 1.3 Banco de preguntas (`features/question_bank`)
 - [ ] Tabla `questions`: id, autor, tipo (`multiple_choice`, `true_false` en fase 1), enunciado, opciones (JSON), respuesta correcta, puntos por defecto, `curriculum_node_ids`, visibilidad (privada; compartida queda para fase 3), timestamps.
@@ -321,6 +321,7 @@
 | Fecha | Tarea | Qué falta | Quién | Estado |
 |---|---|---|---|---|
 | 2026-11-16 | 1.0 (y por lo tanto 1.7) | ≥ 30 fotos reales de hojas llenadas a mano en `app/test/fixtures/sheets/real/`, cada una con su `.json` de respuestas (ver el README de esa carpeta). Las sintéticas ya pasan: 100 % de burbujas, 0 errores silenciosos (`docs/escaner-exactitud.md`). | Erick | Abierto |
+| 2026-11-16 | 1.2 (y 1.3 para etiquetar con competencias) | Validar `app/assets/curriculum/do.json` con documentos oficiales del MINERD y 2–3 maestros: niveles, ciclos, grados y áreas; Nivel Inicial; modalidades de Secundario 2.º ciclo; Lenguas Extranjeras en Primario; competencias e indicadores. Pendientes en el campo `_todo` del archivo. | Erick | Abierto |
 
 ## 6. Lo que necesita Erick (resumen)
 
