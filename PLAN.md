@@ -82,12 +82,12 @@
 - [x] Tests: carga del JSON, árbol consistente, actualización de versión sin perder datos del maestro.
 
 ### 1.3 Banco de preguntas (`features/question_bank`)
-- [ ] Tabla `questions`: id, autor, tipo (`multiple_choice`, `true_false` en fase 1), enunciado, opciones (JSON), respuesta correcta, puntos por defecto, `curriculum_node_ids`, visibilidad (privada; compartida queda para fase 3), timestamps.
-- [ ] Editor de pregunta: enunciado con texto enriquecido básico (negrita, cursiva, símbolos matemáticos comunes), 2–6 opciones, imagen opcional (desde galería o cámara, guardada localmente).
-- [ ] Etiquetado con nodos del currículo (grado, área, competencia si existe).
-- [ ] Lista con búsqueda y filtros (grado, área, tipo, etiqueta).
-- [ ] Duplicar y eliminar preguntas.
-- [ ] Tests: validación (al menos una correcta, opciones no vacías), filtros.
+- [x] Tabla `questions`: id, autor, tipo (`multiple_choice`, `true_false` en fase 1), enunciado, opciones (JSON), respuesta correcta, puntos por defecto, `curriculum_node_ids`, visibilidad (privada; compartida queda para fase 3), timestamps.
+- [x] Editor de pregunta: enunciado con texto enriquecido básico (negrita, cursiva, símbolos matemáticos comunes), 2–6 opciones, imagen opcional (desde galería o cámara, guardada localmente).
+- [x] Etiquetado con nodos del currículo (grado, área, competencia si existe).
+- [x] Lista con búsqueda y filtros (grado, área, tipo, etiqueta).
+- [x] Duplicar y eliminar preguntas.
+- [x] Tests: validación (al menos una correcta, opciones no vacías), filtros.
 
 ### 1.4 Editor de exámenes (`features/exams`)
 - [ ] Tablas: `exams` (id, teacher, group_id, título, instrucciones, modo: `printed` en fase 1, puntaje total, escala, estado: borrador/listo/corregido, timestamps), `exam_questions` (exam_id, question_id, orden, puntos).
