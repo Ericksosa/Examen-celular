@@ -1,6 +1,10 @@
 import 'package:go_router/go_router.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
+import '../../features/groups/presentation/group_detail_screen.dart';
+import '../../features/groups/presentation/group_form_screen.dart';
+import '../../features/groups/presentation/groups_list_screen.dart';
+import '../../features/groups/presentation/student_import_screen.dart';
 import '../../features/print/presentation/answer_sheet_preview_screen.dart';
 import '../../features/scanner/presentation/scanner_routes.dart';
 import '../widgets/home_placeholder_screen.dart';
@@ -14,6 +18,12 @@ abstract final class AppRoutes {
   static const String answerSheet = '/print/answer-sheet';
   static const String scanner = '/scanner';
   static const String scanReview = '/scanner/review';
+  static const String groups = '/groups';
+  static const String groupsArchived = '/groups/archived';
+  static const String groupNew = '/groups/new';
+  static String group(String id) => '/groups/$id';
+  static String groupEdit(String id) => '/groups/$id/edit';
+  static String groupImport(String id) => '/groups/$id/import';
 }
 
 @Riverpod(keepAlive: true)
@@ -30,6 +40,38 @@ GoRouter appRouter(Ref ref) {
         builder: (context, state) => const AnswerSheetPreviewScreen(),
       ),
       ...buildScannerRoutes(),
+      GoRoute(
+        path: AppRoutes.groups,
+        builder: (context, state) => const GroupsListScreen(),
+        routes: [
+          // Static segments before ':id' so they are not read as an id.
+          GoRoute(
+            path: 'archived',
+            builder: (context, state) => const GroupsListScreen(archived: true),
+          ),
+          GoRoute(
+            path: 'new',
+            builder: (context, state) => const GroupFormScreen(),
+          ),
+          GoRoute(
+            path: ':id',
+            builder: (context, state) =>
+                GroupDetailScreen(groupId: state.pathParameters['id']!),
+            routes: [
+              GoRoute(
+                path: 'edit',
+                builder: (context, state) =>
+                    GroupFormScreen(groupId: state.pathParameters['id']),
+              ),
+              GoRoute(
+                path: 'import',
+                builder: (context, state) =>
+                    StudentImportScreen(groupId: state.pathParameters['id']!),
+              ),
+            ],
+          ),
+        ],
+      ),
     ],
     errorBuilder: (context, state) => const NotFoundScreen(),
   );

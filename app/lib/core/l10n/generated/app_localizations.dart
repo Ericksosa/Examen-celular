@@ -279,6 +279,312 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Leída en {ms} ms'**
   String scanReadTime(int ms);
+
+  /// Botón del inicio para abrir la lista de grupos.
+  ///
+  /// In es, this message translates to:
+  /// **'Mis grupos'**
+  String get homeOpenGroups;
+
+  /// Título de la lista de grupos activos.
+  ///
+  /// In es, this message translates to:
+  /// **'Mis grupos'**
+  String get groupsTitle;
+
+  /// Título de la lista de grupos archivados.
+  ///
+  /// In es, this message translates to:
+  /// **'Grupos archivados'**
+  String get groupsArchivedTitle;
+
+  /// Estado vacío de la lista de grupos.
+  ///
+  /// In es, this message translates to:
+  /// **'Todavía no tienes grupos. Crea uno para agregar a tus estudiantes.'**
+  String get groupsEmpty;
+
+  /// Estado vacío de la lista de grupos archivados.
+  ///
+  /// In es, this message translates to:
+  /// **'No tienes grupos archivados.'**
+  String get groupsArchivedEmpty;
+
+  /// Acción para ver los grupos archivados.
+  ///
+  /// In es, this message translates to:
+  /// **'Ver archivados'**
+  String get groupsShowArchived;
+
+  /// Botón y título para crear un grupo.
+  ///
+  /// In es, this message translates to:
+  /// **'Nuevo grupo'**
+  String get groupNew;
+
+  /// Acción y título para editar un grupo.
+  ///
+  /// In es, this message translates to:
+  /// **'Editar grupo'**
+  String get groupEdit;
+
+  /// Campo del formulario de grupo.
+  ///
+  /// In es, this message translates to:
+  /// **'Nombre del grupo'**
+  String get groupFieldName;
+
+  /// Ejemplo en el campo de nombre del grupo.
+  ///
+  /// In es, this message translates to:
+  /// **'Ej.: 4to B'**
+  String get groupFieldNameHint;
+
+  /// Error de validación de un campo obligatorio.
+  ///
+  /// In es, this message translates to:
+  /// **'Este campo es obligatorio.'**
+  String get fieldRequired;
+
+  /// Campo del formulario de grupo.
+  ///
+  /// In es, this message translates to:
+  /// **'Grado'**
+  String get groupFieldGrade;
+
+  /// Campo del formulario de grupo.
+  ///
+  /// In es, this message translates to:
+  /// **'Área o asignatura'**
+  String get groupFieldSubjectArea;
+
+  /// Campo del formulario de grupo.
+  ///
+  /// In es, this message translates to:
+  /// **'Año escolar'**
+  String get groupFieldSchoolYear;
+
+  /// Botón genérico para guardar.
+  ///
+  /// In es, this message translates to:
+  /// **'Guardar'**
+  String get save;
+
+  /// Botón genérico para cancelar.
+  ///
+  /// In es, this message translates to:
+  /// **'Cancelar'**
+  String get cancel;
+
+  /// Botón genérico para eliminar.
+  ///
+  /// In es, this message translates to:
+  /// **'Eliminar'**
+  String get delete;
+
+  /// Acción para archivar un grupo.
+  ///
+  /// In es, this message translates to:
+  /// **'Archivar'**
+  String get groupArchive;
+
+  /// Acción para volver a activar un grupo archivado.
+  ///
+  /// In es, this message translates to:
+  /// **'Desarchivar'**
+  String get groupUnarchive;
+
+  /// Aviso en el detalle de un grupo archivado.
+  ///
+  /// In es, this message translates to:
+  /// **'Este grupo está archivado.'**
+  String get groupArchivedBanner;
+
+  /// Acción para eliminar un grupo.
+  ///
+  /// In es, this message translates to:
+  /// **'Eliminar grupo'**
+  String get groupDelete;
+
+  /// Confirmación antes de eliminar un grupo.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Eliminar el grupo «{name}» y todos sus estudiantes?'**
+  String groupDeleteConfirm(String name);
+
+  /// Cantidad de estudiantes de un grupo.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =0{Sin estudiantes} =1{1 estudiante} other{{count} estudiantes}}'**
+  String groupStudentCount(int count);
+
+  /// Estado vacío del detalle de un grupo.
+  ///
+  /// In es, this message translates to:
+  /// **'Este grupo no tiene estudiantes. Agrégalos uno a uno o impórtalos desde Excel o CSV.'**
+  String get groupStudentsEmpty;
+
+  /// Botón y título para agregar un estudiante.
+  ///
+  /// In es, this message translates to:
+  /// **'Agregar estudiante'**
+  String get studentAdd;
+
+  /// Acción y título para editar un estudiante.
+  ///
+  /// In es, this message translates to:
+  /// **'Editar estudiante'**
+  String get studentEdit;
+
+  /// Campo del diálogo de estudiante.
+  ///
+  /// In es, this message translates to:
+  /// **'Nombre del estudiante'**
+  String get studentFieldName;
+
+  /// Confirmación antes de eliminar un estudiante.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Quitar a {name} de la lista?'**
+  String studentDeleteConfirm(String name);
+
+  /// Ayuda sobre la lista de estudiantes.
+  ///
+  /// In es, this message translates to:
+  /// **'Mantén presionado un estudiante y arrástralo para cambiar su número de lista.'**
+  String get studentReorderHint;
+
+  /// Acción para importar estudiantes.
+  ///
+  /// In es, this message translates to:
+  /// **'Importar desde Excel o CSV'**
+  String get studentsImport;
+
+  /// Título de la pantalla de importación.
+  ///
+  /// In es, this message translates to:
+  /// **'Importar estudiantes'**
+  String get importTitle;
+
+  /// Explicación al abrir la importación.
+  ///
+  /// In es, this message translates to:
+  /// **'Elige un archivo .xlsx o .csv con la lista de tus estudiantes. Antes de guardar verás una vista previa.'**
+  String get importIntro;
+
+  /// Botón para elegir el archivo a importar.
+  ///
+  /// In es, this message translates to:
+  /// **'Elegir archivo'**
+  String get importPickFile;
+
+  /// Botón para elegir otro archivo.
+  ///
+  /// In es, this message translates to:
+  /// **'Cambiar archivo'**
+  String get importChangeFile;
+
+  /// Error al leer el archivo.
+  ///
+  /// In es, this message translates to:
+  /// **'No pudimos leer el archivo. Revisa que sea un .xlsx o .csv válido.'**
+  String get importReadError;
+
+  /// El archivo está vacío.
+  ///
+  /// In es, this message translates to:
+  /// **'El archivo no tiene filas con datos.'**
+  String get importFileEmpty;
+
+  /// Casilla para indicar si hay fila de encabezados.
+  ///
+  /// In es, this message translates to:
+  /// **'La primera fila tiene los títulos de las columnas'**
+  String get importHasHeader;
+
+  /// Selector de la columna del nombre.
+  ///
+  /// In es, this message translates to:
+  /// **'Columna del nombre'**
+  String get importNameColumn;
+
+  /// Selector de la columna de apellidos.
+  ///
+  /// In es, this message translates to:
+  /// **'Columna de apellidos (opcional)'**
+  String get importSurnameColumn;
+
+  /// Selector de la columna del número de lista.
+  ///
+  /// In es, this message translates to:
+  /// **'Columna del número de lista (opcional)'**
+  String get importNumberColumn;
+
+  /// Opción para no usar una columna.
+  ///
+  /// In es, this message translates to:
+  /// **'Ninguna'**
+  String get importNoColumn;
+
+  /// Opción de columna con su letra y un ejemplo.
+  ///
+  /// In es, this message translates to:
+  /// **'Columna {letter}: {sample}'**
+  String importColumnLabel(String letter, String sample);
+
+  /// Título de la vista previa.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =1{Se importará 1 estudiante} other{Se importarán {count} estudiantes}}'**
+  String importPreviewTitle(int count);
+
+  /// Título del reporte de filas descartadas.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =1{1 fila descartada} other{{count} filas descartadas}}'**
+  String importDiscardedTitle(int count);
+
+  /// Motivo de descarte.
+  ///
+  /// In es, this message translates to:
+  /// **'Fila vacía'**
+  String get importDiscardEmpty;
+
+  /// Motivo de descarte.
+  ///
+  /// In es, this message translates to:
+  /// **'Sin nombre'**
+  String get importDiscardMissingName;
+
+  /// Motivo de descarte.
+  ///
+  /// In es, this message translates to:
+  /// **'Nombre repetido'**
+  String get importDiscardDuplicate;
+
+  /// Número de fila en el archivo.
+  ///
+  /// In es, this message translates to:
+  /// **'Fila {row}'**
+  String importRowLabel(int row);
+
+  /// Botón para confirmar la importación.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =1{Importar 1 estudiante} other{Importar {count} estudiantes}}'**
+  String importConfirm(int count);
+
+  /// Mensaje al terminar la importación.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =1{Se importó 1 estudiante.} other{Se importaron {count} estudiantes.}}'**
+  String importDone(int count);
+
+  /// Aviso cuando la vista previa queda vacía.
+  ///
+  /// In es, this message translates to:
+  /// **'Con estas columnas no hay estudiantes para importar.'**
+  String get importNothing;
 }
 
 class _AppLocalizationsDelegate

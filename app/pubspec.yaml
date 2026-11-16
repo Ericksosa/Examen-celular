@@ -39,6 +39,11 @@ dependencies:
   # Scanner: camera + on-device OpenCV (FFI, not available on web)
   camera: ^0.12.2
   opencv_dart: ^2.2.2
+  uuid: ^4.6.0
+  csv: ^8.0.0
+  file_picker: ^13.4.0
+  archive: ^4.7.1
+  xml: ^7.0.1
 
 # Only the OpenCV modules the scanner uses, to keep the app small.
 hooks:

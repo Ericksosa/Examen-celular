@@ -123,4 +123,213 @@ class AppLocalizationsEs extends AppLocalizations {
   String scanReadTime(int ms) {
     return 'Leída en $ms ms';
   }
+
+  @override
+  String get homeOpenGroups => 'Mis grupos';
+
+  @override
+  String get groupsTitle => 'Mis grupos';
+
+  @override
+  String get groupsArchivedTitle => 'Grupos archivados';
+
+  @override
+  String get groupsEmpty =>
+      'Todavía no tienes grupos. Crea uno para agregar a tus estudiantes.';
+
+  @override
+  String get groupsArchivedEmpty => 'No tienes grupos archivados.';
+
+  @override
+  String get groupsShowArchived => 'Ver archivados';
+
+  @override
+  String get groupNew => 'Nuevo grupo';
+
+  @override
+  String get groupEdit => 'Editar grupo';
+
+  @override
+  String get groupFieldName => 'Nombre del grupo';
+
+  @override
+  String get groupFieldNameHint => 'Ej.: 4to B';
+
+  @override
+  String get fieldRequired => 'Este campo es obligatorio.';
+
+  @override
+  String get groupFieldGrade => 'Grado';
+
+  @override
+  String get groupFieldSubjectArea => 'Área o asignatura';
+
+  @override
+  String get groupFieldSchoolYear => 'Año escolar';
+
+  @override
+  String get save => 'Guardar';
+
+  @override
+  String get cancel => 'Cancelar';
+
+  @override
+  String get delete => 'Eliminar';
+
+  @override
+  String get groupArchive => 'Archivar';
+
+  @override
+  String get groupUnarchive => 'Desarchivar';
+
+  @override
+  String get groupArchivedBanner => 'Este grupo está archivado.';
+
+  @override
+  String get groupDelete => 'Eliminar grupo';
+
+  @override
+  String groupDeleteConfirm(String name) {
+    return '¿Eliminar el grupo «$name» y todos sus estudiantes?';
+  }
+
+  @override
+  String groupStudentCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count estudiantes',
+      one: '1 estudiante',
+      zero: 'Sin estudiantes',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get groupStudentsEmpty =>
+      'Este grupo no tiene estudiantes. Agrégalos uno a uno o impórtalos desde Excel o CSV.';
+
+  @override
+  String get studentAdd => 'Agregar estudiante';
+
+  @override
+  String get studentEdit => 'Editar estudiante';
+
+  @override
+  String get studentFieldName => 'Nombre del estudiante';
+
+  @override
+  String studentDeleteConfirm(String name) {
+    return '¿Quitar a $name de la lista?';
+  }
+
+  @override
+  String get studentReorderHint =>
+      'Mantén presionado un estudiante y arrástralo para cambiar su número de lista.';
+
+  @override
+  String get studentsImport => 'Importar desde Excel o CSV';
+
+  @override
+  String get importTitle => 'Importar estudiantes';
+
+  @override
+  String get importIntro =>
+      'Elige un archivo .xlsx o .csv con la lista de tus estudiantes. Antes de guardar verás una vista previa.';
+
+  @override
+  String get importPickFile => 'Elegir archivo';
+
+  @override
+  String get importChangeFile => 'Cambiar archivo';
+
+  @override
+  String get importReadError =>
+      'No pudimos leer el archivo. Revisa que sea un .xlsx o .csv válido.';
+
+  @override
+  String get importFileEmpty => 'El archivo no tiene filas con datos.';
+
+  @override
+  String get importHasHeader =>
+      'La primera fila tiene los títulos de las columnas';
+
+  @override
+  String get importNameColumn => 'Columna del nombre';
+
+  @override
+  String get importSurnameColumn => 'Columna de apellidos (opcional)';
+
+  @override
+  String get importNumberColumn => 'Columna del número de lista (opcional)';
+
+  @override
+  String get importNoColumn => 'Ninguna';
+
+  @override
+  String importColumnLabel(String letter, String sample) {
+    return 'Columna $letter: $sample';
+  }
+
+  @override
+  String importPreviewTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Se importarán $count estudiantes',
+      one: 'Se importará 1 estudiante',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String importDiscardedTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count filas descartadas',
+      one: '1 fila descartada',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get importDiscardEmpty => 'Fila vacía';
+
+  @override
+  String get importDiscardMissingName => 'Sin nombre';
+
+  @override
+  String get importDiscardDuplicate => 'Nombre repetido';
+
+  @override
+  String importRowLabel(int row) {
+    return 'Fila $row';
+  }
+
+  @override
+  String importConfirm(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Importar $count estudiantes',
+      one: 'Importar 1 estudiante',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String importDone(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Se importaron $count estudiantes.',
+      one: 'Se importó 1 estudiante.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get importNothing =>
+      'Con estas columnas no hay estudiantes para importar.';
 }

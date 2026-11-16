@@ -155,5 +155,257 @@
         "type": "int"
       }
     }
+  },
+  "homeOpenGroups": "Mis grupos",
+  "@homeOpenGroups": {
+    "description": "Botón del inicio para abrir la lista de grupos."
+  },
+  "groupsTitle": "Mis grupos",
+  "@groupsTitle": {
+    "description": "Título de la lista de grupos activos."
+  },
+  "groupsArchivedTitle": "Grupos archivados",
+  "@groupsArchivedTitle": {
+    "description": "Título de la lista de grupos archivados."
+  },
+  "groupsEmpty": "Todavía no tienes grupos. Crea uno para agregar a tus estudiantes.",
+  "@groupsEmpty": {
+    "description": "Estado vacío de la lista de grupos."
+  },
+  "groupsArchivedEmpty": "No tienes grupos archivados.",
+  "@groupsArchivedEmpty": {
+    "description": "Estado vacío de la lista de grupos archivados."
+  },
+  "groupsShowArchived": "Ver archivados",
+  "@groupsShowArchived": {
+    "description": "Acción para ver los grupos archivados."
+  },
+  "groupNew": "Nuevo grupo",
+  "@groupNew": {
+    "description": "Botón y título para crear un grupo."
+  },
+  "groupEdit": "Editar grupo",
+  "@groupEdit": {
+    "description": "Acción y título para editar un grupo."
+  },
+  "groupFieldName": "Nombre del grupo",
+  "@groupFieldName": {
+    "description": "Campo del formulario de grupo."
+  },
+  "groupFieldNameHint": "Ej.: 4to B",
+  "@groupFieldNameHint": {
+    "description": "Ejemplo en el campo de nombre del grupo."
+  },
+  "fieldRequired": "Este campo es obligatorio.",
+  "@fieldRequired": {
+    "description": "Error de validación de un campo obligatorio."
+  },
+  "groupFieldGrade": "Grado",
+  "@groupFieldGrade": {
+    "description": "Campo del formulario de grupo."
+  },
+  "groupFieldSubjectArea": "Área o asignatura",
+  "@groupFieldSubjectArea": {
+    "description": "Campo del formulario de grupo."
+  },
+  "groupFieldSchoolYear": "Año escolar",
+  "@groupFieldSchoolYear": {
+    "description": "Campo del formulario de grupo."
+  },
+  "save": "Guardar",
+  "@save": {
+    "description": "Botón genérico para guardar."
+  },
+  "cancel": "Cancelar",
+  "@cancel": {
+    "description": "Botón genérico para cancelar."
+  },
+  "delete": "Eliminar",
+  "@delete": {
+    "description": "Botón genérico para eliminar."
+  },
+  "groupArchive": "Archivar",
+  "@groupArchive": {
+    "description": "Acción para archivar un grupo."
+  },
+  "groupUnarchive": "Desarchivar",
+  "@groupUnarchive": {
+    "description": "Acción para volver a activar un grupo archivado."
+  },
+  "groupArchivedBanner": "Este grupo está archivado.",
+  "@groupArchivedBanner": {
+    "description": "Aviso en el detalle de un grupo archivado."
+  },
+  "groupDelete": "Eliminar grupo",
+  "@groupDelete": {
+    "description": "Acción para eliminar un grupo."
+  },
+  "groupDeleteConfirm": "¿Eliminar el grupo «{name}» y todos sus estudiantes?",
+  "@groupDeleteConfirm": {
+    "description": "Confirmación antes de eliminar un grupo.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "groupStudentCount": "{count, plural, =0{Sin estudiantes} =1{1 estudiante} other{{count} estudiantes}}",
+  "@groupStudentCount": {
+    "description": "Cantidad de estudiantes de un grupo.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "groupStudentsEmpty": "Este grupo no tiene estudiantes. Agrégalos uno a uno o impórtalos desde Excel o CSV.",
+  "@groupStudentsEmpty": {
+    "description": "Estado vacío del detalle de un grupo."
+  },
+  "studentAdd": "Agregar estudiante",
+  "@studentAdd": {
+    "description": "Botón y título para agregar un estudiante."
+  },
+  "studentEdit": "Editar estudiante",
+  "@studentEdit": {
+    "description": "Acción y título para editar un estudiante."
+  },
+  "studentFieldName": "Nombre del estudiante",
+  "@studentFieldName": {
+    "description": "Campo del diálogo de estudiante."
+  },
+  "studentDeleteConfirm": "¿Quitar a {name} de la lista?",
+  "@studentDeleteConfirm": {
+    "description": "Confirmación antes de eliminar un estudiante.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "studentReorderHint": "Mantén presionado un estudiante y arrástralo para cambiar su número de lista.",
+  "@studentReorderHint": {
+    "description": "Ayuda sobre la lista de estudiantes."
+  },
+  "studentsImport": "Importar desde Excel o CSV",
+  "@studentsImport": {
+    "description": "Acción para importar estudiantes."
+  },
+  "importTitle": "Importar estudiantes",
+  "@importTitle": {
+    "description": "Título de la pantalla de importación."
+  },
+  "importIntro": "Elige un archivo .xlsx o .csv con la lista de tus estudiantes. Antes de guardar verás una vista previa.",
+  "@importIntro": {
+    "description": "Explicación al abrir la importación."
+  },
+  "importPickFile": "Elegir archivo",
+  "@importPickFile": {
+    "description": "Botón para elegir el archivo a importar."
+  },
+  "importChangeFile": "Cambiar archivo",
+  "@importChangeFile": {
+    "description": "Botón para elegir otro archivo."
+  },
+  "importReadError": "No pudimos leer el archivo. Revisa que sea un .xlsx o .csv válido.",
+  "@importReadError": {
+    "description": "Error al leer el archivo."
+  },
+  "importFileEmpty": "El archivo no tiene filas con datos.",
+  "@importFileEmpty": {
+    "description": "El archivo está vacío."
+  },
+  "importHasHeader": "La primera fila tiene los títulos de las columnas",
+  "@importHasHeader": {
+    "description": "Casilla para indicar si hay fila de encabezados."
+  },
+  "importNameColumn": "Columna del nombre",
+  "@importNameColumn": {
+    "description": "Selector de la columna del nombre."
+  },
+  "importSurnameColumn": "Columna de apellidos (opcional)",
+  "@importSurnameColumn": {
+    "description": "Selector de la columna de apellidos."
+  },
+  "importNumberColumn": "Columna del número de lista (opcional)",
+  "@importNumberColumn": {
+    "description": "Selector de la columna del número de lista."
+  },
+  "importNoColumn": "Ninguna",
+  "@importNoColumn": {
+    "description": "Opción para no usar una columna."
+  },
+  "importColumnLabel": "Columna {letter}: {sample}",
+  "@importColumnLabel": {
+    "description": "Opción de columna con su letra y un ejemplo.",
+    "placeholders": {
+      "letter": {
+        "type": "String"
+      },
+      "sample": {
+        "type": "String"
+      }
+    }
+  },
+  "importPreviewTitle": "{count, plural, =1{Se importará 1 estudiante} other{Se importarán {count} estudiantes}}",
+  "@importPreviewTitle": {
+    "description": "Título de la vista previa.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "importDiscardedTitle": "{count, plural, =1{1 fila descartada} other{{count} filas descartadas}}",
+  "@importDiscardedTitle": {
+    "description": "Título del reporte de filas descartadas.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "importDiscardEmpty": "Fila vacía",
+  "@importDiscardEmpty": {
+    "description": "Motivo de descarte."
+  },
+  "importDiscardMissingName": "Sin nombre",
+  "@importDiscardMissingName": {
+    "description": "Motivo de descarte."
+  },
+  "importDiscardDuplicate": "Nombre repetido",
+  "@importDiscardDuplicate": {
+    "description": "Motivo de descarte."
+  },
+  "importRowLabel": "Fila {row}",
+  "@importRowLabel": {
+    "description": "Número de fila en el archivo.",
+    "placeholders": {
+      "row": {
+        "type": "int"
+      }
+    }
+  },
+  "importConfirm": "{count, plural, =1{Importar 1 estudiante} other{Importar {count} estudiantes}}",
+  "@importConfirm": {
+    "description": "Botón para confirmar la importación.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "importDone": "{count, plural, =1{Se importó 1 estudiante.} other{Se importaron {count} estudiantes.}}",
+  "@importDone": {
+    "description": "Mensaje al terminar la importación.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "importNothing": "Con estas columnas no hay estudiantes para importar.",
+  "@importNothing": {
+    "description": "Aviso cuando la vista previa queda vacía."
   }
 }
