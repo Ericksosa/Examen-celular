@@ -1,0 +1,36 @@
+# OS / editores
+.DS_Store
+Thumbs.db
+.idea/
+*.iml
+
+# Flutter / Dart (app/)
+app/.dart_tool/
+app/.flutter-plugins
+app/.flutter-plugins-dependencies
+app/build/
+app/.pub-cache/
+app/.pub/
+app/coverage/
+app/android/.gradle/
+app/android/local.properties
+app/ios/Pods/
+app/ios/Flutter/ephemeral/
+app/macos/Flutter/ephemeral/
+app/windows/flutter/ephemeral/
+
+# Laravel (backend/)
+backend/vendor/
+backend/node_modules/
+backend/.env
+backend/storage/*.key
+backend/public/hot
+backend/public/storage
+backend/.phpunit.result.cache
+
+# Secretos
+*.keystore
+*.jks
+key.properties
+google-services.json
+GoogleService-Info.plist
