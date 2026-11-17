@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Estudiante · Pregunta</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;600;700;800&amp;family=Noto+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#0075A2}a:hover{color:#005F84}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; overflow: hidden; box-sizing: border-box; background: #F4F8FA; color: #0F1B33; font-family: 'Noto Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; display: flex; flex-direction: column; position: relative;">
+<header style="display: flex; flex-direction: column; gap: 14px; padding: 18px 20px 6px">
+<div style="display: flex; align-items: center; justify-content: space-between"><span style="font-size: 13px; font-weight: 600; color: #5A6478">Carla M. · N.º 6</span><span role="timer" aria-label="Quedan 32 minutos" style="display: inline-flex; align-items: center; gap: 6px; padding: 7px 13px; border-radius: 999px; background: #063A52; color: #D6F1FA; font-family: 'Lexend', 'Noto Sans', system-ui, sans-serif; font-size: 16px; font-weight: 600; font-variant-numeric: tabular-nums"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#D6F1FA" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><circle cx="12" cy="13" r="8"></circle><path d="M12 9v4l2 2M9 2h6"></path></svg>32:15</span></div>
+<div style="display: flex; align-items: baseline; gap: 6px"><span style="font-family: 'Lexend', 'Noto Sans', system-ui, sans-serif; font-size: 56px; line-height: 1; font-weight: 600;  font-variant-numeric: tabular-nums; color: #0F1B33">07</span><span style="font-family: 'Lexend', 'Noto Sans', system-ui, sans-serif; font-size: 20px; font-weight: 700; color: #5A6478">/ 20</span></div>
+<div role="progressbar" aria-label="Pregunta 7 de 20" aria-valuenow="7" aria-valuemin="1" aria-valuemax="20" style="display: flex; flex-wrap: wrap; gap: 6px"><span style="width: 11px; height: 11px; border-radius: 999px; box-sizing: border-box; background: #0075A2"></span><span style="width: 11px; height: 11px; border-radius: 999px; box-sizing: border-box; background: #0075A2"></span><span style="width: 11px; height: 11px; border-radius: 999px; box-sizing: border-box; background: #0075A2"></span><span style="width: 11px; height: 11px; border-radius: 999px; box-sizing: border-box; background: #0075A2"></span><span style="width: 11px; height: 11px; border-radius: 999px; box-sizing: border-box; background: #0075A2"></span><span style="width: 11px; height: 11px; border-radius: 999px; box-sizing: border-box; background: #0075A2"></span><span style="width: 11px; height: 11px; border-radius: 999px; box-sizing: border-box; background: #D6F1FA; outline: 2px solid #063A52; outline-offset: 1px"></span><span style="width: 11px; height: 11px; border-radius: 999px; box-sizing: border-box; border: 1.5px solid #77839A"></span><span style="width: 11px; height: 11px; border-radius: 999px; box-sizing: border-box; border: 1.5px solid #77839A"></span><span style="width: 11px; height: 11px; border-radius: 999px; box-sizing: border-box; border: 1.5px solid #77839A"></span><span style="width: 11px; height: 11px; border-radius: 999px; box-sizing: border-box; border: 1.5px solid #77839A"></span><span style="width: 11px; height: 11px; border-radius: 999px; box-sizing: border-box; border: 1.5px solid #77839A"></span><span style="width: 11px; height: 11px; border-radius: 999px; box-sizing: border-box; border: 1.5px solid #77839A"></span><span style="width: 11px; height: 11px; border-radius: 999px; box-sizing: border-box; border: 1.5px solid #77839A"></span><span style="width: 11px; height: 11px; border-radius: 999px; box-sizing: border-box; border: 1.5px solid #77839A"></span><span style="width: 11px; height: 11px; border-radius: 999px; box-sizing: border-box; border: 1.5px solid #77839A"></span><span style="width: 11px; height: 11px; border-radius: 999px; box-sizing: border-box; border: 1.5px solid #77839A"></span><span style="width: 11px; height: 11px; border-radius: 999px; box-sizing: border-box; border: 1.5px solid #77839A"></span><span style="width: 11px; height: 11px; border-radius: 999px; box-sizing: border-box; border: 1.5px solid #77839A"></span><span style="width: 11px; height: 11px; border-radius: 999px; box-sizing: border-box; border: 1.5px solid #77839A"></span></div>
+</header><main style="flex: 1; display: flex; flex-direction: column; gap: 20px; padding: 10px 20px 0"><h1 style="margin: 0; font-size: 25px; line-height: 34px; font-weight: 600">¿Cuánto es 1/4 + 2/4?</h1><fieldset style="border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px">
+<legend style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Elige una respuesta</legend>
+<sc-for list="{{options}}" as="opt" hint-placeholder-count="4">
+<sc-if value="{{opt.selected}}" hint-placeholder-val="{{false}}">
+<button type="button" aria-pressed="true" onClick="{{opt.pick}}" style="display: flex; align-items: center; gap: 14px; min-height: 70px; padding: 12px 16px; border: 2px solid #0075A2; border-radius: 16px; background: #E0F3FA; text-align: left; font: 700 20px 'Noto Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; color: #0F1B33; cursor: pointer"><span style="width: 42px; height: 42px; flex: none; border-radius: 999px; background: #0075A2; color: #FFFFFF; display: inline-flex; align-items: center; justify-content: center; font-size: 17px; font-weight: 600">{{opt.letter}}</span><span style="flex: 1">{{opt.text}}</span><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0075A2" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M5 12l5 5 9-10"></path></svg></button>
+</sc-if>
+<sc-if value="{{opt.unselected}}" hint-placeholder-val="{{true}}">
+<button type="button" aria-pressed="false" onClick="{{opt.pick}}" style="display: flex; align-items: center; gap: 14px; min-height: 70px; padding: 12px 16px; border: 1.5px solid #77839A; border-radius: 16px; background: #FFFFFF; text-align: left; font: 500 20px 'Noto Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; color: #0F1B33; cursor: pointer"><span style="width: 42px; height: 42px; flex: none; box-sizing: border-box; border-radius: 999px; border: 1.5px solid #77839A; display: inline-flex; align-items: center; justify-content: center; font-size: 17px; font-weight: 700">{{opt.letter}}</span><span style="flex: 1">{{opt.text}}</span></button>
+</sc-if>
+</sc-for>
+</fieldset></main><footer style="display: flex; flex-direction: column; gap: 10px; padding: 10px 20px 26px">
+<sc-if value="{{hasAnswer}}" hint-placeholder-val="{{true}}"><p role="status" style="margin: 0; display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; color: #2B7A2F"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2B7A2F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M5 12l5 5 9-10"></path></svg>Respuesta guardada en tu teléfono</p></sc-if>
+<sc-if value="{{noAnswer}}" hint-placeholder-val="{{false}}"><p style="margin: 0; font-size: 13px; color: #5A6478">Elige una respuesta. No podrás volver a esta pregunta.</p></sc-if>
+<button type="button" disabled="{{nextDisabled}}" style="height: 58px; border: 0; border-radius: 999px; background: {{nextBg}}; color: {{nextColor}}; font: 700 17px 'Noto Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">Siguiente pregunta</button>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { picked: 'B' };
+  }
+  renderVals() {
+    const items = [
+      { letter: 'A', text: '3/8' },
+      { letter: 'B', text: '3/4' },
+      { letter: 'C', text: '2/8' },
+      { letter: 'D', text: '1/2' }
+    ];
+    const picked = this.state.picked;
+    const has = !!picked;
+    return {
+      options: items.map((o) => ({
+        letter: o.letter,
+        text: o.text,
+        selected: picked === o.letter,
+        unselected: picked !== o.letter,
+        pick: () => this.setState({ picked: o.letter })
+      })),
+      hasAnswer: has,
+      noAnswer: !has,
+      nextDisabled: !has,
+      nextBg: has ? '#0075A2' : '#E8ECF2',
+      nextColor: has ? '#FFFFFF' : '#667085'
+    };
+  }
+}
+</script>
+</body>
+</html>
