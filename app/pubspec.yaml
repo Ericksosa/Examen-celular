@@ -80,7 +80,11 @@ flutter:
   # on every platform and the web build never fetches fonts from the internet.
   # NotoSans is variable: one file covers weights 100-900 (`wght` axis).
   # NotoSansMath is the theme's fallback for math symbols (≤ ≥ √ ≠ ∞ ...).
+  # Lexend (variable, `wght` axis) is used for titles and big numbers.
   fonts:
+    - family: Lexend
+      fonts:
+        - asset: assets/fonts/Lexend-Variable.ttf
     - family: NotoSans
       fonts:
         - asset: assets/fonts/NotoSans-Variable.ttf

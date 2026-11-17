@@ -36,6 +36,7 @@ Future<void> _loadFont(String family, String path) async {
 void main() {
   setUpAll(() async {
     await _loadFont(AppTheme.fontFamily, 'assets/fonts/NotoSans-Variable.ttf');
+    await _loadFont(AppFonts.display, 'assets/fonts/Lexend-Variable.ttf');
     await _loadFont(
       AppTheme.mathFontFamily,
       'assets/fonts/NotoSansMath-Regular.ttf',
@@ -50,6 +51,22 @@ void main() {
 
     expect(medium, greaterThan(regular));
     expect(bold, greaterThan(medium));
+  });
+
+  test('bundled Lexend renders distinct weights and differs from NotoSans', () {
+    const sample = 'Aa 87 · 07 / 20';
+    final regular = _width(sample, family: AppFonts.display);
+    final semibold = _width(
+      sample,
+      family: AppFonts.display,
+      weight: FontWeight.w600,
+    );
+    expect(semibold, greaterThan(regular));
+    expect(regular, isNot(_width(sample)));
+
+    final theme = AppTheme.light();
+    expect(theme.textTheme.titleMedium?.fontFamily, AppFonts.display);
+    expect(theme.textTheme.titleMedium?.fontWeight, FontWeight.w600);
   });
 
   test('theme falls back to the math font for symbols NotoSans lacks', () {
