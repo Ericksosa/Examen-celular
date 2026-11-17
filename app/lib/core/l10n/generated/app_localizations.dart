@@ -1101,6 +1101,510 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Entendido'**
   String get ok;
+
+  /// Lectura de lector de pantalla de un paso del indicador de pasos.
+  ///
+  /// In es, this message translates to:
+  /// **'Paso {number} de {total}: {label}, {state}'**
+  String stepSemantics(int number, int total, String label, String state);
+
+  /// Estado de un paso ya hecho.
+  ///
+  /// In es, this message translates to:
+  /// **'completado'**
+  String get stepStateDone;
+
+  /// Estado del paso en el que está el usuario.
+  ///
+  /// In es, this message translates to:
+  /// **'paso actual'**
+  String get stepStateCurrent;
+
+  /// Estado de un paso que falta.
+  ///
+  /// In es, this message translates to:
+  /// **'pendiente'**
+  String get stepStatePending;
+
+  /// Semáforo del Modo Aula: el estudiante está en la app.
+  ///
+  /// In es, this message translates to:
+  /// **'En la app'**
+  String get presenceInApp;
+
+  /// Semáforo del Modo Aula: el estudiante salió de la app poco tiempo.
+  ///
+  /// In es, this message translates to:
+  /// **'Salió un momento'**
+  String get presenceAway;
+
+  /// Semáforo del Modo Aula: el estudiante está fuera de la app.
+  ///
+  /// In es, this message translates to:
+  /// **'Fuera de la app'**
+  String get presenceOut;
+
+  /// Valor de una barra de progreso.
+  ///
+  /// In es, this message translates to:
+  /// **'{done} de {total}'**
+  String progressOf(int done, int total);
+
+  /// Destino de navegación: Inicio.
+  ///
+  /// In es, this message translates to:
+  /// **'Inicio'**
+  String get navHome;
+
+  /// Destino de navegación: Grupos.
+  ///
+  /// In es, this message translates to:
+  /// **'Grupos'**
+  String get navGroups;
+
+  /// Destino de navegación: Exámenes.
+  ///
+  /// In es, this message translates to:
+  /// **'Exámenes'**
+  String get navExams;
+
+  /// Destino de navegación: Banco de preguntas.
+  ///
+  /// In es, this message translates to:
+  /// **'Banco'**
+  String get navBank;
+
+  /// Destino de navegación: Informes.
+  ///
+  /// In es, this message translates to:
+  /// **'Informes'**
+  String get navReports;
+
+  /// Destino de navegación: Configuración.
+  ///
+  /// In es, this message translates to:
+  /// **'Configuración'**
+  String get navSettings;
+
+  /// Indicador de que los datos están guardados localmente.
+  ///
+  /// In es, this message translates to:
+  /// **'Guardado en este dispositivo'**
+  String get savedOnDevice;
+
+  /// Botón solo de desarrollo para abrir el catálogo de componentes.
+  ///
+  /// In es, this message translates to:
+  /// **'Catálogo de diseño (desarrollo)'**
+  String get catalogOpen;
+
+  /// Título de la pantalla de catálogo (solo desarrollo).
+  ///
+  /// In es, this message translates to:
+  /// **'Catálogo de diseño'**
+  String get catalogTitle;
+
+  /// Opción de tema claro en el catálogo.
+  ///
+  /// In es, this message translates to:
+  /// **'Claro'**
+  String get catalogThemeLight;
+
+  /// Opción de tema oscuro en el catálogo.
+  ///
+  /// In es, this message translates to:
+  /// **'Oscuro'**
+  String get catalogThemeDark;
+
+  /// Sección del catálogo.
+  ///
+  /// In es, this message translates to:
+  /// **'Color'**
+  String get catalogSectionColor;
+
+  /// Sección del catálogo.
+  ///
+  /// In es, this message translates to:
+  /// **'Tipografía'**
+  String get catalogSectionType;
+
+  /// Sección del catálogo.
+  ///
+  /// In es, this message translates to:
+  /// **'Botones'**
+  String get catalogSectionButtons;
+
+  /// Sección del catálogo.
+  ///
+  /// In es, this message translates to:
+  /// **'Campos'**
+  String get catalogSectionFields;
+
+  /// Sección del catálogo.
+  ///
+  /// In es, this message translates to:
+  /// **'Tarjetas'**
+  String get catalogSectionCards;
+
+  /// Sección del catálogo.
+  ///
+  /// In es, this message translates to:
+  /// **'Burbujas y chips'**
+  String get catalogSectionBubbles;
+
+  /// Sección del catálogo.
+  ///
+  /// In es, this message translates to:
+  /// **'Esquinas de escaneo'**
+  String get catalogSectionCorners;
+
+  /// Sección del catálogo.
+  ///
+  /// In es, this message translates to:
+  /// **'Encabezado azul'**
+  String get catalogSectionHeader;
+
+  /// Sección del catálogo.
+  ///
+  /// In es, this message translates to:
+  /// **'Navegación'**
+  String get catalogSectionNav;
+
+  /// Sección del catálogo.
+  ///
+  /// In es, this message translates to:
+  /// **'Pasos'**
+  String get catalogSectionSteps;
+
+  /// Sección del catálogo.
+  ///
+  /// In es, this message translates to:
+  /// **'Semáforo'**
+  String get catalogSectionTraffic;
+
+  /// Sección del catálogo.
+  ///
+  /// In es, this message translates to:
+  /// **'Opción de respuesta'**
+  String get catalogSectionOption;
+
+  /// Sección del catálogo.
+  ///
+  /// In es, this message translates to:
+  /// **'Avisos'**
+  String get catalogSectionBanners;
+
+  /// Sección del catálogo.
+  ///
+  /// In es, this message translates to:
+  /// **'Progreso y revisión'**
+  String get catalogSectionProgress;
+
+  /// Texto de muestra del catálogo.
+  ///
+  /// In es, this message translates to:
+  /// **'Buenos días, Ana'**
+  String get catalogSampleGreeting;
+
+  /// Texto de muestra del catálogo.
+  ///
+  /// In es, this message translates to:
+  /// **'Exámenes recientes'**
+  String get catalogSampleSection;
+
+  /// Texto de muestra del catálogo.
+  ///
+  /// In es, this message translates to:
+  /// **'Escanea las hojas en cualquier orden; cada una se asigna sola.'**
+  String get catalogSampleBody;
+
+  /// Texto de muestra del catálogo.
+  ///
+  /// In es, this message translates to:
+  /// **'Ambas fuentes van empaquetadas en la app: nada se descarga.'**
+  String get catalogSampleCaption;
+
+  /// Texto de muestra del catálogo.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Qué fracción es equivalente a 6/8?'**
+  String get catalogSampleQuestion;
+
+  /// Texto de muestra del catálogo.
+  ///
+  /// In es, this message translates to:
+  /// **'Escanear hojas'**
+  String get catalogSampleScan;
+
+  /// Texto de muestra del catálogo.
+  ///
+  /// In es, this message translates to:
+  /// **'Ver notas'**
+  String get catalogSampleSeeGrades;
+
+  /// Texto de muestra del catálogo.
+  ///
+  /// In es, this message translates to:
+  /// **'Empezar'**
+  String get catalogSampleStart;
+
+  /// Texto de muestra del catálogo.
+  ///
+  /// In es, this message translates to:
+  /// **'Ver todo'**
+  String get catalogSampleSeeAll;
+
+  /// Texto de muestra del catálogo.
+  ///
+  /// In es, this message translates to:
+  /// **'Eliminar examen'**
+  String get catalogSampleDelete;
+
+  /// Texto de muestra del catálogo.
+  ///
+  /// In es, this message translates to:
+  /// **'No disponible'**
+  String get catalogSampleDisabled;
+
+  /// Texto de muestra del catálogo.
+  ///
+  /// In es, this message translates to:
+  /// **'Nombre del examen'**
+  String get catalogSampleFieldLabel;
+
+  /// Texto de muestra del catálogo.
+  ///
+  /// In es, this message translates to:
+  /// **'Ej.: Fracciones'**
+  String get catalogSampleFieldHint;
+
+  /// Texto de muestra del catálogo.
+  ///
+  /// In es, this message translates to:
+  /// **'Escribe un nombre para el examen.'**
+  String get catalogSampleFieldError;
+
+  /// Texto de muestra del catálogo.
+  ///
+  /// In es, this message translates to:
+  /// **'Buscar preguntas'**
+  String get catalogSampleSearch;
+
+  /// Texto de muestra del catálogo.
+  ///
+  /// In es, this message translates to:
+  /// **'Grupo'**
+  String get catalogSampleSelectLabel;
+
+  /// Texto de muestra del catálogo.
+  ///
+  /// In es, this message translates to:
+  /// **'Elige un grupo'**
+  String get catalogSampleSelectHint;
+
+  /// Texto de muestra del catálogo.
+  ///
+  /// In es, this message translates to:
+  /// **'Barajar las preguntas'**
+  String get catalogSampleCheckbox;
+
+  /// Texto de muestra del catálogo.
+  ///
+  /// In es, this message translates to:
+  /// **'Mostrar el puntaje al final'**
+  String get catalogSampleSwitch;
+
+  /// Texto de muestra del catálogo.
+  ///
+  /// In es, this message translates to:
+  /// **'Fracciones · 3.º B'**
+  String get catalogSampleCardTitle;
+
+  /// Texto de muestra del catálogo.
+  ///
+  /// In es, this message translates to:
+  /// **'20 preguntas · versiones A y B'**
+  String get catalogSampleCardBody;
+
+  /// Texto de muestra del catálogo.
+  ///
+  /// In es, this message translates to:
+  /// **'Pásate a Premium'**
+  String get catalogSampleBrandTitle;
+
+  /// Texto de muestra del catálogo.
+  ///
+  /// In es, this message translates to:
+  /// **'Exámenes sin límite y sin anuncios.'**
+  String get catalogSampleBrandBody;
+
+  /// Texto de muestra del catálogo.
+  ///
+  /// In es, this message translates to:
+  /// **'14 hojas'**
+  String get catalogSampleSheets;
+
+  /// Texto de muestra del catálogo.
+  ///
+  /// In es, this message translates to:
+  /// **'por escanear · 3.º B'**
+  String get catalogSampleSheetsBody;
+
+  /// Chip de estado de muestra.
+  ///
+  /// In es, this message translates to:
+  /// **'Borrador'**
+  String get catalogStatusDraft;
+
+  /// Chip de estado de muestra.
+  ///
+  /// In es, this message translates to:
+  /// **'Listo para imprimir'**
+  String get catalogStatusReady;
+
+  /// Chip de estado de muestra.
+  ///
+  /// In es, this message translates to:
+  /// **'Escaneando'**
+  String get catalogStatusScanning;
+
+  /// Chip de estado de muestra.
+  ///
+  /// In es, this message translates to:
+  /// **'Corregido'**
+  String get catalogStatusGraded;
+
+  /// Chip de estado de muestra.
+  ///
+  /// In es, this message translates to:
+  /// **'Por revisar'**
+  String get catalogStatusReview;
+
+  /// Chip de estado de muestra.
+  ///
+  /// In es, this message translates to:
+  /// **'Bajo 70'**
+  String get catalogStatusLow;
+
+  /// Chip de estado de muestra.
+  ///
+  /// In es, this message translates to:
+  /// **'Nuevo'**
+  String get catalogStatusNew;
+
+  /// Filtro de muestra.
+  ///
+  /// In es, this message translates to:
+  /// **'Todos'**
+  String get catalogFilterAll;
+
+  /// Filtro de muestra.
+  ///
+  /// In es, this message translates to:
+  /// **'Borradores'**
+  String get catalogFilterDrafts;
+
+  /// Filtro de muestra.
+  ///
+  /// In es, this message translates to:
+  /// **'Corregidos'**
+  String get catalogFilterGraded;
+
+  /// Etiqueta de cifra de muestra en el encabezado azul.
+  ///
+  /// In es, this message translates to:
+  /// **'exámenes'**
+  String get catalogStatExams;
+
+  /// Etiqueta de cifra de muestra en el encabezado azul.
+  ///
+  /// In es, this message translates to:
+  /// **'hojas por corregir'**
+  String get catalogStatSheets;
+
+  /// Etiqueta de cifra de muestra en el encabezado azul.
+  ///
+  /// In es, this message translates to:
+  /// **'promedio'**
+  String get catalogStatAverage;
+
+  /// Paso de muestra.
+  ///
+  /// In es, this message translates to:
+  /// **'Detalles'**
+  String get catalogStepDetails;
+
+  /// Paso de muestra.
+  ///
+  /// In es, this message translates to:
+  /// **'Preguntas'**
+  String get catalogStepQuestions;
+
+  /// Paso de muestra.
+  ///
+  /// In es, this message translates to:
+  /// **'Versiones'**
+  String get catalogStepVersions;
+
+  /// Paso de muestra.
+  ///
+  /// In es, this message translates to:
+  /// **'Imprimir'**
+  String get catalogStepPrint;
+
+  /// Aviso de muestra.
+  ///
+  /// In es, this message translates to:
+  /// **'Las etiquetas de competencia se activan cuando el currículo esté validado.'**
+  String get catalogBannerInfo;
+
+  /// Aviso de muestra.
+  ///
+  /// In es, this message translates to:
+  /// **'Todo está guardado en este dispositivo.'**
+  String get catalogBannerSuccess;
+
+  /// Aviso de muestra.
+  ///
+  /// In es, this message translates to:
+  /// **'3 hojas por revisar'**
+  String get catalogBannerWarningTitle;
+
+  /// Aviso de muestra.
+  ///
+  /// In es, this message translates to:
+  /// **'Tienen marcas dudosas o dobles. Revísalas antes de cerrar.'**
+  String get catalogBannerWarning;
+
+  /// Aviso de muestra.
+  ///
+  /// In es, this message translates to:
+  /// **'No pudimos leer la hoja. Acércate un poco y vuelve a intentarlo.'**
+  String get catalogBannerDanger;
+
+  /// Etiqueta de barra de progreso de muestra.
+  ///
+  /// In es, this message translates to:
+  /// **'Progreso del examen'**
+  String get catalogProgressLabel;
+
+  /// Lectura de una fila de revisión de muestra.
+  ///
+  /// In es, this message translates to:
+  /// **'Pregunta 3: marcó B y C. Marca dudosa.'**
+  String get catalogReviewDoubt;
+
+  /// Lectura de una fila de revisión de muestra.
+  ///
+  /// In es, this message translates to:
+  /// **'Pregunta 4: marcó C, que es la respuesta correcta.'**
+  String get catalogReviewOk;
+
+  /// Selector de tamaño de texto en el catálogo.
+  ///
+  /// In es, this message translates to:
+  /// **'Texto {percent} %'**
+  String catalogTextScale(int percent);
 }
 
 class _AppLocalizationsDelegate

@@ -644,4 +644,268 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get ok => 'Entendido';
+
+  @override
+  String stepSemantics(int number, int total, String label, String state) {
+    return 'Paso $number de $total: $label, $state';
+  }
+
+  @override
+  String get stepStateDone => 'completado';
+
+  @override
+  String get stepStateCurrent => 'paso actual';
+
+  @override
+  String get stepStatePending => 'pendiente';
+
+  @override
+  String get presenceInApp => 'En la app';
+
+  @override
+  String get presenceAway => 'Salió un momento';
+
+  @override
+  String get presenceOut => 'Fuera de la app';
+
+  @override
+  String progressOf(int done, int total) {
+    return '$done de $total';
+  }
+
+  @override
+  String get navHome => 'Inicio';
+
+  @override
+  String get navGroups => 'Grupos';
+
+  @override
+  String get navExams => 'Exámenes';
+
+  @override
+  String get navBank => 'Banco';
+
+  @override
+  String get navReports => 'Informes';
+
+  @override
+  String get navSettings => 'Configuración';
+
+  @override
+  String get savedOnDevice => 'Guardado en este dispositivo';
+
+  @override
+  String get catalogOpen => 'Catálogo de diseño (desarrollo)';
+
+  @override
+  String get catalogTitle => 'Catálogo de diseño';
+
+  @override
+  String get catalogThemeLight => 'Claro';
+
+  @override
+  String get catalogThemeDark => 'Oscuro';
+
+  @override
+  String get catalogSectionColor => 'Color';
+
+  @override
+  String get catalogSectionType => 'Tipografía';
+
+  @override
+  String get catalogSectionButtons => 'Botones';
+
+  @override
+  String get catalogSectionFields => 'Campos';
+
+  @override
+  String get catalogSectionCards => 'Tarjetas';
+
+  @override
+  String get catalogSectionBubbles => 'Burbujas y chips';
+
+  @override
+  String get catalogSectionCorners => 'Esquinas de escaneo';
+
+  @override
+  String get catalogSectionHeader => 'Encabezado azul';
+
+  @override
+  String get catalogSectionNav => 'Navegación';
+
+  @override
+  String get catalogSectionSteps => 'Pasos';
+
+  @override
+  String get catalogSectionTraffic => 'Semáforo';
+
+  @override
+  String get catalogSectionOption => 'Opción de respuesta';
+
+  @override
+  String get catalogSectionBanners => 'Avisos';
+
+  @override
+  String get catalogSectionProgress => 'Progreso y revisión';
+
+  @override
+  String get catalogSampleGreeting => 'Buenos días, Ana';
+
+  @override
+  String get catalogSampleSection => 'Exámenes recientes';
+
+  @override
+  String get catalogSampleBody =>
+      'Escanea las hojas en cualquier orden; cada una se asigna sola.';
+
+  @override
+  String get catalogSampleCaption =>
+      'Ambas fuentes van empaquetadas en la app: nada se descarga.';
+
+  @override
+  String get catalogSampleQuestion => '¿Qué fracción es equivalente a 6/8?';
+
+  @override
+  String get catalogSampleScan => 'Escanear hojas';
+
+  @override
+  String get catalogSampleSeeGrades => 'Ver notas';
+
+  @override
+  String get catalogSampleStart => 'Empezar';
+
+  @override
+  String get catalogSampleSeeAll => 'Ver todo';
+
+  @override
+  String get catalogSampleDelete => 'Eliminar examen';
+
+  @override
+  String get catalogSampleDisabled => 'No disponible';
+
+  @override
+  String get catalogSampleFieldLabel => 'Nombre del examen';
+
+  @override
+  String get catalogSampleFieldHint => 'Ej.: Fracciones';
+
+  @override
+  String get catalogSampleFieldError => 'Escribe un nombre para el examen.';
+
+  @override
+  String get catalogSampleSearch => 'Buscar preguntas';
+
+  @override
+  String get catalogSampleSelectLabel => 'Grupo';
+
+  @override
+  String get catalogSampleSelectHint => 'Elige un grupo';
+
+  @override
+  String get catalogSampleCheckbox => 'Barajar las preguntas';
+
+  @override
+  String get catalogSampleSwitch => 'Mostrar el puntaje al final';
+
+  @override
+  String get catalogSampleCardTitle => 'Fracciones · 3.º B';
+
+  @override
+  String get catalogSampleCardBody => '20 preguntas · versiones A y B';
+
+  @override
+  String get catalogSampleBrandTitle => 'Pásate a Premium';
+
+  @override
+  String get catalogSampleBrandBody => 'Exámenes sin límite y sin anuncios.';
+
+  @override
+  String get catalogSampleSheets => '14 hojas';
+
+  @override
+  String get catalogSampleSheetsBody => 'por escanear · 3.º B';
+
+  @override
+  String get catalogStatusDraft => 'Borrador';
+
+  @override
+  String get catalogStatusReady => 'Listo para imprimir';
+
+  @override
+  String get catalogStatusScanning => 'Escaneando';
+
+  @override
+  String get catalogStatusGraded => 'Corregido';
+
+  @override
+  String get catalogStatusReview => 'Por revisar';
+
+  @override
+  String get catalogStatusLow => 'Bajo 70';
+
+  @override
+  String get catalogStatusNew => 'Nuevo';
+
+  @override
+  String get catalogFilterAll => 'Todos';
+
+  @override
+  String get catalogFilterDrafts => 'Borradores';
+
+  @override
+  String get catalogFilterGraded => 'Corregidos';
+
+  @override
+  String get catalogStatExams => 'exámenes';
+
+  @override
+  String get catalogStatSheets => 'hojas por corregir';
+
+  @override
+  String get catalogStatAverage => 'promedio';
+
+  @override
+  String get catalogStepDetails => 'Detalles';
+
+  @override
+  String get catalogStepQuestions => 'Preguntas';
+
+  @override
+  String get catalogStepVersions => 'Versiones';
+
+  @override
+  String get catalogStepPrint => 'Imprimir';
+
+  @override
+  String get catalogBannerInfo =>
+      'Las etiquetas de competencia se activan cuando el currículo esté validado.';
+
+  @override
+  String get catalogBannerSuccess => 'Todo está guardado en este dispositivo.';
+
+  @override
+  String get catalogBannerWarningTitle => '3 hojas por revisar';
+
+  @override
+  String get catalogBannerWarning =>
+      'Tienen marcas dudosas o dobles. Revísalas antes de cerrar.';
+
+  @override
+  String get catalogBannerDanger =>
+      'No pudimos leer la hoja. Acércate un poco y vuelve a intentarlo.';
+
+  @override
+  String get catalogProgressLabel => 'Progreso del examen';
+
+  @override
+  String get catalogReviewDoubt => 'Pregunta 3: marcó B y C. Marca dudosa.';
+
+  @override
+  String get catalogReviewOk =>
+      'Pregunta 4: marcó C, que es la respuesta correcta.';
+
+  @override
+  String catalogTextScale(int percent) {
+    return 'Texto $percent %';
+  }
 }

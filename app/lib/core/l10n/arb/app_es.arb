@@ -804,5 +804,368 @@
   "ok": "Entendido",
   "@ok": {
     "description": "Botón para cerrar un aviso."
+  },
+  "stepSemantics": "Paso {number} de {total}: {label}, {state}",
+  "@stepSemantics": {
+    "description": "Lectura de lector de pantalla de un paso del indicador de pasos.",
+    "placeholders": {
+      "number": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      },
+      "label": {
+        "type": "String"
+      },
+      "state": {
+        "type": "String"
+      }
+    }
+  },
+  "stepStateDone": "completado",
+  "@stepStateDone": {
+    "description": "Estado de un paso ya hecho."
+  },
+  "stepStateCurrent": "paso actual",
+  "@stepStateCurrent": {
+    "description": "Estado del paso en el que está el usuario."
+  },
+  "stepStatePending": "pendiente",
+  "@stepStatePending": {
+    "description": "Estado de un paso que falta."
+  },
+  "presenceInApp": "En la app",
+  "@presenceInApp": {
+    "description": "Semáforo del Modo Aula: el estudiante está en la app."
+  },
+  "presenceAway": "Salió un momento",
+  "@presenceAway": {
+    "description": "Semáforo del Modo Aula: el estudiante salió de la app poco tiempo."
+  },
+  "presenceOut": "Fuera de la app",
+  "@presenceOut": {
+    "description": "Semáforo del Modo Aula: el estudiante está fuera de la app."
+  },
+  "progressOf": "{done} de {total}",
+  "@progressOf": {
+    "description": "Valor de una barra de progreso.",
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "navHome": "Inicio",
+  "@navHome": {
+    "description": "Destino de navegación: Inicio."
+  },
+  "navGroups": "Grupos",
+  "@navGroups": {
+    "description": "Destino de navegación: Grupos."
+  },
+  "navExams": "Exámenes",
+  "@navExams": {
+    "description": "Destino de navegación: Exámenes."
+  },
+  "navBank": "Banco",
+  "@navBank": {
+    "description": "Destino de navegación: Banco de preguntas."
+  },
+  "navReports": "Informes",
+  "@navReports": {
+    "description": "Destino de navegación: Informes."
+  },
+  "navSettings": "Configuración",
+  "@navSettings": {
+    "description": "Destino de navegación: Configuración."
+  },
+  "savedOnDevice": "Guardado en este dispositivo",
+  "@savedOnDevice": {
+    "description": "Indicador de que los datos están guardados localmente."
+  },
+  "catalogOpen": "Catálogo de diseño (desarrollo)",
+  "@catalogOpen": {
+    "description": "Botón solo de desarrollo para abrir el catálogo de componentes."
+  },
+  "catalogTitle": "Catálogo de diseño",
+  "@catalogTitle": {
+    "description": "Título de la pantalla de catálogo (solo desarrollo)."
+  },
+  "catalogThemeLight": "Claro",
+  "@catalogThemeLight": {
+    "description": "Opción de tema claro en el catálogo."
+  },
+  "catalogThemeDark": "Oscuro",
+  "@catalogThemeDark": {
+    "description": "Opción de tema oscuro en el catálogo."
+  },
+  "catalogSectionColor": "Color",
+  "@catalogSectionColor": {
+    "description": "Sección del catálogo."
+  },
+  "catalogSectionType": "Tipografía",
+  "@catalogSectionType": {
+    "description": "Sección del catálogo."
+  },
+  "catalogSectionButtons": "Botones",
+  "@catalogSectionButtons": {
+    "description": "Sección del catálogo."
+  },
+  "catalogSectionFields": "Campos",
+  "@catalogSectionFields": {
+    "description": "Sección del catálogo."
+  },
+  "catalogSectionCards": "Tarjetas",
+  "@catalogSectionCards": {
+    "description": "Sección del catálogo."
+  },
+  "catalogSectionBubbles": "Burbujas y chips",
+  "@catalogSectionBubbles": {
+    "description": "Sección del catálogo."
+  },
+  "catalogSectionCorners": "Esquinas de escaneo",
+  "@catalogSectionCorners": {
+    "description": "Sección del catálogo."
+  },
+  "catalogSectionHeader": "Encabezado azul",
+  "@catalogSectionHeader": {
+    "description": "Sección del catálogo."
+  },
+  "catalogSectionNav": "Navegación",
+  "@catalogSectionNav": {
+    "description": "Sección del catálogo."
+  },
+  "catalogSectionSteps": "Pasos",
+  "@catalogSectionSteps": {
+    "description": "Sección del catálogo."
+  },
+  "catalogSectionTraffic": "Semáforo",
+  "@catalogSectionTraffic": {
+    "description": "Sección del catálogo."
+  },
+  "catalogSectionOption": "Opción de respuesta",
+  "@catalogSectionOption": {
+    "description": "Sección del catálogo."
+  },
+  "catalogSectionBanners": "Avisos",
+  "@catalogSectionBanners": {
+    "description": "Sección del catálogo."
+  },
+  "catalogSectionProgress": "Progreso y revisión",
+  "@catalogSectionProgress": {
+    "description": "Sección del catálogo."
+  },
+  "catalogSampleGreeting": "Buenos días, Ana",
+  "@catalogSampleGreeting": {
+    "description": "Texto de muestra del catálogo."
+  },
+  "catalogSampleSection": "Exámenes recientes",
+  "@catalogSampleSection": {
+    "description": "Texto de muestra del catálogo."
+  },
+  "catalogSampleBody": "Escanea las hojas en cualquier orden; cada una se asigna sola.",
+  "@catalogSampleBody": {
+    "description": "Texto de muestra del catálogo."
+  },
+  "catalogSampleCaption": "Ambas fuentes van empaquetadas en la app: nada se descarga.",
+  "@catalogSampleCaption": {
+    "description": "Texto de muestra del catálogo."
+  },
+  "catalogSampleQuestion": "¿Qué fracción es equivalente a 6/8?",
+  "@catalogSampleQuestion": {
+    "description": "Texto de muestra del catálogo."
+  },
+  "catalogSampleScan": "Escanear hojas",
+  "@catalogSampleScan": {
+    "description": "Texto de muestra del catálogo."
+  },
+  "catalogSampleSeeGrades": "Ver notas",
+  "@catalogSampleSeeGrades": {
+    "description": "Texto de muestra del catálogo."
+  },
+  "catalogSampleStart": "Empezar",
+  "@catalogSampleStart": {
+    "description": "Texto de muestra del catálogo."
+  },
+  "catalogSampleSeeAll": "Ver todo",
+  "@catalogSampleSeeAll": {
+    "description": "Texto de muestra del catálogo."
+  },
+  "catalogSampleDelete": "Eliminar examen",
+  "@catalogSampleDelete": {
+    "description": "Texto de muestra del catálogo."
+  },
+  "catalogSampleDisabled": "No disponible",
+  "@catalogSampleDisabled": {
+    "description": "Texto de muestra del catálogo."
+  },
+  "catalogSampleFieldLabel": "Nombre del examen",
+  "@catalogSampleFieldLabel": {
+    "description": "Texto de muestra del catálogo."
+  },
+  "catalogSampleFieldHint": "Ej.: Fracciones",
+  "@catalogSampleFieldHint": {
+    "description": "Texto de muestra del catálogo."
+  },
+  "catalogSampleFieldError": "Escribe un nombre para el examen.",
+  "@catalogSampleFieldError": {
+    "description": "Texto de muestra del catálogo."
+  },
+  "catalogSampleSearch": "Buscar preguntas",
+  "@catalogSampleSearch": {
+    "description": "Texto de muestra del catálogo."
+  },
+  "catalogSampleSelectLabel": "Grupo",
+  "@catalogSampleSelectLabel": {
+    "description": "Texto de muestra del catálogo."
+  },
+  "catalogSampleSelectHint": "Elige un grupo",
+  "@catalogSampleSelectHint": {
+    "description": "Texto de muestra del catálogo."
+  },
+  "catalogSampleCheckbox": "Barajar las preguntas",
+  "@catalogSampleCheckbox": {
+    "description": "Texto de muestra del catálogo."
+  },
+  "catalogSampleSwitch": "Mostrar el puntaje al final",
+  "@catalogSampleSwitch": {
+    "description": "Texto de muestra del catálogo."
+  },
+  "catalogSampleCardTitle": "Fracciones · 3.º B",
+  "@catalogSampleCardTitle": {
+    "description": "Texto de muestra del catálogo."
+  },
+  "catalogSampleCardBody": "20 preguntas · versiones A y B",
+  "@catalogSampleCardBody": {
+    "description": "Texto de muestra del catálogo."
+  },
+  "catalogSampleBrandTitle": "Pásate a Premium",
+  "@catalogSampleBrandTitle": {
+    "description": "Texto de muestra del catálogo."
+  },
+  "catalogSampleBrandBody": "Exámenes sin límite y sin anuncios.",
+  "@catalogSampleBrandBody": {
+    "description": "Texto de muestra del catálogo."
+  },
+  "catalogSampleSheets": "14 hojas",
+  "@catalogSampleSheets": {
+    "description": "Texto de muestra del catálogo."
+  },
+  "catalogSampleSheetsBody": "por escanear · 3.º B",
+  "@catalogSampleSheetsBody": {
+    "description": "Texto de muestra del catálogo."
+  },
+  "catalogStatusDraft": "Borrador",
+  "@catalogStatusDraft": {
+    "description": "Chip de estado de muestra."
+  },
+  "catalogStatusReady": "Listo para imprimir",
+  "@catalogStatusReady": {
+    "description": "Chip de estado de muestra."
+  },
+  "catalogStatusScanning": "Escaneando",
+  "@catalogStatusScanning": {
+    "description": "Chip de estado de muestra."
+  },
+  "catalogStatusGraded": "Corregido",
+  "@catalogStatusGraded": {
+    "description": "Chip de estado de muestra."
+  },
+  "catalogStatusReview": "Por revisar",
+  "@catalogStatusReview": {
+    "description": "Chip de estado de muestra."
+  },
+  "catalogStatusLow": "Bajo 70",
+  "@catalogStatusLow": {
+    "description": "Chip de estado de muestra."
+  },
+  "catalogStatusNew": "Nuevo",
+  "@catalogStatusNew": {
+    "description": "Chip de estado de muestra."
+  },
+  "catalogFilterAll": "Todos",
+  "@catalogFilterAll": {
+    "description": "Filtro de muestra."
+  },
+  "catalogFilterDrafts": "Borradores",
+  "@catalogFilterDrafts": {
+    "description": "Filtro de muestra."
+  },
+  "catalogFilterGraded": "Corregidos",
+  "@catalogFilterGraded": {
+    "description": "Filtro de muestra."
+  },
+  "catalogStatExams": "exámenes",
+  "@catalogStatExams": {
+    "description": "Etiqueta de cifra de muestra en el encabezado azul."
+  },
+  "catalogStatSheets": "hojas por corregir",
+  "@catalogStatSheets": {
+    "description": "Etiqueta de cifra de muestra en el encabezado azul."
+  },
+  "catalogStatAverage": "promedio",
+  "@catalogStatAverage": {
+    "description": "Etiqueta de cifra de muestra en el encabezado azul."
+  },
+  "catalogStepDetails": "Detalles",
+  "@catalogStepDetails": {
+    "description": "Paso de muestra."
+  },
+  "catalogStepQuestions": "Preguntas",
+  "@catalogStepQuestions": {
+    "description": "Paso de muestra."
+  },
+  "catalogStepVersions": "Versiones",
+  "@catalogStepVersions": {
+    "description": "Paso de muestra."
+  },
+  "catalogStepPrint": "Imprimir",
+  "@catalogStepPrint": {
+    "description": "Paso de muestra."
+  },
+  "catalogBannerInfo": "Las etiquetas de competencia se activan cuando el currículo esté validado.",
+  "@catalogBannerInfo": {
+    "description": "Aviso de muestra."
+  },
+  "catalogBannerSuccess": "Todo está guardado en este dispositivo.",
+  "@catalogBannerSuccess": {
+    "description": "Aviso de muestra."
+  },
+  "catalogBannerWarningTitle": "3 hojas por revisar",
+  "@catalogBannerWarningTitle": {
+    "description": "Aviso de muestra."
+  },
+  "catalogBannerWarning": "Tienen marcas dudosas o dobles. Revísalas antes de cerrar.",
+  "@catalogBannerWarning": {
+    "description": "Aviso de muestra."
+  },
+  "catalogBannerDanger": "No pudimos leer la hoja. Acércate un poco y vuelve a intentarlo.",
+  "@catalogBannerDanger": {
+    "description": "Aviso de muestra."
+  },
+  "catalogProgressLabel": "Progreso del examen",
+  "@catalogProgressLabel": {
+    "description": "Etiqueta de barra de progreso de muestra."
+  },
+  "catalogReviewDoubt": "Pregunta 3: marcó B y C. Marca dudosa.",
+  "@catalogReviewDoubt": {
+    "description": "Lectura de una fila de revisión de muestra."
+  },
+  "catalogReviewOk": "Pregunta 4: marcó C, que es la respuesta correcta.",
+  "@catalogReviewOk": {
+    "description": "Lectura de una fila de revisión de muestra."
+  },
+  "catalogTextScale": "Texto {percent} %",
+  "@catalogTextScale": {
+    "description": "Selector de tamaño de texto en el catálogo.",
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
   }
 }
