@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -55,6 +56,14 @@ class HomePlaceholderScreen extends StatelessWidget {
                 icon: const Icon(Icons.document_scanner_outlined),
                 label: Text(l10n.homeOpenScanner),
               ),
+              if (kDebugMode) ...[
+                const SizedBox(height: 12),
+                TextButton.icon(
+                  onPressed: () => context.push(AppRoutes.designCatalog),
+                  icon: const Icon(Icons.palette_rounded),
+                  label: Text(l10n.catalogOpen),
+                ),
+              ],
             ],
           ),
         ),

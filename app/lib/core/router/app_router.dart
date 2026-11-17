@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:go_router/go_router.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
@@ -14,6 +15,7 @@ import '../../features/question_bank/presentation/question_bank_screen.dart';
 import '../../features/question_bank/presentation/question_editor_screen.dart';
 import '../../features/print/presentation/answer_sheet_preview_screen.dart';
 import '../../features/scanner/presentation/scanner_routes.dart';
+import '../design_catalog/design_catalog_screen.dart';
 import '../widgets/home_placeholder_screen.dart';
 import '../widgets/not_found_screen.dart';
 
@@ -40,6 +42,9 @@ abstract final class AppRoutes {
   static String examEdit(String id) => '/exams/$id/edit';
   static String examPreview(String id) => '/exams/$id/preview';
   static String examAddQuestions(String id) => '/exams/$id/add-questions';
+
+  /// Debug builds only.
+  static const String designCatalog = '/debug/catalog';
 }
 
 @Riverpod(keepAlive: true)
@@ -56,6 +61,11 @@ GoRouter appRouter(Ref ref) {
         builder: (context, state) => const AnswerSheetPreviewScreen(),
       ),
       ...buildScannerRoutes(),
+      if (kDebugMode)
+        GoRoute(
+          path: AppRoutes.designCatalog,
+          builder: (context, state) => const DesignCatalogScreen(),
+        ),
       GoRoute(
         path: AppRoutes.groups,
         builder: (context, state) => const GroupsListScreen(),
