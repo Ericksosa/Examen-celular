@@ -28,6 +28,8 @@ dependencies:
   # Local database (offline-first)
   drift: 2.35.4 # keep in sync with drift_dev
   drift_flutter: ^0.3.1
+  # Student mode storage file (already used by drift_flutter)
+  path_provider: ^2.1.6
 
   # i18n (version pinned by flutter_localizations)
   intl: ^0.20.2
@@ -45,6 +47,13 @@ dependencies:
   archive: ^4.7.1
   xml: ^7.0.1
   image_picker: ^1.2.4
+  shelf: ^1.4.3
+  shelf_web_socket: ^3.0.0
+  web_socket_channel: ^3.0.3
+  barcode: ^2.2.9
+  pointycastle: ^4.0.0
+  wakelock_plus: ^1.8.2
+  in_app_purchase: ^3.3.1
 
 # Only the OpenCV modules the scanner uses, to keep the app small.
 hooks:
@@ -75,6 +84,8 @@ flutter:
   # launch. Format: docs/formato-curriculo.md.
   assets:
     - assets/curriculum/
+    # Student web build for Modo Aula (tool/build_student_web.sh).
+    - assets/student_web/
 
   # Bundled locally (OFL, see assets/fonts/OFL-*.txt) so text renders the same
   # on every platform and the web build never fetches fonts from the internet.

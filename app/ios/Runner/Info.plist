@@ -2,8 +2,10 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
+	<key>NSLocalNetworkUsageDescription</key>
+	<string>La app usa la red local para el Modo Aula: el dispositivo del maestro recibe a los estudiantes del aula, sin internet.</string>
 	<key>NSCameraUsageDescription</key>
-	<string>La cámara se usa para escanear las hojas de respuestas y para tomar fotos de las preguntas.</string>
+	<string>La cámara se usa para escanear las hojas de respuestas, tomar fotos de las preguntas y leer el QR para unirse a un examen en vivo.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
 	<string>Las fotos se usan para agregar imágenes a tus preguntas.</string>
 	<key>CADisableMinimumFrameDurationOnPhone</key>
