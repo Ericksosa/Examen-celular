@@ -75,9 +75,12 @@ void main() {
     await tester.pumpWidget(app(db, ExamEditorScreen(examId: examId)));
     await settle(tester);
 
+    expect(find.text('Preguntas'), findsWidgets);
     expect(find.text('Parcial 1'), findsOneWidget);
-    expect(find.text('4to B'), findsOneWidget);
-    expect(find.text('Puntaje total: 3.5'), findsOneWidget);
+    expect(find.text('2 preguntas'), findsOneWidget);
+    expect(find.text('3.5 pts'), findsOneWidget);
+    expect(find.text('Selección múltiple · 2 pts'), findsOneWidget);
+    expect(find.text('Verdadero / falso · 1.5 pts'), findsOneWidget);
     expect(
       tester.getTopLeft(find.text('¿Capital de RD?', findRichText: true)).dy,
       lessThan(

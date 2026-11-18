@@ -2,7 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../core/widgets/async_state.dart';
 import '../../../core/l10n/l10n.dart';
+import '../../../core/widgets/design_system.dart';
 import '../../question_bank/data/questions_repository.dart';
 import '../../question_bank/presentation/markup_text.dart';
 import '../data/exams_repository.dart';
@@ -34,9 +36,15 @@ class _ExamQuestionPickerScreenState
     if (mounted) context.pop(added);
   }
 
+  void _toggle(String id) => setState(
+    () => _selected.contains(id) ? _selected.remove(id) : _selected.add(id),
+  );
+
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
+    final c = context.colors;
+    final t = context.type;
     final questions = ref.watch(questionListProvider(_filter));
     final inExam = {
       for (final i
@@ -44,57 +52,78 @@ class _ExamQuestionPickerScreenState
         i.question.id,
     };
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.examPickerTitle)),
-      bottomNavigationBar: _selected.isEmpty
-          ? null
-          : SafeArea(
-              child: Padding(
-                padding: const EdgeInsets.all(16),
-                child: FilledButton(
-                  onPressed: _saving ? null : _add,
-                  child: Text(l10n.examPickerAdd(_selected.length)),
-                ),
-              ),
-            ),
+      appBar: AppTopBar(title: l10n.examPickerTitle),
+      bottomNavigationBar: AppFooterBar(
+        children: [
+          AppButton.outline(label: l10n.cancel, onPressed: () => context.pop()),
+          AppButton(
+            label: _selected.isEmpty
+                ? l10n.examAddBank
+                : l10n.examPickerAdd(_selected.length),
+            onPressed: _selected.isEmpty || _saving ? null : _add,
+          ),
+        ],
+      ),
       body: Column(
         children: [
-          Padding(
-            padding: const EdgeInsets.all(16),
-            child: TextField(
-              decoration: InputDecoration(
-                prefixIcon: const Icon(Icons.search),
-                hintText: l10n.questionBankSearch,
+          AppContent(
+            child: Padding(
+              padding: const EdgeInsets.symmetric(vertical: AppSpacing.s8),
+              child: AppSearchField(
+                hint: l10n.questionBankSearch,
+                onChanged: (v) =>
+                    setState(() => _filter = _filter.copyWith(search: v)),
               ),
-              onChanged: (v) =>
-                  setState(() => _filter = _filter.copyWith(search: v)),
             ),
           ),
           Expanded(
             child: questions.when(
-              loading: () => const Center(child: CircularProgressIndicator()),
-              error: (e, _) => Center(child: Text('$e')),
+              loading: () => const AppLoadingView(),
+              error: (e, _) => LoadErrorView(
+                e,
+                onRetry: () => ref.invalidate(questionListProvider(_filter)),
+              ),
               data: (list) => list.isEmpty
-                  ? Center(child: Text(l10n.questionBankNoResults))
-                  : ListView.builder(
-                      itemCount: list.length,
-                      itemBuilder: (context, i) {
-                        final q = list[i];
-                        final already = inExam.contains(q.id);
-                        return CheckboxListTile(
-                          value: already || _selected.contains(q.id),
-                          title: MarkupText(q.stem, maxLines: 2),
-                          subtitle: already
-                              ? Text(l10n.examPickerAlreadyAdded)
-                              : null,
-                          onChanged: already
-                              ? null
-                              : (v) => setState(() {
-                                  v == true
-                                      ? _selected.add(q.id)
-                                      : _selected.remove(q.id);
-                                }),
-                        );
-                      },
+                  ? AppEmptyState(
+                      icon: AppIcons.search,
+                      message: l10n.questionBankNoResults,
+                    )
+                  : AppListBody(
+                      children: [
+                        for (final q in list)
+                          Builder(
+                            builder: (context) {
+                              final already = inExam.contains(q.id);
+                              final checked =
+                                  already || _selected.contains(q.id);
+                              return Semantics(
+                                checked: checked,
+                                child: AppListCard(
+                                  title: q.stem,
+                                  titleWidget: MarkupText(
+                                    q.stem,
+                                    maxLines: 2,
+                                    style: t.bodyMedium.copyWith(
+                                      color: already ? c.textMuted : c.text,
+                                      fontWeight: FontWeight.w600,
+                                    ),
+                                  ),
+                                  subtitle: already
+                                      ? l10n.examPickerAlreadyAdded
+                                      : null,
+                                  leading: AnswerBubble(
+                                    size: AppSizes.bubbleCheckbox,
+                                    state: checked
+                                        ? BubbleState.filled
+                                        : BubbleState.empty,
+                                    icon: checked ? AppIcons.check : null,
+                                  ),
+                                  onTap: already ? null : () => _toggle(q.id),
+                                ),
+                              );
+                            },
+                          ),
+                      ],
                     ),
             ),
           ),

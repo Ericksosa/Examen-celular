@@ -21,6 +21,14 @@ class Exams extends Table with SyncColumns {
   RealColumn get gradeScale => real().withDefault(const Constant(100))();
   TextColumn get status =>
       textEnum<ExamStatus>().withDefault(Constant(ExamStatus.draft.name))();
+
+  /// Versions B, C and D change the question order (task 1.5).
+  BoolColumn get shuffleQuestions =>
+      boolean().withDefault(const Constant(true))();
+
+  /// Versions B, C and D change the order of the options.
+  BoolColumn get shuffleOptions =>
+      boolean().withDefault(const Constant(true))();
 }
 
 /// A question placed in an exam, with its position and points. It points to
@@ -34,4 +42,31 @@ class ExamQuestions extends Table with SyncColumns {
   /// 1..n without gaps among the exam's non-deleted rows.
   IntColumn get sortOrder => integer()();
   RealColumn get points => real()();
+
+  /// Stays at its position in every version.
+  BoolColumn get pinned => boolean().withDefault(const Constant(false))();
+
+  /// Voided after the exam (a badly written question): counts for nobody.
+  BoolColumn get voided => boolean().withDefault(const Constant(false))();
+}
+
+/// One printed version (A–D) of an exam: the shuffle frozen at print time,
+/// so the key used to grade a sheet never changes if the bank question is
+/// edited later. Rebuilt from [seed] while the exam is being prepared.
+@DataClassName('ExamVersionRow')
+class ExamVersions extends Table with SyncColumns {
+  TextColumn get examId => text().references(Exams, #id)();
+
+  /// "A".."D" (the code printed in the sheet QR).
+  TextColumn get letter => text().withLength(min: 1, max: 1)();
+  IntColumn get seed => integer()();
+
+  /// JSON list of exam_question ids in this version's order.
+  TextColumn get questionOrder => text()();
+
+  /// JSON map exam_question id -> option ids in this version's order.
+  TextColumn get optionOrders => text()();
+
+  /// JSON list (one entry per position) of the correct option indexes.
+  TextColumn get answerKey => text()();
 }

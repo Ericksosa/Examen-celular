@@ -11,10 +11,18 @@ class ExamSummary {
     required this.groupName,
     required this.questionCount,
     required this.totalPoints,
+    this.groupSubject = '',
+    this.studentCount = 0,
   });
 
   final Exam exam;
   final String groupName;
+
+  /// The group's subject area ("Matemática"); may be empty.
+  final String groupSubject;
+
+  /// Students in the group = answer sheets to print and scan.
+  final int studentCount;
   final int questionCount;
   final double totalPoints;
 }
@@ -37,6 +45,10 @@ class ExamsRepository {
   Stream<List<ExamSummary>> watchExams() => _db
       .customSelect(
         'SELECT e.*, g.name AS group_name, '
+        'g.subject_area AS group_subject, '
+        '(SELECT COUNT(*) FROM students s '
+        '  WHERE s.group_id = e.group_id AND s.deleted_at IS NULL) '
+        '  AS student_count, '
         'COUNT(eq.id) AS question_count, '
         'COALESCE(SUM(eq.points), 0) AS total_points '
         'FROM exams e '
@@ -46,7 +58,7 @@ class ExamsRepository {
         'WHERE e.deleted_at IS NULL '
         'GROUP BY e.id '
         'ORDER BY e.updated_at DESC',
-        readsFrom: {_db.exams, _db.groups, _db.examQuestions},
+        readsFrom: {_db.exams, _db.groups, _db.examQuestions, _db.students},
       )
       .watch()
       .asyncMap(
@@ -55,6 +67,8 @@ class ExamsRepository {
             ExamSummary(
               exam: await _db.exams.mapFromRow(r),
               groupName: r.read<String?>('group_name') ?? '',
+              groupSubject: r.read<String?>('group_subject') ?? '',
+              studentCount: r.read<int>('student_count'),
               questionCount: r.read<int>('question_count'),
               totalPoints: ExamScoring.totalPoints([
                 r.read<double>('total_points'),
@@ -87,6 +101,7 @@ class ExamsRepository {
     required String groupId,
     required String title,
     String instructions = '',
+    double gradeScale = 100,
   }) async {
     final row = await _db
         .into(_db.exams)
@@ -95,6 +110,7 @@ class ExamsRepository {
             groupId: groupId,
             title: title.trim(),
             instructions: Value(instructions.trim()),
+            gradeScale: Value(gradeScale),
           ),
         );
     return row.id;
@@ -105,12 +121,14 @@ class ExamsRepository {
     required String groupId,
     required String title,
     required String instructions,
+    double? gradeScale,
   }) => _updateExam(
     id,
     ExamsCompanion(
       groupId: Value(groupId),
       title: Value(title.trim()),
       instructions: Value(instructions.trim()),
+      gradeScale: gradeScale == null ? const Value.absent() : Value(gradeScale),
     ),
   );
 
@@ -205,6 +223,18 @@ class ExamsRepository {
         await _touch(examId, DateTime.now());
         return order - current.length;
       });
+
+  /// Voids (or restores) a question: grades are recomputed at once.
+  Future<void> setVoided(String examQuestionId, bool voided) async {
+    await (_db.update(
+      _db.examQuestions,
+    )..where((q) => q.id.equals(examQuestionId) & q.deletedAt.isNull())).write(
+      ExamQuestionsCompanion(
+        voided: Value(voided),
+        updatedAt: Value(DateTime.now()),
+      ),
+    );
+  }
 
   Future<void> setPoints(String examQuestionId, double points) async {
     await (_db.update(
