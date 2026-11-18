@@ -38,6 +38,13 @@ Lista única de las decisiones, materiales y cuentas que el desarrollo necesita 
 | 18 | Proveedor de IA y presupuesto por corrección | 3.2 |
 | 19 | Primer país después de RD | 3.7 |
 
+## Decisiones técnicas pendientes
+
+| # | Qué | Tarea | Notas |
+|---|---|---|---|
+| 21 | Agregar `camera_windows` (plugin oficial de Flutter) | 1.7 / 2.1 | Sin él, en Windows la cámara no funciona ni para escanear hojas ni para unirse como estudiante. Para probarlo hace falta una cámara web. |
+| 22 | Permiso para medir rendimiento en un teléfono | 1.15 / 1.7 | Instala una versión de prueba encima de la app (puede borrar sus datos). Mejor en un Android de gama media. Pasos en `docs/rendimiento.md`. |
+
 ## Decisiones de diseño pendientes
 
 | # | Pregunta | Dónde |

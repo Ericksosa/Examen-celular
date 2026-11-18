@@ -120,8 +120,8 @@
 - [x] Hoja ya escaneada → avisar y preguntar si reemplazar.
 - [ ] Pantalla de revisión: imagen recortada con burbujas detectadas superpuestas; tocar para corregir manualmente; dudosas resaltadas. *(Hecho: corregir tocando y dudosas resaltadas, como en el mock. La foto no está en el mock de Revisión: se ve en Resultados → estudiante. Pendiente: decidir si va en Revisión.)*
 - [x] Guardar la imagen recortada (para auditoría) con opción de borrar.
-- [ ] Funciona en Android, iOS y Windows (cámara web del PC para escanear) — web no requerida.
-- [ ] Rendimiento: < 1 s por hoja en Android de gama media.
+- [ ] Funciona en Android, iOS y Windows (cámara web del PC para escanear) — web no requerida. *(Windows: falta el plugin `camera_windows` (dependencia nueva, espera visto bueno de Erick) y una cámara web para probar; hoy la pantalla dice que no hay cámara.)*
+- [ ] Rendimiento: < 1 s por hoja en Android de gama media. *(PC: 96 ms por hoja, `docs/rendimiento.md`. Falta medir en un teléfono de gama media.)*
 **Criterio:** escanear 40 hojas seguidas sin salir de la pantalla.
 
 ### 1.8 Corrección y notas (`features/grading`)
@@ -183,7 +183,7 @@
 ### 1.15 Calidad y endurecimiento
 - [x] Estados vacíos, de carga y de error en todas las pantallas. *(`core/widgets/async_state.dart`: `LoadErrorView` (qué pasó, qué hacer, "Intentar otra vez") y `asyncGate` para pantallas de un registro: error → pantalla de error; borrado → "Esto ya no existe" + "Volver". Antes, un error o un registro borrado dejaba la pantalla cargando para siempre, y los formularios de edición mostraban un formulario vacío que guardaba sobre algo borrado.)*
 - [x] Accesibilidad: tamaños de letra del sistema, contraste, etiquetas para lectores de pantalla. *(`test/a11y/screens_a11y_test.dart`: 23 pantallas a ancho de teléfono con la letra del sistema al 200 %, sin desbordes, con las guías de Flutter de toque de 48 px, botones con etiqueta y contraste del texto. Arreglados: barra superior de alto fijo, filas de ajustes, aviso del plan, tarjetas de examen, cuenta, vista previa, encabezado del onboarding y nota "Borrador guardado". Fuera de la prueba automática (necesitan cámara o un examen en curso): escáner, revisión y panel en vivo abierto.)*
-- [ ] Rendimiento en Android de gama media (listas largas, PDF de 40 hojas).
+- [ ] Rendimiento en Android de gama media (listas largas, PDF de 40 hojas). *(Línea base en PC: PDF de 40 en 0,45 s; listas perezosas. Falta medir en el teléfono: `docs/rendimiento.md`.)*
 - [ ] Reporte de errores 🛑 (Erick elige: Sentry, Crashlytics o ninguno). Nunca en modo estudiante.
 - [x] Política de privacidad y términos (borrador en `docs/legal/` para que Erick revise) 🛑. *(Borradores hechos; falta la revisión de Erick.)*
 - [x] Revisión de privacidad: qué datos salen del dispositivo y cuándo. *(`docs/privacidad-revision.md`)*
@@ -195,7 +195,7 @@
 - [ ] Ficha de las tiendas en español: textos y capturas.
 - [ ] Declarar audiencia y anuncios en Play Console de forma coherente con la política de Familias.
 - [ ] Pista de pruebas internas / TestFlight para el piloto.
-- [ ] Checklist del piloto con 20 maestros en `docs/piloto.md` (qué medir, cómo recoger feedback).
+- [x] Checklist del piloto con 20 maestros en `docs/piloto.md` (qué medir, cómo recoger feedback).
 
 ### Revisión de cierre de la Fase 1
 - [ ] Verificar los criterios de salida de la fase.
