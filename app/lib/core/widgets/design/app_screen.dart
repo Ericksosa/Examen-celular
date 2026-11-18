@@ -128,7 +128,9 @@ class AppTopBar extends StatelessWidget implements PreferredSizeWidget {
   Size get preferredSize {
     // Vertical padding plus one title line (and the subtitle) at 1.0,
     // grown by the text scale; long titles wrap only at normal size.
-    final text = _hasSubtitle ? 52.0 : 44.0;
+    var text = _hasSubtitle ? 52.0 : 44.0;
+    // The trailing note moves under the title with large text.
+    if (trailing != null && _scale > 1.4) text += 18;
     return Size.fromHeight(24 + text * _scale);
   }
 
@@ -180,10 +182,13 @@ class AppTopBar extends StatelessWidget implements PreferredSizeWidget {
                             overflow: TextOverflow.ellipsis,
                             style: t.bodySmall.copyWith(color: c.textMuted),
                           ),
+                        // Large text: the small trailing note goes under the
+                        // title instead of squeezing it (PLAN 1.15).
+                        if (trailing != null && largeText(context)) trailing!,
                       ],
                     ),
                   ),
-                  ?trailing,
+                  if (!largeText(context)) ?trailing,
                   ...actions,
                 ],
               ),

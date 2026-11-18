@@ -22,6 +22,15 @@ import 'package:examen_app/features/question_bank/presentation/question_bank_scr
 import 'package:examen_app/features/reports/presentation/reports_screen.dart';
 import 'package:examen_app/features/settings/presentation/settings_screen.dart';
 import 'package:examen_app/features/student/presentation/student_mode_screen.dart';
+import 'package:examen_app/features/auth/presentation/account_screen.dart';
+import 'package:examen_app/features/exams/presentation/exam_form_screen.dart';
+import 'package:examen_app/features/exams/presentation/exam_versions_screen.dart';
+import 'package:examen_app/features/groups/presentation/group_form_screen.dart';
+import 'package:examen_app/features/groups/presentation/student_import_screen.dart';
+import 'package:examen_app/features/live_session/presentation/live_panel_screen.dart';
+import 'package:examen_app/features/question_bank/presentation/question_editor_screen.dart';
+import 'package:examen_app/features/settings/presentation/onboarding_screen.dart';
+import 'package:examen_app/features/subscription/presentation/plans_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -97,6 +106,17 @@ void main() {
     'Informes': (_, _) => const ReportsScreen(),
     'Configuración': (_, _) => const SettingsScreen(),
     'Estudiante: unirse': (_, _) => StudentModeScreen(onExit: () {}),
+    'Onboarding': (_, _) => const OnboardingScreen(),
+    'Planes': (_, _) => const PlansScreen(),
+    'Cuenta': (_, _) => const AccountScreen(),
+    'Nuevo grupo': (_, _) => const GroupFormScreen(),
+    'Editar grupo': (g, _) => GroupFormScreen(groupId: g),
+    'Importar estudiantes': (g, _) => StudentImportScreen(groupId: g),
+    'Nuevo examen': (_, _) => const ExamFormScreen(),
+    'Editar examen': (_, e) => ExamFormScreen(examId: e),
+    'Nueva pregunta': (_, _) => const QuestionEditorScreen(),
+    'Versiones': (_, e) => ExamVersionsScreen(examId: e),
+    'Modo Aula: configurar': (_, e) => LivePanelScreen(examId: e),
   };
 
   for (final MapEntry(key: name, value: build) in screens.entries) {

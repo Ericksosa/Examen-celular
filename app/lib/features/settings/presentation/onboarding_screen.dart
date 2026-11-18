@@ -91,6 +91,12 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
       ),
     };
 
+    final header = _Header(
+      page: _page,
+      steps: _steps,
+      title: title,
+      body: body,
+    );
     return PopScope(
       canPop: _page == 0,
       onPopInvokedWithResult: (didPop, _) {
@@ -100,11 +106,21 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
         body: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            _Header(page: _page, steps: _steps, title: title, body: body),
+            // Large system text: the blue header scrolls with the content,
+            // or it would not fit on the screen (PLAN 1.15).
+            if (!largeText(context)) header,
             Expanded(
               child: SingleChildScrollView(
-                padding: const EdgeInsets.fromLTRB(20, 20, 20, 10),
-                child: content,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    if (largeText(context)) header,
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(20, 20, 20, 10),
+                      child: content,
+                    ),
+                  ],
+                ),
               ),
             ),
             SafeArea(
