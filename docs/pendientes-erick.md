@@ -8,8 +8,8 @@ Lista única de las decisiones, materiales y cuentas que el desarrollo necesita 
 
 | # | Qué | Para qué | Tarea | Notas |
 |---|---|---|---|---|
-| 1 | **≈ 30 fotos reales** de hojas llenadas a mano, cada una con un `.json` de sus respuestas reales | Confirmar que el escáner llega al 99 % con hojas de verdad | 1.0 | Ver `app/test/fixtures/sheets/README.md`. Mezclar lápiz y bolígrafo, borrones, dobles marcas, arrugadas, fotocopias, sombra y ángulo. Incluir hojas de 50 preguntas y A4. **Es lo más importante.** |
-| 2 | Validar el currículo de RD (`app/assets/curriculum/do.json`) | Etiquetar preguntas con datos correctos | 1.2 | Con documentos del MINERD y 2–3 maestros: niveles, ciclos, grados, áreas; Nivel Inicial; modalidades de Secundario; competencias e indicadores (lista en el campo `_todo` del archivo). |
+| 1 | ~~≈ 30 fotos reales de hojas llenadas a mano~~ | Confirmar el 99 % del escáner con hojas de verdad | 1.0 | **Omitido por Erick (2026-11-17).** Queda la validación con hojas sintéticas (100 %, `docs/escaner-exactitud.md`); la pantalla de Revisión cubre las dudas. |
+| 2 | ~~Validar el currículo de RD (`app/assets/curriculum/do.json`)~~ | Etiquetar preguntas | 1.2 | **Omitido por Erick (2026-11-17).** Se usa el borrador actual (niveles, grados y áreas; competencias vacías). |
 | 3 | Crear las suscripciones `examen_premium_mensual` y `examen_premium_anual` en Play Console y App Store Connect, con sus precios | Vender Premium | 1.14 | Los ids tienen que ser exactamente esos. |
 | 4 | Confirmar los límites del plan gratis | Paywall | 1.14 | Hoy: 3 exámenes activos y 40 estudiantes por examen. |
 | 5 | Subir la app a una pista de **pruebas internas** de Play Console y agregarte como probador | Probar compras reales | 1.14 | Las compras no funcionan en la versión instalada por cable. |

@@ -320,8 +320,8 @@
 
 | Fecha | Tarea | Qué falta | Quién | Estado |
 |---|---|---|---|---|
-| 2026-11-16 | 1.0 (y por lo tanto 1.7) | ≥ 30 fotos reales de hojas llenadas a mano en `app/test/fixtures/sheets/real/`, cada una con su `.json` de respuestas (ver el README de esa carpeta). Las sintéticas ya pasan: 100 % de burbujas, 0 errores silenciosos (`docs/escaner-exactitud.md`). | Erick | Abierto |
-| 2026-11-16 | 1.2 (y 1.3 para etiquetar con competencias) | Validar `app/assets/curriculum/do.json` con documentos oficiales del MINERD y 2–3 maestros: niveles, ciclos, grados y áreas; Nivel Inicial; modalidades de Secundario 2.º ciclo; Lenguas Extranjeras en Primario; competencias e indicadores. Pendientes en el campo `_todo` del archivo. | Erick | Abierto |
+| 2026-11-16 | 1.0 (y por lo tanto 1.7) | ≥ 30 fotos reales de hojas llenadas a mano en `app/test/fixtures/sheets/real/`, cada una con su `.json` de respuestas (ver el README de esa carpeta). Las sintéticas ya pasan: 100 % de burbujas, 0 errores silenciosos (`docs/escaner-exactitud.md`). | Erick | Omitido por Erick (2026-11-17) |
+| 2026-11-16 | 1.2 (y 1.3 para etiquetar con competencias) | Validar `app/assets/curriculum/do.json` con documentos oficiales del MINERD y 2–3 maestros: niveles, ciclos, grados y áreas; Nivel Inicial; modalidades de Secundario 2.º ciclo; Lenguas Extranjeras en Primario; competencias e indicadores. Pendientes en el campo `_todo` del archivo. | Erick | Omitido por Erick (2026-11-17) |
 
 ## 6. Lo que necesita Erick
 
