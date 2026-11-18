@@ -2,7 +2,7 @@
 
 > Fuente visual: lienzo de Claude Design **"Examen en Celular — Diseño de la app"**
 > https://claude.ai/artifact/Kd9ZwF7F8gjVDgD9Wr2DGq
-> Guía de origen: `docs/guia-implementacion-visual.md` (dirección verde, inventario de pantallas), evolucionada a un estilo sobrio en el azul de WisEdu sobre superficies claras, con los detalles de la hoja de respuestas (sección 1.1). Este archivo es la especificación que se implementa en Flutter. Si el lienzo y este archivo no coinciden, manda este archivo y se avisa a Erick.
+> Guía de origen: `docs/guia-implementacion-visual.md` (dirección verde, inventario de pantallas), evolucionada a un estilo sobrio en el azul de WisEdu sobre superficies claras, con los detalles de la hoja de respuestas (sección 1.1). Este archivo es la especificación que se implementa en Flutter. Las capturas de `mocks/` son la verdad visual: cada pantalla debe quedar tal cual su captura. Si una captura y este archivo no coinciden, manda la captura y se actualiza este archivo (ver `CLAUDE.md` → Diseño de las pantallas).
 
 ---
 
@@ -135,6 +135,15 @@ Implementados en `app/lib/core/widgets/design/` (importar `core/widgets/design_s
 | **Pasos** | Burbujas numeradas de 30 px: hechas = `primary` con check; actual = `azulClaro` con borde `azulProfundo`; pendientes = vacías. Con `aria-current="step"`. |
 | **Pestañas y filtros** | Píldoras de 38–40: activa rellena `text` con texto blanco; inactivas con borde `outline`. |
 | **Anuncio** | Solo modo maestro y plan gratis. Contenedor con etiqueta visible "Anuncio", encima de la barra de navegación, nunca entre contenido de un examen. |
+| **Iconos de trazo** | `AppIcon(AppIcons.x)`: los SVG de `docs/design/pantallas` dibujados en código (trazo 2, 1.8 en la navegación). Sustituyen a `Icons.*`. |
+| **Acción flotante** | `AppFloatingAction`: píldora primaria abajo a la derecha, sobre la barra de navegación ("Nuevo grupo", "Nuevo examen", "Nueva pregunta"). |
+| **Acciones al pie** | `AppFooterBar` (barra blanca con borde, en formularios) y `AppBottomActions` (sobre el fondo, en listas); ambos con proporción por `flex`. |
+| **Burbuja de código** | `CodeBubble`: contorno 2 px `text`; rellena `azulClaro` para el grupo o examen en curso. |
+| **Encabezado azul** | Dos variantes: Inicio (marca, `hero`, cifras en tarjetas translúcidas, tarjeta superpuesta) y detalle (`compact`: atrás en línea, título 22, cifras 36). |
+| **Lista agrupada** | `AppSettingsGroup` + `AppSettingsRow` (Configuración): etiqueta en mayúsculas y tarjeta con filas de 56 px. |
+| **Píldoras de elección** | `AppSegmentPill` (46 px, Mensual/Anual), `AppChoicePill` (48 px con check, Carta/A4), `AppDropdownPill` (filtro con chevron), `AppFilterPill(small:)` (38 px). |
+| **Pasos** | `AppSteps` en fila (burbuja + etiqueta al lado) y `AppDotSteps` ("Paso 2 de 3 · …" con puntos) para el importador. |
+| **Enlace de texto** | `AppTextLink`: acción en `primary` sin relleno lateral ("Ver todos", "Ver planes"). |
 
 ## 4. Pantallas (ver el lienzo)
 

@@ -104,7 +104,7 @@ flutter pub get
 flutter run -d windows        # o -d chrome, o un Android conectado
 flutter analyze
 flutter test
-dart run build_runner build   # Drift y generadores
+dart run build_runner build --delete-conflicting-outputs   # Drift y generadores
 
 # backend/
 composer install
@@ -118,3 +118,48 @@ php artisan test
 
 - `VISION.md` — producto completo: decisiones, alcance, anti-trampa, Modo Aula sin internet, arquitectura, modelo de datos, negocio, hoja de ruta, riesgos.
 - `docs/factibilidad.md` — métodos de ingreso y proyección de inversión/ROI.
+
+## Diseño de las pantallas (obligatorio)
+
+**Las capturas de `mocks/` son la verdad visual.** Cada pantalla de la app debe quedar **tal cual** se ve en su imagen: misma estructura, orden de elementos, tamaños, espaciados, radios, colores, iconos, tipografía, textos y estados (chips, barras de progreso, banner de anuncio, barra de navegación, etc.).
+
+Antes de crear o modificar una pantalla:
+
+1. Abre su captura en `mocks/` (tabla abajo) y míralo con la herramienta de lectura de imágenes.
+2. Abre su HTML en `docs/design/pantallas/` para sacar los valores exactos (px, colores, pesos).
+3. Implementa con los tokens y componentes de `DESIGN.md` (`lib/core/widgets/design/`). Si la captura muestra algo que `DESIGN.md` no cubre, **amplía `DESIGN.md` y los componentes** para que coincidan con la captura; no inventes un estilo distinto.
+4. Al terminar, ejecuta la app (`flutter run -d windows` o `-d chrome` a ancho de móvil), toma captura y compárala lado a lado con el mock. Corrige toda diferencia visible antes de dar la tarea por terminada.
+
+Reglas:
+
+- Si `DESIGN.md`, el HTML de referencia y la captura no coinciden, **manda la captura** y se actualiza `DESIGN.md` para reflejarla.
+- No reproducir el marco del teléfono ni la barra de estado del sistema si aparecen en la captura.
+- Los datos de ejemplo de los mocks ("Ana", "Fracciones — unidad 3", "5A"…) son ilustrativos: en la app salen de la BD. Los textos fijos de la UI van a los ARB (regla de i18n), con la redacción exacta del mock.
+- El banner de anuncio solo aparece en el lado del maestro y en plan gratis (regla 2).
+- No agregar elementos, secciones ni botones que no estén en la captura sin preguntarme.
+
+| Captura en `mocks/` | Referencia HTML | Pantalla |
+|---|---|---|
+| Fundamentos del diseño.png | Main | Colores, tipografía, componentes |
+| Inicio (móvil).png | Inicio | Inicio en móvil |
+| Inicio (PC) · navegación lateral.png | InicioPC | Inicio en PC con navegación lateral |
+| Grupos.png | Grupos | Lista de grupos |
+| Detalle de grupo y estudiantes.png | GrupoDetalle | Detalle de grupo |
+| Importar estudiantes · vista previa.png | Importar | Importar estudiantes |
+| Lista de exámenes.png | Examenes | Lista de exámenes |
+| 1 · Detalles del examen.png | ExamenDetalle | Editor paso 1: detalles |
+| 2 · Preguntas.png | Editor | Editor paso 2: preguntas |
+| 3 · Versiones A B C D.png | Versiones | Editor paso 3: versiones |
+| Impresión.png | Impresion | Impresión |
+| Escaneo continuo.png | Escaner | Escáner |
+| Revisión de marcas dudosas.png | Revision | Revisión de marcas dudosas |
+| Resultados del examen.png | Reporte | Resultados del examen |
+| Banco de preguntas.png | Banco | Banco de preguntas |
+| Calificaciones e informes.png | Informes | Calificaciones e informes |
+| Onboarding.png | Onboarding | Onboarding |
+| Configuración.png | Ajustes | Configuración |
+| Cuenta opcional.png | Cuenta | Cuenta opcional |
+| Planes.png | Planes | Planes |
+| Modo Aula · Panel del maestro (PC).png | Panel | Modo Aula: panel (fase 2) |
+| Estudiante · Unirse.png | Unirse | Estudiante: unirse (fase 2) |
+| Estudiante · Pregunta.png | Pregunta | Estudiante: pregunta (fase 2) |

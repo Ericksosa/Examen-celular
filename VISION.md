@@ -270,7 +270,7 @@ Inversión: ~US$2,000 en efectivo el primer año; ~1,400 horas de desarrollo en 
 - [x] Grupos y listas de estudiantes (importar desde Excel/CSV).
 - [x] Editor de exámenes (selección múltiple y verdadero/falso primero).
 - [ ] Banco de preguntas personal con la estructura del currículo de RD.
-- [ ] Versiones A/B/C/D.
+- [x] Versiones A/B/C/D.
 - [ ] PDF del examen + hoja de respuestas con marcadores y QR.
 - [ ] Escáner con cámara (offline) + pantalla de revisión.
 - [ ] Reporte por examen y análisis por pregunta; exportar a Excel/PDF.
@@ -279,14 +279,14 @@ Inversión: ~US$2,000 en efectivo el primer año; ~1,400 horas de desarrollo en 
 **Criterios de salida:** escáner ≥ 99% de exactitud en el set de prueba; 20 maestros piloto en RD usándolo en exámenes reales.
 
 ### Fase 2 — Modo Aula en vivo (meses 5–7)
-- [ ] Modo Estudiante (unirse sin cuenta).
-- [ ] Servidor local del maestro + QR rotativo (URL local) + verificación de red.
-- [ ] Versión web del estudiante servida por el dispositivo del maestro, 100% offline.
-- [ ] Descubrimiento por mDNS y detección de aislamiento de clientes.
-- [ ] Guardado local de respuestas y reenvío al reconectar.
-- [ ] Opción por examen: "Solo app" o "App o navegador".
-- [ ] Semáforo en vivo y reingreso con permiso.
-- [ ] Bloqueo nativo: iOS/macOS (AAC), Android (lock task, FLAG_SECURE), Windows.
+- [x] Modo Estudiante (unirse sin cuenta).
+- [x] Servidor local del maestro + QR rotativo (URL local) + verificación de red.
+- [x] Versión web del estudiante servida por el dispositivo del maestro, 100% offline.
+- [ ] Descubrimiento por mDNS y detección de aislamiento de clientes. *(Aislamiento: hecho. mDNS: pospuesto.)*
+- [x] Guardado local de respuestas y reenvío al reconectar.
+- [x] Opción por examen: "Solo app" o "App o navegador".
+- [x] Semáforo en vivo y reingreso con permiso.
+- [ ] Bloqueo nativo: iOS/macOS (AAC), Android (lock task, FLAG_SECURE), Windows. *(Android y Windows: hechos. iOS/macOS: espera el permiso de Apple.)*
 - [ ] Modo Tarea/Práctica (con aviso claro de que no es anti-trampa).
 - [ ] Señales de integridad en el reporte.
 
@@ -326,7 +326,7 @@ Inversión: ~US$2,000 en efectivo el primer año; ~1,400 horas de desarrollo en 
 ## 14. Preguntas abiertas
 
 - [ ] Nombre del producto y dominio.
-- [ ] ¿Una sola app con rol maestro/estudiante, o dos apps en las tiendas?
+- [x] ¿Una sola app con rol maestro/estudiante, o dos apps en las tiendas? → **Una sola app** con "Soy estudiante"; el modo estudiante no carga anuncios (decidido el 2026-11-17).
 - [ ] Estructura exacta del currículo de RD (validar con documentos oficiales del MINERD y maestros).
 - [ ] ¿Cómo pagarían los maestros en RD (tarjeta en la tienda, otro método)?
 - [ ] ¿Cuál es el primer país después de RD?

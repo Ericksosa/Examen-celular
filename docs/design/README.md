@@ -5,7 +5,7 @@ Código fuente de cada pantalla del lienzo de Claude Design
 
 - Son HTML de referencia: de aquí se leen colores, tamaños, espaciados, radios y la estructura de cada pantalla.
 - **No se copian a la app.** Se reconstruyen en Flutter con los tokens y componentes de `DESIGN.md`.
-- Si algo de aquí contradice `DESIGN.md`, manda `DESIGN.md`.
+- La captura de cada pantalla está en `mocks/` y es la verdad visual. Si este HTML o `DESIGN.md` no coinciden con la captura, manda la captura.
 - `Main.dc.html` = fundamentos (colores, tipografía, componentes).
 
 | Archivo | Pantalla |
