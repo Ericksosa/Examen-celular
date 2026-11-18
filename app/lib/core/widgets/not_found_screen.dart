@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 
 import '../l10n/l10n.dart';
 import '../router/app_router.dart';
+import 'design_system.dart';
 
 class NotFoundScreen extends StatelessWidget {
   const NotFoundScreen({super.key});
@@ -11,18 +12,14 @@ class NotFoundScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.appTitle)),
-      body: Center(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Text(l10n.pageNotFound),
-            const SizedBox(height: 16),
-            FilledButton(
-              onPressed: () => context.go(AppRoutes.home),
-              child: Text(l10n.goHome),
-            ),
-          ],
+      appBar: AppTopBar(title: l10n.appTitle, showBack: false),
+      body: AppEmptyState(
+        icon: AppIcons.search,
+        message: l10n.pageNotFound,
+        action: AppButton(
+          label: l10n.goHome,
+          icon: AppIcons.home,
+          onPressed: () => context.go(AppRoutes.home),
         ),
       ),
     );

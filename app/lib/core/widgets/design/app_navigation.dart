@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../theme/app_theme.dart';
+import 'app_icons.dart';
 import 'focus_ring.dart';
 
 /// One navigation destination.
@@ -9,11 +10,11 @@ class AppNavItem {
   const AppNavItem({
     required this.icon,
     required this.label,
-    IconData? selectedIcon,
+    AppIconData? selectedIcon,
   }) : selectedIcon = selectedIcon ?? icon;
 
-  final IconData icon;
-  final IconData selectedIcon;
+  final AppIconData icon;
+  final AppIconData selectedIcon;
   final String label;
 }
 
@@ -104,10 +105,11 @@ class _BarItem extends StatelessWidget {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon(
+            AppIcon(
               selected ? item.selectedIcon : item.icon,
               color: color,
               size: AppSizes.icon - 2,
+              strokeWidth: 1.8,
             ),
             const SizedBox(height: 3),
             Text(
@@ -173,7 +175,7 @@ class AppSideNav extends StatelessWidget {
           right: false,
           child: LayoutBuilder(
             builder: (context, constraints) => SingleChildScrollView(
-              padding: const EdgeInsets.all(AppSpacing.s12),
+              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 22),
               child: ConstrainedBox(
                 constraints: BoxConstraints(
                   minHeight: (constraints.maxHeight - AppSpacing.s24).clamp(
@@ -190,7 +192,7 @@ class AppSideNav extends StatelessWidget {
                       children: [
                         if (header != null) ...[
                           header!,
-                          const SizedBox(height: AppSpacing.s24),
+                          const SizedBox(height: AppSpacing.s20),
                         ],
                         for (var i = 0; i < items.length; i++)
                           Padding(
@@ -207,14 +209,7 @@ class AppSideNav extends StatelessWidget {
                           ),
                       ],
                     ),
-                    if (footer != null)
-                      Column(
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        children: [
-                          Divider(color: c.outlineSubtle),
-                          footer!,
-                        ],
-                      ),
+                    ?footer,
                   ],
                 ),
               ),
@@ -224,6 +219,23 @@ class AppSideNav extends StatelessWidget {
       ),
     );
   }
+}
+
+/// A row styled like the side navigation items (Configuración at the foot).
+class AppSideNavTile extends StatelessWidget {
+  const AppSideNavTile({super.key, required this.item, required this.onTap});
+
+  final AppNavItem item;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) => _SideItem(
+    item: item,
+    selected: false,
+    onTap: onTap,
+    colors: context.colors,
+    type: context.type,
+  );
 }
 
 class _SideItem extends StatelessWidget {
@@ -254,23 +266,24 @@ class _SideItem extends StatelessWidget {
         selected: selected,
         borderRadius: AppRadii.full,
         child: ConstrainedBox(
-          constraints: const BoxConstraints(minHeight: AppSizes.minTouch),
+          constraints: const BoxConstraints(minHeight: 50),
           child: Padding(
-            padding: const EdgeInsets.symmetric(
-              horizontal: AppSpacing.s16,
-              vertical: AppSpacing.s8,
-            ),
+            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
             child: Row(
               children: [
-                Icon(
+                AppIcon(
                   selected ? item.selectedIcon : item.icon,
                   color: selected ? colors.primary : colors.textMuted,
+                  size: AppSizes.iconSmall,
+                  strokeWidth: 1.8,
                 ),
                 const SizedBox(width: AppSpacing.s12),
                 Expanded(
                   child: Text(
                     item.label,
-                    style: type.label.copyWith(
+                    style: type.body.copyWith(
+                      fontSize: 15,
+                      height: 20 / 15,
                       color: fg,
                       fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
                     ),

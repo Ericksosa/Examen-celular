@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../theme/app_theme.dart';
+import 'app_icons.dart';
 import 'tone.dart';
 
 /// Notice banner (DESIGN.md §3 "Aviso"): tone container, icon + text,
@@ -20,14 +21,14 @@ class AppBanner extends StatelessWidget {
   final AppTone tone;
 
   /// Defaults to an icon that matches the tone.
-  final IconData? icon;
+  final AppIconData? icon;
   final Widget? action;
 
-  static IconData defaultIcon(AppTone tone) => switch (tone) {
-    AppTone.neutral || AppTone.info || AppTone.accent => Icons.info_rounded,
-    AppTone.success => Icons.check_circle_rounded,
-    AppTone.warning => Icons.warning_rounded,
-    AppTone.danger => Icons.error_rounded,
+  static AppIconData defaultIcon(AppTone tone) => switch (tone) {
+    AppTone.neutral || AppTone.info || AppTone.accent => AppIcons.info,
+    AppTone.success => AppIcons.checkCircle,
+    AppTone.warning => AppIcons.warning,
+    AppTone.danger => AppIcons.error,
   };
 
   @override
@@ -46,7 +47,7 @@ class AppBanner extends StatelessWidget {
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Icon(
+              AppIcon(
                 icon ?? defaultIcon(tone),
                 color: t.content,
                 size: AppSizes.iconSmall,

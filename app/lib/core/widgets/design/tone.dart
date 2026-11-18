@@ -42,7 +42,11 @@ extension AppToneColors on AppTone {
   ToneColors resolve(AppColors c) => switch (this) {
     AppTone.neutral => ToneColors(c.surfaceVariant, c.textMuted, c.text),
     AppTone.info => ToneColors(c.infoContainer, c.info, c.info),
-    AppTone.success => ToneColors(c.successContainer, c.success, c.success),
+    AppTone.success => ToneColors(
+      c.successContainer,
+      c.success,
+      c.onSuccessContainer,
+    ),
     AppTone.warning => ToneColors(
       c.warningContainer,
       c.warning,

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../theme/app_theme.dart';
+import 'app_icons.dart';
 import 'bubble.dart';
 import 'focus_ring.dart';
 
@@ -72,7 +73,7 @@ class AnswerOption extends StatelessWidget {
                   ),
                   if (selected) ...[
                     const SizedBox(width: AppSpacing.s8),
-                    Icon(Icons.check_rounded, color: c.primary),
+                    AppIcon(AppIcons.check, color: c.primary),
                   ],
                 ],
               ),

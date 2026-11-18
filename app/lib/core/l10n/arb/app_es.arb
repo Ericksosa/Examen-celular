@@ -59,13 +59,13 @@
   "@answerSheetPreviewTitle": {
     "description": "Título de la pantalla de vista previa de la hoja."
   },
-  "scannerTitle": "Escanear hoja",
+  "scannerTitle": "Escanear hojas",
   "@scannerTitle": {
-    "description": "Título de la pantalla del escáner."
+    "description": "Título del escáner."
   },
-  "scannerHint": "Encuadra la hoja completa: que se vean las 4 esquinas.",
+  "scannerHint": "Pon la hoja dentro del marco",
   "@scannerHint": {
-    "description": "Guía sobre la vista de la cámara."
+    "description": "Indicación dentro del visor del escáner."
   },
   "scannerCapture": "Tomar foto",
   "@scannerCapture": {
@@ -91,9 +91,9 @@
   "@scanErrorSheetNotFound": {
     "description": "Error cuando no se detectan los marcadores de la hoja."
   },
-  "scanReviewTitle": "Revisar respuestas",
+  "scanReviewTitle": "Revisar hoja",
   "@scanReviewTitle": {
-    "description": "Título de la pantalla de revisión."
+    "description": "Título de la revisión de una hoja escaneada."
   },
   "scanReviewSheetInfo": "Examen {examId} · Versión {version} · Estudiante {studentId}",
   "@scanReviewSheetInfo": {
@@ -160,7 +160,7 @@
   "@homeOpenGroups": {
     "description": "Botón del inicio para abrir la lista de grupos."
   },
-  "groupsTitle": "Mis grupos",
+  "groupsTitle": "Grupos",
   "@groupsTitle": {
     "description": "Título de la lista de grupos activos."
   },
@@ -386,9 +386,9 @@
       }
     }
   },
-  "importConfirm": "{count, plural, =1{Importar 1 estudiante} other{Importar {count} estudiantes}}",
+  "importConfirm": "Importar {count}",
   "@importConfirm": {
-    "description": "Botón para confirmar la importación.",
+    "description": "Botón para importar los estudiantes.",
     "placeholders": {
       "count": {
         "type": "int"
@@ -424,9 +424,9 @@
   "@questionBankNoResults": {
     "description": "Sin resultados con los filtros."
   },
-  "questionBankSearch": "Buscar en las preguntas",
+  "questionBankSearch": "Buscar pregunta",
   "@questionBankSearch": {
-    "description": "Campo de búsqueda."
+    "description": "Campo de búsqueda del banco de preguntas."
   },
   "questionBankFilterAllTypes": "Todos los tipos",
   "@questionBankFilterAllTypes": {
@@ -464,7 +464,7 @@
   "@questionTypeMultipleChoice": {
     "description": "Tipo de pregunta."
   },
-  "questionTypeTrueFalse": "Verdadero o falso",
+  "questionTypeTrueFalse": "Verdadero / falso",
   "@questionTypeTrueFalse": {
     "description": "Tipo de pregunta."
   },
@@ -524,7 +524,7 @@
   "@questionOptions": {
     "description": "Encabezado de las opciones."
   },
-  "questionOptionsHint": "Marca la casilla de la respuesta correcta.",
+  "questionOptionsHint": "Toca la letra de cada respuesta correcta.",
   "@questionOptionsHint": {
     "description": "Ayuda sobre las opciones."
   },
@@ -627,7 +627,7 @@
   "@homeOpenExams": {
     "description": "Botón del inicio para abrir los exámenes."
   },
-  "examsTitle": "Mis exámenes",
+  "examsTitle": "Exámenes",
   "@examsTitle": {
     "description": "Título de la lista de exámenes."
   },
@@ -655,9 +655,9 @@
   "@examFieldGroup": {
     "description": "Campo del examen."
   },
-  "examFieldInstructions": "Instrucciones (opcional)",
+  "examFieldInstructions": "Instrucciones",
   "@examFieldInstructions": {
-    "description": "Campo del examen."
+    "description": "Etiqueta del campo de instrucciones del examen."
   },
   "examNoGroups": "Primero crea un grupo con tus estudiantes.",
   "@examNoGroups": {
@@ -1167,5 +1167,2651 @@
         "type": "int"
       }
     }
+  },
+  "homeGreetingMorning": "Buenos días",
+  "@homeGreetingMorning": {
+    "description": "Saludo de Inicio por la mañana."
+  },
+  "homeGreetingAfternoon": "Buenas tardes",
+  "@homeGreetingAfternoon": {
+    "description": "Saludo de Inicio por la tarde."
+  },
+  "homeGreetingEvening": "Buenas noches",
+  "@homeGreetingEvening": {
+    "description": "Saludo de Inicio por la noche."
+  },
+  "homeStatExams": "{count, plural, =1{examen} other{exámenes}}",
+  "@homeStatExams": {
+    "description": "Etiqueta bajo la cifra de exámenes en Inicio.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeStatGroups": "{count, plural, =1{grupo} other{grupos}}",
+  "@homeStatGroups": {
+    "description": "Etiqueta bajo la cifra de grupos en Inicio.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeStatQuestions": "{count, plural, =1{pregunta en el banco} other{preguntas en el banco}}",
+  "@homeStatQuestions": {
+    "description": "Etiqueta bajo la cifra de preguntas en Inicio.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeQuickTitle": "¿Qué quieres hacer?",
+  "@homeQuickTitle": {
+    "description": "Título de la tarjeta de acciones rápidas en Inicio."
+  },
+  "homeQuickBody": "Escanea las hojas ya llenas o prepara un examen nuevo.",
+  "@homeQuickBody": {
+    "description": "Texto de la tarjeta de acciones rápidas en Inicio."
+  },
+  "homeScan": "Escanear hojas",
+  "@homeScan": {
+    "description": "Botón principal de Inicio para abrir el escáner."
+  },
+  "homeRecent": "Recientes",
+  "@homeRecent": {
+    "description": "Título de la sección de exámenes recientes en Inicio."
+  },
+  "homeSeeAll": "Ver todos",
+  "@homeSeeAll": {
+    "description": "Enlace para ver la lista completa."
+  },
+  "homeTools": "Herramientas de prueba",
+  "@homeTools": {
+    "description": "Sección de Inicio con accesos provisionales."
+  },
+  "moreOptions": "Más opciones",
+  "@moreOptions": {
+    "description": "Botón de menú con más acciones."
+  },
+  "groupsSearch": "Buscar grupo",
+  "@groupsSearch": {
+    "description": "Campo de búsqueda en la lista de grupos."
+  },
+  "groupsNoResults": "Ningún grupo coincide con la búsqueda.",
+  "@groupsNoResults": {
+    "description": "Lista de grupos filtrada sin resultados."
+  },
+  "groupsArchivedLink": "Archivados",
+  "@groupsArchivedLink": {
+    "description": "Enlace a los grupos archivados."
+  },
+  "groupTabStudents": "Estudiantes",
+  "@groupTabStudents": {
+    "description": "Pestaña del detalle de grupo."
+  },
+  "groupTabExams": "Exámenes",
+  "@groupTabExams": {
+    "description": "Pestaña del detalle de grupo."
+  },
+  "groupStatStudents": "{count, plural, =1{estudiante} other{estudiantes}}",
+  "@groupStatStudents": {
+    "description": "Etiqueta bajo la cifra de estudiantes del grupo.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "groupStatExams": "{count, plural, =1{examen} other{exámenes}}",
+  "@groupStatExams": {
+    "description": "Etiqueta bajo la cifra de exámenes del grupo.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "studentsNoAccount": "Los estudiantes no necesitan cuenta.",
+  "@studentsNoAccount": {
+    "description": "Nota bajo la lista de estudiantes."
+  },
+  "groupExamsEmpty": "Este grupo todavía no tiene exámenes.",
+  "@groupExamsEmpty": {
+    "description": "Pestaña de exámenes vacía en el detalle de grupo."
+  },
+  "studentAddShort": "Agregar",
+  "@studentAddShort": {
+    "description": "Botón corto para agregar un estudiante."
+  },
+  "studentsImportShort": "Importar lista",
+  "@studentsImportShort": {
+    "description": "Botón corto para importar estudiantes."
+  },
+  "studentOptions": "Opciones de {name}",
+  "@studentOptions": {
+    "description": "Etiqueta del menú de un estudiante.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "importStepFile": "Archivo",
+  "@importStepFile": {
+    "description": "Paso de la importación."
+  },
+  "importStepReview": "Revisar",
+  "@importStepReview": {
+    "description": "Paso de la importación."
+  },
+  "importStepSave": "Importar",
+  "@importStepSave": {
+    "description": "Paso de la importación."
+  },
+  "importSubtitle": "{file} → {group}",
+  "@importSubtitle": {
+    "description": "Subtítulo de la importación: archivo y grupo de destino.",
+    "placeholders": {
+      "file": {
+        "type": "String"
+      },
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "importReady": "{count, plural, =1{1 listo} other{{count} listos}}",
+  "@importReady": {
+    "description": "Cantidad de estudiantes listos para importar.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "importColumnsTitle": "Columnas",
+  "@importColumnsTitle": {
+    "description": "Sección de la importación para elegir columnas."
+  },
+  "examsFilterAll": "Todos",
+  "@examsFilterAll": {
+    "description": "Filtro de la lista de exámenes."
+  },
+  "examsFilterDrafts": "Borradores",
+  "@examsFilterDrafts": {
+    "description": "Filtro de la lista de exámenes."
+  },
+  "examsFilterReady": "Listos",
+  "@examsFilterReady": {
+    "description": "Filtro de la lista de exámenes."
+  },
+  "examsFilterGraded": "Corregidos",
+  "@examsFilterGraded": {
+    "description": "Filtro de la lista de exámenes."
+  },
+  "examsFilterEmpty": "No hay exámenes con este filtro.",
+  "@examsFilterEmpty": {
+    "description": "Lista de exámenes filtrada sin resultados."
+  },
+  "examsPlanUsage": "Plan gratis: {used} de {max} exámenes activos",
+  "@examsPlanUsage": {
+    "description": "Uso del límite del plan gratis.",
+    "placeholders": {
+      "used": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "examStepDetails": "Detalles",
+  "@examStepDetails": {
+    "description": "Paso de la creación del examen."
+  },
+  "examStepQuestions": "Preguntas",
+  "@examStepQuestions": {
+    "description": "Paso de la creación del examen."
+  },
+  "examTitleHelper": "Aparece en la hoja de cada estudiante.",
+  "@examTitleHelper": {
+    "description": "Ayuda bajo el título del examen."
+  },
+  "examGroupHint": "Elige un grupo",
+  "@examGroupHint": {
+    "description": "Texto del selector de grupo vacío."
+  },
+  "next": "Siguiente",
+  "@next": {
+    "description": "Botón para ir al siguiente paso."
+  },
+  "examQuestionCount": "{count, plural, =0{Sin preguntas} =1{1 pregunta} other{{count} preguntas}}",
+  "@examQuestionCount": {
+    "description": "Cantidad de preguntas del examen.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "examAddNew": "Nueva",
+  "@examAddNew": {
+    "description": "Botón para crear una pregunta nueva en el examen."
+  },
+  "examAddBank": "Del banco",
+  "@examAddBank": {
+    "description": "Botón para agregar preguntas del banco al examen."
+  },
+  "examQuestionMeta": "{type} · {points} pts",
+  "@examQuestionMeta": {
+    "description": "Tipo y puntaje de una pregunta del examen.",
+    "placeholders": {
+      "type": {
+        "type": "String"
+      },
+      "points": {
+        "type": "String"
+      }
+    }
+  },
+  "bankCount": "{count, plural, =1{pregunta propia} other{preguntas propias}}",
+  "@bankCount": {
+    "description": "Etiqueta junto al total de preguntas del banco.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "scannerClose": "Cerrar escáner",
+  "@scannerClose": {
+    "description": "Botón para salir del escáner."
+  },
+  "scannerMarkers": "{count} de 4 esquinas a la vista",
+  "@scannerMarkers": {
+    "description": "Lectura de cuántas esquinas ve el escáner.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "reportsTitle": "Informes",
+  "@reportsTitle": {
+    "description": "Título de la sección de informes."
+  },
+  "reportsSubtitle": "Calificaciones por grupo y período",
+  "@reportsSubtitle": {
+    "description": "Subtítulo de la sección de informes."
+  },
+  "reportsEmpty": "Cuando corrijas tus primeros exámenes, aquí verás las notas de cada grupo y podrás exportarlas a Excel o PDF.",
+  "@reportsEmpty": {
+    "description": "Informes sin datos todavía."
+  },
+  "selectedCount": "{count, plural, =1{1 seleccionada} other{{count} seleccionadas}}",
+  "@selectedCount": {
+    "description": "Cantidad de preguntas elegidas.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "groupsCount": "{count, plural, =1{1 grupo} other{{count} grupos}}",
+  "@groupsCount": {
+    "description": "Cantidad de grupos.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "importDiscardedShort": "{count, plural, =1{1 descartado} other{{count} descartados}}",
+  "@importDiscardedShort": {
+    "description": "Chip con las filas descartadas.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pointsUnit": "pts",
+  "@pointsUnit": {
+    "description": "Abreviatura de puntos junto a un campo."
+  },
+  "scanReviewBubble": "Pregunta {number}, opción {letter}",
+  "@scanReviewBubble": {
+    "description": "Lectura de una burbuja en la revisión de la hoja.",
+    "placeholders": {
+      "number": {
+        "type": "int"
+      },
+      "letter": {
+        "type": "String"
+      }
+    }
+  },
+  "brandWordmark": "examen en celular",
+  "@brandWordmark": {
+    "description": "Nombre de la app en minúsculas junto a la marca (las cuatro burbujas)."
+  },
+  "homeSavedStatus": "Todo guardado en el teléfono",
+  "@homeSavedStatus": {
+    "description": "Estado de guardado bajo el saludo de Inicio (todo se guarda en el dispositivo)."
+  },
+  "homeStatSheetsToScan": "{count, plural, =1{hoja por escanear} other{hojas por escanear}}",
+  "@homeStatSheetsToScan": {
+    "description": "Etiqueta bajo la cifra de hojas pendientes de escanear en Inicio.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeStatMarksToReview": "{count, plural, =1{marca por revisar} other{marcas por revisar}}",
+  "@homeStatMarksToReview": {
+    "description": "Etiqueta bajo la cifra de marcas dudosas por revisar en Inicio.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeContinueScan": "Seguir escaneando",
+  "@homeContinueScan": {
+    "description": "Botón principal de la tarjeta del examen en curso en Inicio."
+  },
+  "homeNew": "Nuevo",
+  "@homeNew": {
+    "description": "Botón para crear un examen nuevo en la tarjeta de Inicio."
+  },
+  "homeSheetsProgress": "{group} · {done} de {total} hojas",
+  "@homeSheetsProgress": {
+    "description": "Grupo y avance de escaneo del examen en curso.",
+    "placeholders": {
+      "group": {
+        "type": "String"
+      },
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "homeSheetsProgressLabel": "Hojas escaneadas",
+  "@homeSheetsProgressLabel": {
+    "description": "Nombre accesible de la barra de avance de escaneo."
+  },
+  "adLabel": "Anuncio",
+  "@adLabel": {
+    "description": "Etiqueta visible del espacio de anuncio (solo maestro, plan gratis)."
+  },
+  "adPlaceholder": "Banner · solo plan gratis",
+  "@adPlaceholder": {
+    "description": "Texto del espacio reservado para el anuncio mientras no hay anuncios reales."
+  },
+  "settingsNoAccountTitle": "Sin cuenta",
+  "@settingsNoAccountTitle": {
+    "description": "Título de la tarjeta azul de Configuración cuando no hay cuenta."
+  },
+  "settingsNoAccountBody": "Tus datos están solo en este teléfono",
+  "@settingsNoAccountBody": {
+    "description": "Texto de la tarjeta azul de Configuración cuando no hay cuenta."
+  },
+  "settingsBackup": "Respaldar",
+  "@settingsBackup": {
+    "description": "Botón de la tarjeta azul de Configuración: abre la cuenta opcional para respaldar."
+  },
+  "settingsSectionPlan": "Plan",
+  "@settingsSectionPlan": {
+    "description": "Encabezado de la sección del plan en Configuración."
+  },
+  "settingsCurrentPlan": "Plan actual",
+  "@settingsCurrentPlan": {
+    "description": "Fila del plan actual en Configuración."
+  },
+  "settingsPlanFree": "Gratis",
+  "@settingsPlanFree": {
+    "description": "Nombre del plan gratuito."
+  },
+  "settingsPlanPremium": "Premium",
+  "@settingsPlanPremium": {
+    "description": "Nombre del plan de pago."
+  },
+  "settingsSectionPreferences": "Preferencias",
+  "@settingsSectionPreferences": {
+    "description": "Encabezado de la sección de preferencias en Configuración."
+  },
+  "settingsLanguage": "Idioma",
+  "@settingsLanguage": {
+    "description": "Fila del idioma en Configuración."
+  },
+  "settingsLanguageSpanish": "Español",
+  "@settingsLanguageSpanish": {
+    "description": "Nombre del idioma español."
+  },
+  "settingsCurriculum": "Currículo",
+  "@settingsCurriculum": {
+    "description": "Fila del módulo de currículo en Configuración."
+  },
+  "settingsGradeScale": "Escala de notas",
+  "@settingsGradeScale": {
+    "description": "Fila de la escala de notas en Configuración."
+  },
+  "settingsGradeScaleValue": "0–{max} · {pass}",
+  "@settingsGradeScaleValue": {
+    "description": "Escala de notas: nota máxima y nota mínima para aprobar.",
+    "placeholders": {
+      "max": {
+        "type": "String"
+      },
+      "pass": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsPaper": "Papel",
+  "@settingsPaper": {
+    "description": "Fila del tamaño de papel en Configuración."
+  },
+  "settingsPaperLetter": "Carta",
+  "@settingsPaperLetter": {
+    "description": "Tamaño de papel carta."
+  },
+  "settingsTheme": "Tema",
+  "@settingsTheme": {
+    "description": "Fila del tema (claro/oscuro) en Configuración."
+  },
+  "settingsThemeSystem": "Sistema",
+  "@settingsThemeSystem": {
+    "description": "Tema que sigue al sistema."
+  },
+  "settingsSectionData": "Datos",
+  "@settingsSectionData": {
+    "description": "Encabezado de la sección de datos en Configuración."
+  },
+  "settingsExportBackup": "Exportar copia de seguridad",
+  "@settingsExportBackup": {
+    "description": "Fila para exportar una copia de los datos."
+  },
+  "settingsImportBackup": "Importar copia",
+  "@settingsImportBackup": {
+    "description": "Fila para importar una copia de los datos."
+  },
+  "settingsFooter": "Privacidad y términos · versión {version} · nombre provisional",
+  "@settingsFooter": {
+    "description": "Pie de Configuración.",
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsComingSoonTitle": "Muy pronto",
+  "@settingsComingSoonTitle": {
+    "description": "Título del aviso de una opción que todavía no está disponible."
+  },
+  "settingsComingSoonBody": "Esta opción llega en una próxima versión. Por ahora se usa el valor que ves.",
+  "@settingsComingSoonBody": {
+    "description": "Texto del aviso de una opción de Configuración que todavía no se puede cambiar."
+  },
+  "plansTitle": "Planes",
+  "@plansTitle": {
+    "description": "Título de la pantalla de planes."
+  },
+  "plansSubtitle": "Cancela cuando quieras desde la tienda.",
+  "@plansSubtitle": {
+    "description": "Subtítulo de la pantalla de planes."
+  },
+  "plansMonthly": "Mensual",
+  "@plansMonthly": {
+    "description": "Opción de pago mensual."
+  },
+  "plansYearly": "Anual",
+  "@plansYearly": {
+    "description": "Opción de pago anual."
+  },
+  "plansPeriod": "Período de pago",
+  "@plansPeriod": {
+    "description": "Nombre accesible del selector mensual/anual."
+  },
+  "plansYourPlan": "Tu plan",
+  "@plansYourPlan": {
+    "description": "Chip que marca el plan actual."
+  },
+  "plansFreeExams": "Hasta {count} exámenes activos",
+  "@plansFreeExams": {
+    "description": "Límite de exámenes del plan gratis.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "plansFreeStudents": "Hasta {count} estudiantes por examen",
+  "@plansFreeStudents": {
+    "description": "Límite de estudiantes del plan gratis.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "plansFreeScanner": "Escáner y reportes básicos",
+  "@plansFreeScanner": {
+    "description": "Ventaja del plan gratis."
+  },
+  "plansFreeAds": "Con anuncios",
+  "@plansFreeAds": {
+    "description": "Limitación del plan gratis."
+  },
+  "plansPricePending": "[Precio por definir]",
+  "@plansPricePending": {
+    "description": "Marcador del precio de premium hasta que se decida."
+  },
+  "plansPremiumNoAds": "Sin anuncios",
+  "@plansPremiumNoAds": {
+    "description": "Ventaja de premium."
+  },
+  "plansPremiumUnlimited": "Exámenes y estudiantes ilimitados",
+  "@plansPremiumUnlimited": {
+    "description": "Ventaja de premium."
+  },
+  "plansPremiumAnalysis": "Análisis por pregunta y competencia",
+  "@plansPremiumAnalysis": {
+    "description": "Ventaja de premium."
+  },
+  "plansPremiumAi": "IA para generar y corregir (pronto)",
+  "@plansPremiumAi": {
+    "description": "Ventaja futura de premium."
+  },
+  "plansNote": "Precios y límites pendientes de confirmar. Tus estudiantes nunca ven anuncios ni compras.",
+  "@plansNote": {
+    "description": "Nota al pie de los planes."
+  },
+  "plansChoosePremium": "Elegir Premium",
+  "@plansChoosePremium": {
+    "description": "Botón para suscribirse a premium."
+  },
+  "plansRestore": "Restaurar compras",
+  "@plansRestore": {
+    "description": "Botón para restaurar compras de la tienda."
+  },
+  "plansComingSoon": "Las compras llegan en una próxima versión. Por ahora todo funciona con el plan gratis.",
+  "@plansComingSoon": {
+    "description": "Aviso al tocar comprar o restaurar antes de que existan las compras."
+  },
+  "accountTitle": "Cuenta",
+  "@accountTitle": {
+    "description": "Título de la pantalla de cuenta opcional."
+  },
+  "accountHeadline": "Respalda tus datos.\nSi quieres.",
+  "@accountHeadline": {
+    "description": "Titular de la pantalla de cuenta opcional (dos líneas)."
+  },
+  "accountBenefitBackup": "Copia de seguridad de grupos, exámenes y notas",
+  "@accountBenefitBackup": {
+    "description": "Ventaja de crear cuenta."
+  },
+  "accountBenefitDevices": "Usa la app en el teléfono y en la PC",
+  "@accountBenefitDevices": {
+    "description": "Ventaja de crear cuenta."
+  },
+  "accountBenefitPremium": "Necesaria solo para el plan premium",
+  "@accountBenefitPremium": {
+    "description": "Aclaración sobre la cuenta."
+  },
+  "accountEmail": "Correo electrónico",
+  "@accountEmail": {
+    "description": "Etiqueta del campo de correo."
+  },
+  "accountPassword": "Contraseña",
+  "@accountPassword": {
+    "description": "Etiqueta del campo de contraseña."
+  },
+  "accountPasswordHelp": "Mínimo 8 caracteres.",
+  "@accountPasswordHelp": {
+    "description": "Ayuda bajo el campo de contraseña."
+  },
+  "accountCreate": "Crear cuenta",
+  "@accountCreate": {
+    "description": "Botón para crear la cuenta."
+  },
+  "accountOr": "o",
+  "@accountOr": {
+    "description": "Separador entre crear cuenta con correo y con Google/Apple."
+  },
+  "accountGoogle": "Google",
+  "@accountGoogle": {
+    "description": "Botón para entrar con Google."
+  },
+  "accountApple": "Apple",
+  "@accountApple": {
+    "description": "Botón para entrar con Apple."
+  },
+  "accountNotNow": "Ahora no",
+  "@accountNotNow": {
+    "description": "Botón para salir sin crear cuenta."
+  },
+  "accountWorksWithout": "La app funciona igual sin cuenta.",
+  "@accountWorksWithout": {
+    "description": "Nota al pie de la pantalla de cuenta."
+  },
+  "accountComingSoon": "Las cuentas llegan en una próxima versión. Mientras tanto, todo se guarda en este dispositivo.",
+  "@accountComingSoon": {
+    "description": "Aviso al intentar crear cuenta antes de que exista el servidor."
+  },
+  "groupsSchoolYear": "Año escolar {year}",
+  "@groupsSchoolYear": {
+    "description": "Subtítulo de Grupos con el año escolar.",
+    "placeholders": {
+      "year": {
+        "type": "String"
+      }
+    }
+  },
+  "groupsImport": "Importar",
+  "@groupsImport": {
+    "description": "Botón de Grupos para importar una lista de estudiantes."
+  },
+  "groupsImportPick": "¿A qué grupo importas la lista?",
+  "@groupsImportPick": {
+    "description": "Título de la hoja para elegir el grupo antes de importar."
+  },
+  "groupsArchivedToggle": "Archivados · {count}",
+  "@groupsArchivedToggle": {
+    "description": "Fila plegable de los grupos archivados.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "groupExamCount": "{count, plural, =1{1 examen} other{{count} exámenes}}",
+  "@groupExamCount": {
+    "description": "Número de exámenes de un grupo.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "groupDraftCount": "{count, plural, =1{1 borrador} other{{count} borradores}}",
+  "@groupDraftCount": {
+    "description": "Número de exámenes en borrador de un grupo.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "groupReadyCount": "{count, plural, =1{1 listo} other{{count} listos}}",
+  "@groupReadyCount": {
+    "description": "Número de exámenes listos de un grupo.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "groupStatAverage": "promedio",
+  "@groupStatAverage": {
+    "description": "Etiqueta bajo la nota promedio del grupo."
+  },
+  "groupNoAverage": "—",
+  "@groupNoAverage": {
+    "description": "Promedio cuando todavía no hay notas."
+  },
+  "studentsFooter": "{count} · los estudiantes no necesitan cuenta.",
+  "@studentsFooter": {
+    "description": "Nota bajo la lista de estudiantes.",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "examsFilterToGrade": "Por corregir",
+  "@examsFilterToGrade": {
+    "description": "Filtro de exámenes impresos que esperan ser escaneados."
+  },
+  "examsFilterLabel": "Filtrar exámenes",
+  "@examsFilterLabel": {
+    "description": "Nombre accesible del grupo de filtros de exámenes."
+  },
+  "examsSearch": "Buscar examen",
+  "@examsSearch": {
+    "description": "Botón y campo para buscar exámenes."
+  },
+  "examsNoResults": "Ningún examen coincide con la búsqueda.",
+  "@examsNoResults": {
+    "description": "Lista vacía al buscar exámenes."
+  },
+  "examsPlanPrefix": "Plan gratis: ",
+  "@examsPlanPrefix": {
+    "description": "Inicio del aviso del límite del plan gratis (termina en espacio)."
+  },
+  "examsPlanCount": "{used} de {max}",
+  "@examsPlanCount": {
+    "description": "Exámenes activos usados de los permitidos, en negrita.",
+    "placeholders": {
+      "used": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "examsPlanSuffix": " exámenes activos",
+  "@examsPlanSuffix": {
+    "description": "Final del aviso del límite del plan gratis (empieza con espacio)."
+  },
+  "examsSeePlans": "Ver planes",
+  "@examsSeePlans": {
+    "description": "Enlace a la pantalla de planes."
+  },
+  "examStatusReadyLong": "Listo para imprimir",
+  "@examStatusReadyLong": {
+    "description": "Estado de un examen listo, en la lista de exámenes."
+  },
+  "examStepVersions": "Versiones",
+  "@examStepVersions": {
+    "description": "Paso 3 de crear un examen: versiones A/B/C/D."
+  },
+  "examFieldScale": "Escala",
+  "@examFieldScale": {
+    "description": "Etiqueta del selector de escala de notas del examen."
+  },
+  "examScaleOption": "0–{max} · aprueba {pass}",
+  "@examScaleOption": {
+    "description": "Opción de escala: nota máxima y nota para aprobar.",
+    "placeholders": {
+      "max": {
+        "type": "int"
+      },
+      "pass": {
+        "type": "int"
+      }
+    }
+  },
+  "examFieldPaper": "Papel",
+  "@examFieldPaper": {
+    "description": "Etiqueta del tamaño de papel del examen."
+  },
+  "examPaperA4": "A4",
+  "@examPaperA4": {
+    "description": "Tamaño de papel A4."
+  },
+  "examPaperComingSoon": "Por ahora las hojas se imprimen en tamaño carta. A4 llega en una próxima versión.",
+  "@examPaperComingSoon": {
+    "description": "Aviso al elegir A4 antes de que exista."
+  },
+  "examDraftSaved": "Borrador guardado",
+  "@examDraftSaved": {
+    "description": "Indicador en la barra del examen: los cambios ya están guardados."
+  },
+  "examStepsLabel": "Pasos para crear el examen",
+  "@examStepsLabel": {
+    "description": "Nombre accesible del indicador de pasos."
+  },
+  "examPointsShort": "{points} pts",
+  "@examPointsShort": {
+    "description": "Puntaje total del examen junto al número de preguntas.",
+    "placeholders": {
+      "points": {
+        "type": "String"
+      }
+    }
+  },
+  "examEditQuestion": "Editar pregunta",
+  "@examEditQuestion": {
+    "description": "Acción para abrir la pregunta en el banco."
+  },
+  "examQuestionOptionsTitle": "Pregunta {number}",
+  "@examQuestionOptionsTitle": {
+    "description": "Título de la hoja de opciones de una pregunta del examen.",
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "examQuestionTapHint": "Toca para cambiar el puntaje o quitarla; mantén presionada para moverla.",
+  "@examQuestionTapHint": {
+    "description": "Pista accesible de cada pregunta del editor."
+  },
+  "bankFilterGrade": "Grado",
+  "@bankFilterGrade": {
+    "description": "Filtro por grado del banco."
+  },
+  "bankFilterArea": "Área",
+  "@bankFilterArea": {
+    "description": "Filtro por área del banco."
+  },
+  "bankFilterType": "Tipo",
+  "@bankFilterType": {
+    "description": "Filtro por tipo de pregunta del banco."
+  },
+  "bankAllGrades": "Todos los grados",
+  "@bankAllGrades": {
+    "description": "Opción para quitar el filtro de grado."
+  },
+  "bankAllAreas": "Todas las áreas",
+  "@bankAllAreas": {
+    "description": "Opción para quitar el filtro de área."
+  },
+  "bankCompetencyNotice": "Las etiquetas de competencia se activarán cuando el currículo esté validado.",
+  "@bankCompetencyNotice": {
+    "description": "Aviso del banco: las competencias están deshabilitadas hasta validar el currículo."
+  },
+  "bankUsage": "{count, plural, =0{Sin usar} =1{1 examen} other{{count} exámenes}}",
+  "@bankUsage": {
+    "description": "En cuántos exámenes se usa una pregunta.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "bankQuestionHint": "Toca para editar; mantén presionada para más opciones.",
+  "@bankQuestionHint": {
+    "description": "Pista accesible de cada pregunta del banco."
+  },
+  "importStepCaption": "Paso {step} de {total} · {text}",
+  "@importStepCaption": {
+    "description": "Indicador de paso del importador.",
+    "placeholders": {
+      "step": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      },
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "importStepFileDesc": "elige el archivo",
+  "@importStepFileDesc": {
+    "description": "Descripción del paso 1 del importador."
+  },
+  "importStepReviewDesc": "revisa antes de importar",
+  "@importStepReviewDesc": {
+    "description": "Descripción del paso 2 del importador."
+  },
+  "importNumberColumnShort": "Número de lista",
+  "@importNumberColumnShort": {
+    "description": "Selector de la columna del número de lista."
+  },
+  "importNameColumnShort": "Nombre",
+  "@importNameColumnShort": {
+    "description": "Selector de la columna del nombre."
+  },
+  "importColumnOnly": "Columna {letter}",
+  "@importColumnOnly": {
+    "description": "Opción de columna en los selectores del importador.",
+    "placeholders": {
+      "letter": {
+        "type": "String"
+      }
+    }
+  },
+  "importColNumber": "N.º",
+  "@importColNumber": {
+    "description": "Encabezado de la columna del número en la vista previa."
+  },
+  "importColName": "Nombre",
+  "@importColName": {
+    "description": "Encabezado de la columna del nombre en la vista previa."
+  },
+  "importColStatus": "Estado",
+  "@importColStatus": {
+    "description": "Encabezado de la columna del estado en la vista previa."
+  },
+  "importRowEmpty": "Fila {row} vacía",
+  "@importRowEmpty": {
+    "description": "Fila descartada por estar vacía.",
+    "placeholders": {
+      "row": {
+        "type": "int"
+      }
+    }
+  },
+  "importRowNoName": "Fila {row} sin nombre",
+  "@importRowNoName": {
+    "description": "Fila descartada por no tener nombre.",
+    "placeholders": {
+      "row": {
+        "type": "int"
+      }
+    }
+  },
+  "importRowDuplicate": "{name} · duplicada",
+  "@importRowDuplicate": {
+    "description": "Fila descartada por repetir un nombre.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "importStatusOk": "Se importará",
+  "@importStatusOk": {
+    "description": "Estado accesible de una fila que se importará."
+  },
+  "importStatusDiscarded": "Descartada",
+  "@importStatusDiscarded": {
+    "description": "Estado accesible de una fila descartada."
+  },
+  "importMoreOptions": "Más opciones de columnas",
+  "@importMoreOptions": {
+    "description": "Botón que muestra los ajustes avanzados de columnas."
+  },
+  "homeStatSheetsGroup": "{label} · {group}",
+  "@homeStatSheetsGroup": {
+    "description": "Etiqueta de hojas por escanear con el grupo, en Inicio de PC.",
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "homeStatMarksWaiting": "{count, plural, =1{marca espera tu confirmación} other{marcas esperan tu confirmación}}",
+  "@homeStatMarksWaiting": {
+    "description": "Etiqueta de marcas dudosas en Inicio de PC.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeStatStudents": "{students, plural, =1{estudiante} other{estudiantes}} en {groups, plural, =1{1 grupo} other{{groups} grupos}}",
+  "@homeStatStudents": {
+    "description": "Etiqueta del total de estudiantes en Inicio de PC.",
+    "placeholders": {
+      "students": {
+        "type": "int"
+      },
+      "groups": {
+        "type": "int"
+      }
+    }
+  },
+  "homeRecentExams": "Exámenes recientes",
+  "@homeRecentExams": {
+    "description": "Título de la tabla de exámenes en Inicio de PC."
+  },
+  "homeColExam": "Examen",
+  "@homeColExam": {
+    "description": "Encabezado de columna."
+  },
+  "homeColGroup": "Grupo",
+  "@homeColGroup": {
+    "description": "Encabezado de columna."
+  },
+  "homeColStatus": "Estado",
+  "@homeColStatus": {
+    "description": "Encabezado de columna."
+  },
+  "homeColDetail": "Detalle",
+  "@homeColDetail": {
+    "description": "Encabezado de columna."
+  },
+  "sideNavSaved": "Todo guardado en este dispositivo",
+  "@sideNavSaved": {
+    "description": "Estado de guardado al pie de la navegación lateral."
+  },
+  "scannerSubtitle": "Sin internet · se lee en el teléfono",
+  "@scannerSubtitle": {
+    "description": "Subtítulo del escáner: la lectura ocurre en el dispositivo."
+  },
+  "scannerFlash": "Linterna",
+  "@scannerFlash": {
+    "description": "Botón para encender o apagar la linterna."
+  },
+  "scanReviewPending": "{current} de {total} por revisar",
+  "@scanReviewPending": {
+    "description": "Subtítulo: pregunta dudosa actual y total.",
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "scanReviewNonePending": "Nada por revisar",
+  "@scanReviewNonePending": {
+    "description": "Subtítulo cuando no quedan marcas dudosas."
+  },
+  "scanReviewDoubtful": "Dudosa",
+  "@scanReviewDoubtful": {
+    "description": "Estado de una pregunta con marca dudosa."
+  },
+  "scanReviewRead": "Leída",
+  "@scanReviewRead": {
+    "description": "Estado de una pregunta leída sin dudas."
+  },
+  "scanReviewDoubleMark": "La pregunta {number} tiene dos marcas. Toca la que vale o déjala en blanco: nunca se cuenta sola.",
+  "@scanReviewDoubleMark": {
+    "description": "Aviso de marca doble.",
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "scanReviewFaintMark": "La pregunta {number} tiene una marca débil o borrada. Toca la que vale o déjala en blanco: nunca se cuenta sola.",
+  "@scanReviewFaintMark": {
+    "description": "Aviso de marca débil.",
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "scanReviewAllClear": "No quedan marcas dudosas. Revisa y confirma la hoja.",
+  "@scanReviewAllClear": {
+    "description": "Aviso cuando ya no hay dudas."
+  },
+  "scanReviewAnswered": "de {total} · respondidas",
+  "@scanReviewAnswered": {
+    "description": "Etiqueta bajo el número de preguntas respondidas.",
+    "placeholders": {
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "scanReviewLeaveBlank": "Dejar en blanco",
+  "@scanReviewLeaveBlank": {
+    "description": "Botón: la pregunta dudosa queda sin respuesta."
+  },
+  "scanReviewConfirm": "Confirmar",
+  "@scanReviewConfirm": {
+    "description": "Botón: acepta la respuesta elegida."
+  },
+  "scanReviewStudent": "Estudiante {studentId}",
+  "@scanReviewStudent": {
+    "description": "Quién llenó la hoja (según el QR) en la revisión.",
+    "placeholders": {
+      "studentId": {
+        "type": "String"
+      }
+    }
+  },
+  "scanReviewSheetMeta": "Versión {version} · leída en {ms} ms",
+  "@scanReviewSheetMeta": {
+    "description": "Versión de la hoja y tiempo de lectura.",
+    "placeholders": {
+      "version": {
+        "type": "String"
+      },
+      "ms": {
+        "type": "int"
+      }
+    }
+  },
+  "reportsGroup": "Grupo",
+  "@reportsGroup": {
+    "description": "Selector del grupo en Informes."
+  },
+  "reportsPeriod": "Período",
+  "@reportsPeriod": {
+    "description": "Selector del período en Informes."
+  },
+  "reportsWholeYear": "Todo el año",
+  "@reportsWholeYear": {
+    "description": "Período: todo el año escolar."
+  },
+  "reportsAverage": "promedio",
+  "@reportsAverage": {
+    "description": "Etiqueta bajo el promedio del grupo."
+  },
+  "reportsBelow": "bajo {pass}",
+  "@reportsBelow": {
+    "description": "Etiqueta bajo el número de estudiantes con nota menor que la de aprobar.",
+    "placeholders": {
+      "pass": {
+        "type": "int"
+      }
+    }
+  },
+  "reportsStudent": "Estudiante",
+  "@reportsStudent": {
+    "description": "Encabezado de la columna de estudiantes."
+  },
+  "reportsNoGrade": "—",
+  "@reportsNoGrade": {
+    "description": "Celda sin nota todavía."
+  },
+  "reportsNoGradesYet": "Las notas aparecen aquí cuando escanees las hojas de cada examen.",
+  "@reportsNoGradesYet": {
+    "description": "Nota bajo la tabla mientras no hay notas."
+  },
+  "reportsExportPdf": "PDF",
+  "@reportsExportPdf": {
+    "description": "Botón para exportar las notas en PDF."
+  },
+  "reportsExportExcel": "Exportar Excel",
+  "@reportsExportExcel": {
+    "description": "Botón para exportar las notas a Excel."
+  },
+  "reportsExportSoon": "La exportación llega en una próxima versión, junto con las notas.",
+  "@reportsExportSoon": {
+    "description": "Aviso al tocar exportar antes de que exista."
+  },
+  "reportsNoGroups": "Crea un grupo para ver sus calificaciones aquí.",
+  "@reportsNoGroups": {
+    "description": "Informes sin grupos."
+  },
+  "printTitle": "Imprimir",
+  "@printTitle": {
+    "description": "Título de la pantalla de impresión."
+  },
+  "printSubtitle": "{exam} · {group}",
+  "@printSubtitle": {
+    "description": "Examen y grupo bajo el título de Imprimir.",
+    "placeholders": {
+      "exam": {
+        "type": "String"
+      },
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "printSheetsCount": "{count, plural, =1{hoja para imprimir} other{hojas para imprimir}}",
+  "@printSheetsCount": {
+    "description": "Etiqueta bajo el número de hojas.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "printSheetsBody": "Cada una con nombre, versión y QR. Carta.",
+  "@printSheetsBody": {
+    "description": "Detalle de las hojas de respuestas."
+  },
+  "printExam": "Examen",
+  "@printExam": {
+    "description": "Elemento de impresión: el examen."
+  },
+  "printExamDetail": "{versions, plural, =1{1 versión} other{{versions} versiones}} · {pages, plural, =1{1 página} other{{pages} páginas}}",
+  "@printExamDetail": {
+    "description": "Versiones y páginas del examen.",
+    "placeholders": {
+      "versions": {
+        "type": "int"
+      },
+      "pages": {
+        "type": "int"
+      }
+    }
+  },
+  "printAnswerSheets": "Hojas de respuestas",
+  "@printAnswerSheets": {
+    "description": "Elemento de impresión: hojas de respuestas."
+  },
+  "printAnswerSheetsDetail": "{count}, una por estudiante",
+  "@printAnswerSheetsDetail": {
+    "description": "Detalle de las hojas de respuestas.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "printExtraSheets": "Hojas extra en blanco",
+  "@printExtraSheets": {
+    "description": "Elemento de impresión: hojas sin nombre."
+  },
+  "printExtraSheetsDetail": "Se asignan al escanear",
+  "@printExtraSheetsDetail": {
+    "description": "Detalle de las hojas extra."
+  },
+  "printKey": "Clave del maestro",
+  "@printKey": {
+    "description": "Elemento de impresión: la clave de respuestas."
+  },
+  "printKeyDetail": "1 página · no la entregues",
+  "@printKeyDetail": {
+    "description": "Detalle de la clave."
+  },
+  "printOfflineNote": "Funciona sin internet. Si no hay impresora cerca, comparte el PDF.",
+  "@printOfflineNote": {
+    "description": "Aviso en la pantalla de impresión."
+  },
+  "printShare": "Compartir PDF",
+  "@printShare": {
+    "description": "Botón para compartir el PDF."
+  },
+  "printPrint": "Imprimir",
+  "@printPrint": {
+    "description": "Botón para imprimir."
+  },
+  "printLess": "Una hoja extra menos",
+  "@printLess": {
+    "description": "Botón para quitar una hoja extra."
+  },
+  "printMore": "Una hoja extra más",
+  "@printMore": {
+    "description": "Botón para agregar una hoja extra."
+  },
+  "printIncluded": "Incluido",
+  "@printIncluded": {
+    "description": "Estado accesible de un elemento que se imprime."
+  },
+  "printExcluded": "No incluido",
+  "@printExcluded": {
+    "description": "Estado accesible de un elemento que no se imprime."
+  },
+  "printTooManyQuestions": "La hoja de respuestas admite hasta {max} preguntas con hasta 5 opciones (A–E). Divide el examen o quita opciones.",
+  "@printTooManyQuestions": {
+    "description": "Aviso cuando el examen no cabe en la hoja.",
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "printPoints": "({points} pts)",
+  "@printPoints": {
+    "description": "Puntaje junto a cada pregunta impresa.",
+    "placeholders": {
+      "points": {
+        "type": "String"
+      }
+    }
+  },
+  "printKeyTitle": "Clave de respuestas",
+  "@printKeyTitle": {
+    "description": "Título de la página de la clave."
+  },
+  "printKeyWarning": "no la entregues a los estudiantes",
+  "@printKeyWarning": {
+    "description": "Aviso en la página de la clave."
+  },
+  "printSheetStudent": "{exam} · {student}",
+  "@printSheetStudent": {
+    "description": "Línea impresa en cada hoja de respuestas.",
+    "placeholders": {
+      "exam": {
+        "type": "String"
+      },
+      "student": {
+        "type": "String"
+      }
+    }
+  },
+  "printExamSubtitle": "{group} · {points} pts",
+  "@printExamSubtitle": {
+    "description": "Grupo y puntaje en el examen impreso.",
+    "placeholders": {
+      "group": {
+        "type": "String"
+      },
+      "points": {
+        "type": "String"
+      }
+    }
+  },
+  "versionsCount": "{count, plural, =1{1 versión} other{{count} versiones}}",
+  "@versionsCount": {
+    "description": "Título de la sección de versiones.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "versionsShuffleQuestions": "Barajar preguntas",
+  "@versionsShuffleQuestions": {
+    "description": "Interruptor: cambiar el orden de las preguntas en cada versión."
+  },
+  "versionsShuffleOptions": "Barajar opciones",
+  "@versionsShuffleOptions": {
+    "description": "Interruptor: cambiar el orden de las opciones en cada versión."
+  },
+  "versionsPinNone": "Fijar preguntas",
+  "@versionsPinNone": {
+    "description": "Interruptor para dejar preguntas en su lugar, sin preguntas elegidas."
+  },
+  "versionsPinSome": "Fijar preguntas {numbers}",
+  "@versionsPinSome": {
+    "description": "Interruptor con las preguntas fijas, p. ej. «1 y 2».",
+    "placeholders": {
+      "numbers": {
+        "type": "String"
+      }
+    }
+  },
+  "versionsPinOne": "Fijar pregunta {number}",
+  "@versionsPinOne": {
+    "description": "Interruptor con una sola pregunta fija.",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "versionsPinDetail": "Quedan en su lugar en todas las versiones",
+  "@versionsPinDetail": {
+    "description": "Detalle del interruptor de preguntas fijas."
+  },
+  "listAnd": "{first} y {last}",
+  "@listAnd": {
+    "description": "Une el final de una lista: «1, 2 y 3».",
+    "placeholders": {
+      "first": {
+        "type": "String"
+      },
+      "last": {
+        "type": "String"
+      }
+    }
+  },
+  "versionsNote": "Siempre salen iguales a partir de una semilla: la versión {letter} es la misma en cualquier dispositivo. Se asignan alternadas por número de lista.",
+  "@versionsNote": {
+    "description": "Nota bajo las opciones de versiones.",
+    "placeholders": {
+      "letter": {
+        "type": "String"
+      }
+    }
+  },
+  "versionsNoteSingle": "Sin barajar, todos reciben el mismo examen.",
+  "@versionsNoteSingle": {
+    "description": "Nota cuando no se baraja nada (una sola versión)."
+  },
+  "versionsSeeKeys": "Ver claves",
+  "@versionsSeeKeys": {
+    "description": "Botón para ver las claves de cada versión."
+  },
+  "versionsGoPrint": "Ir a imprimir",
+  "@versionsGoPrint": {
+    "description": "Botón para ir a la impresión."
+  },
+  "versionsKeysTitle": "Claves de respuestas",
+  "@versionsKeysTitle": {
+    "description": "Título de la hoja con las claves por versión."
+  },
+  "versionsKeysQuestion": "Preg.",
+  "@versionsKeysQuestion": {
+    "description": "Encabezado de la columna de número de pregunta en las claves."
+  },
+  "versionTileSemantics": "Versión {letter}. Clave: {key}",
+  "@versionTileSemantics": {
+    "description": "Lectura accesible de una versión.",
+    "placeholders": {
+      "letter": {
+        "type": "String"
+      },
+      "key": {
+        "type": "String"
+      }
+    }
+  },
+  "versionsPinPickerTitle": "Preguntas fijas",
+  "@versionsPinPickerTitle": {
+    "description": "Título de la hoja para elegir preguntas fijas."
+  },
+  "versionLetter": "Versión {letter}",
+  "@versionLetter": {
+    "description": "Nombre de una versión del examen.",
+    "placeholders": {
+      "letter": {
+        "type": "String"
+      }
+    }
+  },
+  "onboardingStep": "Paso {step} de {total}",
+  "@onboardingStep": {
+    "description": "Paso actual del onboarding.",
+    "placeholders": {
+      "step": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "onboardingWelcomeTitle": "Crea, imprime\ny corrige",
+  "@onboardingWelcomeTitle": {
+    "description": "Título de la bienvenida."
+  },
+  "onboardingWelcomeBody": "Exámenes en papel que corriges con la cámara de tu celular, en segundos.",
+  "@onboardingWelcomeBody": {
+    "description": "Texto de la bienvenida."
+  },
+  "onboardingLanguage": "Idioma",
+  "@onboardingLanguage": {
+    "description": "Etiqueta del idioma en la bienvenida."
+  },
+  "onboardingStart": "Empezar",
+  "@onboardingStart": {
+    "description": "Botón para empezar el onboarding o la app."
+  },
+  "onboardingHowTitle": "Así\nfunciona",
+  "@onboardingHowTitle": {
+    "description": "Título del paso que explica la app."
+  },
+  "onboardingHowBody": "Tres pasos, sin internet y sin cuenta.",
+  "@onboardingHowBody": {
+    "description": "Texto del paso que explica la app."
+  },
+  "onboardingHowCreate": "Crea el examen",
+  "@onboardingHowCreate": {
+    "description": "Paso 1 de la explicación."
+  },
+  "onboardingHowCreateBody": "Escribe tus preguntas o tómalas de tu banco. Salen 4 versiones.",
+  "@onboardingHowCreateBody": {
+    "description": "Detalle del paso 1 de la explicación."
+  },
+  "onboardingHowPrint": "Imprime",
+  "@onboardingHowPrint": {
+    "description": "Paso 2 de la explicación."
+  },
+  "onboardingHowPrintBody": "Cada estudiante recibe su hoja de respuestas con nombre y QR.",
+  "@onboardingHowPrintBody": {
+    "description": "Detalle del paso 2 de la explicación."
+  },
+  "onboardingHowScan": "Corrige con la cámara",
+  "@onboardingHowScan": {
+    "description": "Paso 3 de la explicación."
+  },
+  "onboardingHowScanBody": "Pasa las hojas frente al celular y las notas salen solas.",
+  "@onboardingHowScanBody": {
+    "description": "Detalle del paso 3 de la explicación."
+  },
+  "onboardingWhereTitle": "¿Dónde\nenseñas?",
+  "@onboardingWhereTitle": {
+    "description": "Título del paso de nombre y currículo."
+  },
+  "onboardingWhereBody": "Así organizamos tus grupos y preguntas. Lo puedes cambiar después.",
+  "@onboardingWhereBody": {
+    "description": "Texto del paso de nombre y currículo."
+  },
+  "onboardingName": "Tu nombre",
+  "@onboardingName": {
+    "description": "Etiqueta del nombre del maestro."
+  },
+  "onboardingNameHelper": "Aparece en los exámenes impresos.",
+  "@onboardingNameHelper": {
+    "description": "Ayuda bajo el nombre del maestro."
+  },
+  "onboardingCurriculum": "Currículo",
+  "@onboardingCurriculum": {
+    "description": "Etiqueta de la elección de currículo."
+  },
+  "onboardingCurriculumCountryDetail": "Niveles, grados y áreas · competencias por validar",
+  "@onboardingCurriculumCountryDetail": {
+    "description": "Detalle de un currículo de país."
+  },
+  "onboardingCurriculumOther": "Otro país",
+  "@onboardingCurriculumOther": {
+    "description": "Opción de currículo genérico."
+  },
+  "onboardingCurriculumOtherDetail": "Banco genérico por materia y grado",
+  "@onboardingCurriculumOtherDetail": {
+    "description": "Detalle del currículo genérico."
+  },
+  "onboardingOfflineNote": "Funciona sin internet y no necesitas cuenta para empezar.",
+  "@onboardingOfflineNote": {
+    "description": "Aviso en el onboarding."
+  },
+  "onboardingGradeTitle": "¿Cómo\ncalificas?",
+  "@onboardingGradeTitle": {
+    "description": "Título del paso de la escala de notas."
+  },
+  "onboardingGradeBody": "La usamos en los exámenes nuevos. Puedes cambiarla en cada examen.",
+  "@onboardingGradeBody": {
+    "description": "Texto del paso de la escala de notas."
+  },
+  "onboardingGradeScale": "Escala de notas",
+  "@onboardingGradeScale": {
+    "description": "Etiqueta de la elección de escala."
+  },
+  "gradeScaleOption": "De 0 a {max}",
+  "@gradeScaleOption": {
+    "description": "Opción de escala de notas.",
+    "placeholders": {
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "gradeScalePassDetail": "Aprueba con {pass}",
+  "@gradeScalePassDetail": {
+    "description": "Detalle de una escala: nota mínima.",
+    "placeholders": {
+      "pass": {
+        "type": "String"
+      }
+    }
+  },
+  "onboardingBack": "Atrás",
+  "@onboardingBack": {
+    "description": "Botón para volver al paso anterior."
+  },
+  "onboardingContinue": "Continuar",
+  "@onboardingContinue": {
+    "description": "Botón para pasar al siguiente paso."
+  },
+  "settingsThemeLight": "Claro",
+  "@settingsThemeLight": {
+    "description": "Tema claro."
+  },
+  "settingsThemeDark": "Oscuro",
+  "@settingsThemeDark": {
+    "description": "Tema oscuro."
+  },
+  "settingsGradeScaleTitle": "Escala de notas",
+  "@settingsGradeScaleTitle": {
+    "description": "Título de la hoja para elegir la escala."
+  },
+  "settingsPaperA4Soon": "Por ahora las hojas salen en tamaño Carta. El tamaño A4 llega pronto.",
+  "@settingsPaperA4Soon": {
+    "description": "Aviso al tocar Papel."
+  },
+  "settingsLanguageSoon": "Por ahora la app está en español. Inglés y portugués llegan pronto.",
+  "@settingsLanguageSoon": {
+    "description": "Aviso al tocar Idioma."
+  },
+  "settingsBackupSoon": "La copia de seguridad en archivo llega pronto. Mientras, tus datos se guardan en este dispositivo.",
+  "@settingsBackupSoon": {
+    "description": "Aviso al tocar exportar o importar copia."
+  },
+  "scanSaved": "{name}: {grade} de {scale}",
+  "@scanSaved": {
+    "description": "Aviso al guardar una hoja corregida.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "grade": {
+        "type": "String"
+      },
+      "scale": {
+        "type": "String"
+      }
+    }
+  },
+  "scanSavedExtra": "Hoja extra guardada: {grade} de {scale}",
+  "@scanSavedExtra": {
+    "description": "Aviso al guardar una hoja sin estudiante.",
+    "placeholders": {
+      "grade": {
+        "type": "String"
+      },
+      "scale": {
+        "type": "String"
+      }
+    }
+  },
+  "scanReplaced": "Ya estaba corregida; se reemplazó. {message}",
+  "@scanReplaced": {
+    "description": "Aviso cuando se vuelve a escanear la misma hoja.",
+    "placeholders": {
+      "message": {
+        "type": "String"
+      }
+    }
+  },
+  "scanExamNotFound": "Esta hoja es de un examen que no está en este teléfono.",
+  "@scanExamNotFound": {
+    "description": "Error: el QR es de otro examen."
+  },
+  "scanVersionNotPrinted": "Imprime el examen desde este teléfono antes de corregirlo.",
+  "@scanVersionNotPrinted": {
+    "description": "Error: la versión de la hoja no está guardada."
+  },
+  "resultsCorrected": "{done} de {total} corregidos",
+  "@resultsCorrected": {
+    "description": "Hojas corregidas en el encabezado de Resultados.",
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "resultsAverage": "promedio",
+  "@resultsAverage": {
+    "description": "Etiqueta del promedio."
+  },
+  "resultsPassed": "aprobaron de {total}",
+  "@resultsPassed": {
+    "description": "Etiqueta de aprobados.",
+    "placeholders": {
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "resultsHardest": "la más difícil",
+  "@resultsHardest": {
+    "description": "Etiqueta de la pregunta más difícil."
+  },
+  "resultsQuestionShort": "P{number}",
+  "@resultsQuestionShort": {
+    "description": "Número corto de pregunta.",
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "resultsTabSummary": "Resumen",
+  "@resultsTabSummary": {
+    "description": "Pestaña de Resultados."
+  },
+  "resultsTabStudents": "Estudiantes",
+  "@resultsTabStudents": {
+    "description": "Pestaña de Resultados."
+  },
+  "resultsTabQuestions": "Preguntas",
+  "@resultsTabQuestions": {
+    "description": "Pestaña de Resultados."
+  },
+  "resultsMajority": "La mayoría sacó entre {from} y {to}",
+  "@resultsMajority": {
+    "description": "Título del histograma.",
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "resultsReinforce": "Para reforzar",
+  "@resultsReinforce": {
+    "description": "Sección de preguntas con pocos aciertos."
+  },
+  "resultsCommonWrong": "Muchos eligieron {letter}.",
+  "@resultsCommonWrong": {
+    "description": "Opción incorrecta más elegida.",
+    "placeholders": {
+      "letter": {
+        "type": "String"
+      }
+    }
+  },
+  "resultsNothingToReinforce": "Ninguna pregunta quedó por debajo de 70 % de aciertos.",
+  "@resultsNothingToReinforce": {
+    "description": "Cuando no hay preguntas para reforzar."
+  },
+  "resultsExportPdf": "PDF",
+  "@resultsExportPdf": {
+    "description": "Botón para exportar a PDF."
+  },
+  "resultsExportExcel": "Exportar Excel",
+  "@resultsExportExcel": {
+    "description": "Botón para exportar a Excel."
+  },
+  "resultsEmpty": "Todavía no hay hojas corregidas. Escanéalas y aquí verás las notas.",
+  "@resultsEmpty": {
+    "description": "Resultados sin hojas."
+  },
+  "resultsScan": "Escanear hojas",
+  "@resultsScan": {
+    "description": "Botón para ir al escáner."
+  },
+  "resultsExtraSheet": "Hoja extra",
+  "@resultsExtraSheet": {
+    "description": "Hoja sin estudiante asignado."
+  },
+  "resultsCorrectShare": "{pct} % acertó",
+  "@resultsCorrectShare": {
+    "description": "Porcentaje de aciertos de una pregunta.",
+    "placeholders": {
+      "pct": {
+        "type": "int"
+      }
+    }
+  },
+  "resultsPoints": "{score} de {max} pts · versión {version}",
+  "@resultsPoints": {
+    "description": "Detalle de un estudiante.",
+    "placeholders": {
+      "score": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      },
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "resultsBarSemantics": "{count} estudiantes entre {from} y {to}",
+  "@resultsBarSemantics": {
+    "description": "Lectura accesible de una barra.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "examSeeResults": "Ver resultados",
+  "@examSeeResults": {
+    "description": "Opción del menú del examen."
+  },
+  "liveTakeLive": "Tomar en Modo Aula",
+  "@liveTakeLive": {
+    "description": "Opción del menú del examen para tomarlo en vivo."
+  },
+  "liveSetupTitle": "Modo Aula",
+  "@liveSetupTitle": {
+    "description": "Título de la preparación del examen en vivo."
+  },
+  "liveSetupBody": "Tus estudiantes entran desde su celular, sin internet: solo tienen que estar en la misma red Wi-Fi que este dispositivo.",
+  "@liveSetupBody": {
+    "description": "Explicación antes de abrir el aula."
+  },
+  "liveDuration": "Tiempo",
+  "@liveDuration": {
+    "description": "Etiqueta del tiempo del examen."
+  },
+  "liveMinutes": "{minutes} min",
+  "@liveMinutes": {
+    "description": "Duración en minutos.",
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "liveAllowBack": "Permitir volver atrás",
+  "@liveAllowBack": {
+    "description": "Interruptor: los estudiantes pueden volver a preguntas anteriores."
+  },
+  "liveAllowBackDetail": "Si está apagado, una pregunta a la vez, sin volver atrás",
+  "@liveAllowBackDetail": {
+    "description": "Detalle del interruptor de volver atrás."
+  },
+  "liveOpen": "Abrir el aula",
+  "@liveOpen": {
+    "description": "Botón para iniciar el examen en vivo."
+  },
+  "liveStarting": "Abriendo el aula…",
+  "@liveStarting": {
+    "description": "Mientras arranca el servidor."
+  },
+  "liveStartError": "No se pudo abrir el aula en este dispositivo: {error}",
+  "@liveStartError": {
+    "description": "Error al iniciar el servidor.",
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "liveNoNetwork": "No estás conectado a una red Wi-Fi. Conéctate al Wi-Fi del aula, a un router o activa tu hotspot.",
+  "@liveNoNetwork": {
+    "description": "Aviso sin red local."
+  },
+  "liveBadge": "Modo Aula en vivo",
+  "@liveBadge": {
+    "description": "Etiqueta en el encabezado del panel."
+  },
+  "liveRules": "una pregunta a la vez, sin volver atrás",
+  "@liveRules": {
+    "description": "Reglas del examen en el panel."
+  },
+  "liveRulesBack": "se puede volver atrás",
+  "@liveRulesBack": {
+    "description": "Reglas del examen cuando se puede volver."
+  },
+  "liveRemaining": "restantes",
+  "@liveRemaining": {
+    "description": "Debajo del reloj."
+  },
+  "liveAddTime": "+5 min",
+  "@liveAddTime": {
+    "description": "Botón para dar 5 minutos más."
+  },
+  "liveEnd": "Terminar examen",
+  "@liveEnd": {
+    "description": "Botón para terminar el examen en vivo."
+  },
+  "liveEndConfirm": "Se termina el examen para todos y se guardan las respuestas.",
+  "@liveEndConfirm": {
+    "description": "Confirmación de terminar."
+  },
+  "liveScanToJoin": "Escanea para entrar",
+  "@liveScanToJoin": {
+    "description": "Título del QR."
+  },
+  "liveQrNote": "Con la app o con el navegador. Cambia cada 10 s.",
+  "@liveQrNote": {
+    "description": "Nota bajo la dirección."
+  },
+  "liveCountGreen": "en la app",
+  "@liveCountGreen": {
+    "description": "Contador de estudiantes en verde."
+  },
+  "liveCountYellow": "salieron un momento",
+  "@liveCountYellow": {
+    "description": "Contador de estudiantes en amarillo."
+  },
+  "liveCountRed": "fuera de la app",
+  "@liveCountRed": {
+    "description": "Contador de estudiantes en rojo."
+  },
+  "livePlatformApp": "App",
+  "@livePlatformApp": {
+    "description": "Estudiante usando la app."
+  },
+  "livePlatformWeb": "Navegador",
+  "@livePlatformWeb": {
+    "description": "Estudiante usando el navegador."
+  },
+  "liveProgress": "{platform} · {done}/{total}",
+  "@liveProgress": {
+    "description": "Detalle de un estudiante.",
+    "placeholders": {
+      "platform": {
+        "type": "String"
+      },
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "liveSubmitted": "{platform} · entregó",
+  "@liveSubmitted": {
+    "description": "Estudiante que entregó.",
+    "placeholders": {
+      "platform": {
+        "type": "String"
+      }
+    }
+  },
+  "liveLeftAgo": "Salió hace {time}",
+  "@liveLeftAgo": {
+    "description": "Estudiante que salió un momento.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "liveNoSignal": "Sin señal {time}",
+  "@liveNoSignal": {
+    "description": "Estudiante sin heartbeat.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "liveChangedApp": "Cambió de app · {time}",
+  "@liveChangedApp": {
+    "description": "Estudiante bloqueado.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "liveSeconds": "{n} s",
+  "@liveSeconds": {
+    "description": "Segundos.",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "liveMinutesShort": "{n} min",
+  "@liveMinutesShort": {
+    "description": "Minutos.",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "liveGridNote": "{shown} de {total} · por número de lista. Quien necesita atención se marca con borde grueso, icono y texto.",
+  "@liveGridNote": {
+    "description": "Nota bajo la cuadrícula.",
+    "placeholders": {
+      "shown": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "livePendingTitle": "Esperando tu aprobación · {count}",
+  "@livePendingTitle": {
+    "description": "Título de la lista de espera.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "livePendingJoin": "N.º {n} · {platform}",
+  "@livePendingJoin": {
+    "description": "Detalle de quien pide entrar.",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "platform": {
+        "type": "String"
+      }
+    }
+  },
+  "livePendingReentry": "N.º {n} · salió {time} · pide volver",
+  "@livePendingReentry": {
+    "description": "Detalle de quien pide volver.",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "liveApprove": "Aprobar",
+  "@liveApprove": {
+    "description": "Aprobar una entrada."
+  },
+  "liveAllow": "Permitir",
+  "@liveAllow": {
+    "description": "Permitir un reingreso."
+  },
+  "liveReject": "Rechazar",
+  "@liveReject": {
+    "description": "Rechazar una entrada (lectura accesible)."
+  },
+  "liveNobodyYet": "Todavía no entra nadie. Pide a tus estudiantes que escaneen el código.",
+  "@liveNobodyYet": {
+    "description": "Cuadrícula vacía."
+  },
+  "liveNetworkNote": "Red local · sin internet · todo se guarda en este dispositivo",
+  "@liveNetworkNote": {
+    "description": "Nota de red en el panel."
+  },
+  "liveKeepOpen": "Deja esta pantalla abierta mientras dure el examen.",
+  "@liveKeepOpen": {
+    "description": "Aviso para no cerrar el panel."
+  },
+  "studentLiveBadge": "Examen en vivo",
+  "@studentLiveBadge": {
+    "description": "Etiqueta en la pantalla de unirse."
+  },
+  "studentClassNetwork": "Red del aula",
+  "@studentClassNetwork": {
+    "description": "Indicador de conexión."
+  },
+  "studentQuestionsCount": "preguntas",
+  "@studentQuestionsCount": {
+    "description": "Después del número de preguntas."
+  },
+  "studentMinutes": "min",
+  "@studentMinutes": {
+    "description": "Después de los minutos."
+  },
+  "studentName": "Tu nombre",
+  "@studentName": {
+    "description": "Campo de nombre."
+  },
+  "studentListNumber": "Número de lista",
+  "@studentListNumber": {
+    "description": "Campo de número de lista."
+  },
+  "studentListNumberHelper": "Pregúntale a tu maestra si no lo sabes.",
+  "@studentListNumberHelper": {
+    "description": "Ayuda del número de lista."
+  },
+  "studentRuleApproval": "Tu maestra aprobará tu entrada.",
+  "@studentRuleApproval": {
+    "description": "Regla 1."
+  },
+  "studentRuleLeave": "Si sales de esta pantalla, ella lo verá y tendrá que dejarte volver.",
+  "@studentRuleLeave": {
+    "description": "Regla 2."
+  },
+  "studentRuleNoAds": "Sin anuncios. No usamos tu cámara ni tu micrófono.",
+  "@studentRuleNoAds": {
+    "description": "Regla 3."
+  },
+  "studentJoin": "Unirme al examen",
+  "@studentJoin": {
+    "description": "Botón para unirse."
+  },
+  "studentConnecting": "Conectando con tu maestra…",
+  "@studentConnecting": {
+    "description": "Mientras conecta."
+  },
+  "studentDisconnected": "Se perdió la conexión. Tus respuestas están guardadas; reintentando…",
+  "@studentDisconnected": {
+    "description": "Sin conexión."
+  },
+  "studentWaitingJoin": "Listo. Espera a que tu maestra apruebe tu entrada.",
+  "@studentWaitingJoin": {
+    "description": "Esperando aprobación."
+  },
+  "studentWaitingReentry": "Saliste del examen. Pídele a tu maestra que te deje volver.",
+  "@studentWaitingReentry": {
+    "description": "Bloqueado."
+  },
+  "studentErrorExpired": "Este código ya cambió. Escanea otra vez el código de la pantalla.",
+  "@studentErrorExpired": {
+    "description": "Token vencido."
+  },
+  "studentErrorUnknown": "Ese número de lista no está en el grupo. Revísalo con tu maestra.",
+  "@studentErrorUnknown": {
+    "description": "Número desconocido."
+  },
+  "studentErrorClosed": "Este examen ya no recibe estudiantes.",
+  "@studentErrorClosed": {
+    "description": "Sesión cerrada."
+  },
+  "studentNeedListNumber": "Escribe tu número de lista.",
+  "@studentNeedListNumber": {
+    "description": "Validación."
+  },
+  "studentSaved": "Respuesta guardada en tu teléfono",
+  "@studentSaved": {
+    "description": "Confirmación al elegir una opción."
+  },
+  "studentNext": "Siguiente pregunta",
+  "@studentNext": {
+    "description": "Botón siguiente."
+  },
+  "studentPrevious": "Anterior",
+  "@studentPrevious": {
+    "description": "Botón anterior."
+  },
+  "studentSubmit": "Entregar",
+  "@studentSubmit": {
+    "description": "Botón para entregar."
+  },
+  "studentSubmitConfirm": "Respondiste {done} de {total}. Después de entregar no puedes cambiar nada.",
+  "@studentSubmitConfirm": {
+    "description": "Confirmación de entrega.",
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "studentDone": "¡Listo! Entregaste tu examen.",
+  "@studentDone": {
+    "description": "Pantalla final."
+  },
+  "studentDoneBody": "Ya puedes cerrar esta página.",
+  "@studentDoneBody": {
+    "description": "Pantalla final, detalle."
+  },
+  "studentKicked": "Tu maestra te sacó del examen.",
+  "@studentKicked": {
+    "description": "Expulsado."
+  },
+  "studentWho": "{name} · N.º {n}",
+  "@studentWho": {
+    "description": "Nombre corto y número arriba.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "studentTimeUp": "Se acabó el tiempo.",
+  "@studentTimeUp": {
+    "description": "Tiempo terminado."
+  },
+  "liveOtherAddress": "Toca para ver otra dirección de este dispositivo (si los estudiantes no pueden entrar)",
+  "@liveOtherAddress": {
+    "description": "Ayuda sobre la dirección del aula."
+  },
+  "liveWasAway": "La app estuvo en segundo plano {time}",
+  "@liveWasAway": {
+    "description": "Título del aviso cuando el panel del aula salió de pantalla.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "liveWasAwayBody": "Mientras no está en pantalla, el teléfono puede cortar la conexión con los estudiantes. Déjala abierta hasta terminar el examen; quienes perdieron la señal se reconectan solos.",
+  "@liveWasAwayBody": {
+    "description": "Explicación del aviso de segundo plano."
+  },
+  "exportSheetGrades": "Notas",
+  "@exportSheetGrades": {
+    "description": "Hoja de Excel con las notas."
+  },
+  "exportSheetQuestions": "Preguntas",
+  "@exportSheetQuestions": {
+    "description": "Hoja de Excel con el análisis por pregunta."
+  },
+  "exportSheetTags": "Competencias",
+  "@exportSheetTags": {
+    "description": "Hoja de Excel con el análisis por competencia."
+  },
+  "exportColNumber": "N.º",
+  "@exportColNumber": {
+    "description": "Columna: número de lista."
+  },
+  "exportColStudent": "Estudiante",
+  "@exportColStudent": {
+    "description": "Columna: estudiante."
+  },
+  "exportColVersion": "Versión",
+  "@exportColVersion": {
+    "description": "Columna: versión."
+  },
+  "exportColScore": "Puntos",
+  "@exportColScore": {
+    "description": "Columna: puntos."
+  },
+  "exportColMax": "De",
+  "@exportColMax": {
+    "description": "Columna: puntos posibles."
+  },
+  "exportColGrade": "Nota",
+  "@exportColGrade": {
+    "description": "Columna: nota."
+  },
+  "exportColPassed": "Aprobó",
+  "@exportColPassed": {
+    "description": "Columna: aprobó."
+  },
+  "exportYes": "Sí",
+  "@exportYes": {
+    "description": "Sí."
+  },
+  "exportNo": "No",
+  "@exportNo": {
+    "description": "No."
+  },
+  "exportColQuestion": "Pregunta",
+  "@exportColQuestion": {
+    "description": "Columna: pregunta."
+  },
+  "exportColText": "Enunciado",
+  "@exportColText": {
+    "description": "Columna: enunciado."
+  },
+  "exportColKey": "Clave",
+  "@exportColKey": {
+    "description": "Columna: respuesta correcta."
+  },
+  "exportColCorrect": "% aciertos",
+  "@exportColCorrect": {
+    "description": "Columna: porcentaje de aciertos."
+  },
+  "exportColCommonWrong": "Más elegida al fallar",
+  "@exportColCommonWrong": {
+    "description": "Columna: opción incorrecta más elegida."
+  },
+  "exportColQuestions": "Preguntas",
+  "@exportColQuestions": {
+    "description": "Columna: cantidad de preguntas."
+  },
+  "exportVoided": "Anulada",
+  "@exportVoided": {
+    "description": "Pregunta anulada."
+  },
+  "exportSummary": "Promedio {average} · máxima {highest} · mínima {lowest} · aprobaron {passed} de {total}",
+  "@exportSummary": {
+    "description": "Resumen en el PDF.",
+    "placeholders": {
+      "average": {
+        "type": "String"
+      },
+      "highest": {
+        "type": "String"
+      },
+      "lowest": {
+        "type": "String"
+      },
+      "passed": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "exportSaved": "Archivo guardado.",
+  "@exportSaved": {
+    "description": "Aviso al guardar un archivo."
+  },
+  "exportFailed": "No se pudo guardar el archivo: {error}",
+  "@exportFailed": {
+    "description": "Error al guardar.",
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "resultsHighLow": "Máxima {highest} · mínima {lowest}",
+  "@resultsHighLow": {
+    "description": "Línea con nota máxima y mínima.",
+    "placeholders": {
+      "highest": {
+        "type": "String"
+      },
+      "lowest": {
+        "type": "String"
+      }
+    }
+  },
+  "resultsByTag": "Por competencia",
+  "@resultsByTag": {
+    "description": "Sección de análisis por competencia."
+  },
+  "resultsVoid": "Anular esta pregunta",
+  "@resultsVoid": {
+    "description": "Acción para anular una pregunta."
+  },
+  "resultsRestore": "Volver a contar esta pregunta",
+  "@resultsRestore": {
+    "description": "Acción para quitar la anulación."
+  },
+  "resultsVoidConfirm": "Nadie gana ni pierde puntos por esta pregunta y las notas se recalculan. Puedes deshacerlo después.",
+  "@resultsVoidConfirm": {
+    "description": "Confirmación de anular."
+  },
+  "resultsVoided": "Anulada · no cuenta",
+  "@resultsVoided": {
+    "description": "Detalle de una pregunta anulada."
+  },
+  "resultsStudentTitle": "{name} · {grade}",
+  "@resultsStudentTitle": {
+    "description": "Título del detalle de un estudiante.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "grade": {
+        "type": "String"
+      }
+    }
+  },
+  "resultsChose": "Marcó {chosen} · clave {key}",
+  "@resultsChose": {
+    "description": "Respuesta de un estudiante frente a la clave.",
+    "placeholders": {
+      "chosen": {
+        "type": "String"
+      },
+      "key": {
+        "type": "String"
+      }
+    }
+  },
+  "resultsBlank": "sin marcar",
+  "@resultsBlank": {
+    "description": "Pregunta sin respuesta."
+  },
+  "scanAlreadyScanned": "Esta hoja ya estaba corregida ({name}: {grade}). ¿Reemplazarla con esta lectura?",
+  "@scanAlreadyScanned": {
+    "description": "Confirmación al escanear de nuevo una hoja.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "grade": {
+        "type": "String"
+      }
+    }
+  },
+  "scanReplace": "Reemplazar",
+  "@scanReplace": {
+    "description": "Botón para reemplazar una hoja ya corregida."
+  },
+  "scanWhoseSheet": "¿De quién es esta hoja?",
+  "@scanWhoseSheet": {
+    "description": "Título para asignar una hoja extra a un estudiante."
+  },
+  "resultsScanImage": "Foto de la hoja escaneada",
+  "@resultsScanImage": {
+    "description": "Lectura accesible de la foto de la hoja."
+  },
+  "resultsDeleteImage": "Borrar la foto",
+  "@resultsDeleteImage": {
+    "description": "Botón para borrar la foto de la hoja."
+  },
+  "resultsDeleteImageConfirm": "Se borra la foto de esta hoja. La nota y las respuestas se quedan.",
+  "@resultsDeleteImageConfirm": {
+    "description": "Confirmación para borrar la foto."
+  },
+  "printDateLabel": "Fecha:",
+  "@printDateLabel": {
+    "description": "Etiqueta de la fecha en el examen impreso."
+  },
+  "settingsBackupSaved": "Copia de seguridad guardada. Guárdala fuera del teléfono (correo, nube o computadora).",
+  "@settingsBackupSaved": {
+    "description": "Aviso al exportar la copia."
+  },
+  "settingsBackupInvalid": "Ese archivo no es una copia de seguridad de esta app (o es de una versión más nueva).",
+  "@settingsBackupInvalid": {
+    "description": "Archivo inválido al importar."
+  },
+  "settingsBackupRestoreConfirm": "La copia tiene {groups} grupos, {students} estudiantes, {exams} exámenes y {questions} preguntas. Reemplaza todo lo que hay ahora en este teléfono; no se puede deshacer.",
+  "@settingsBackupRestoreConfirm": {
+    "description": "Confirmación al importar.",
+    "placeholders": {
+      "groups": {
+        "type": "int"
+      },
+      "students": {
+        "type": "int"
+      },
+      "exams": {
+        "type": "int"
+      },
+      "questions": {
+        "type": "int"
+      }
+    }
+  },
+  "settingsBackupRestore": "Reemplazar mis datos",
+  "@settingsBackupRestore": {
+    "description": "Botón para restaurar la copia."
+  },
+  "settingsBackupRestored": "Listo: tus datos se restauraron.",
+  "@settingsBackupRestored": {
+    "description": "Aviso al terminar de importar."
+  },
+  "settingsPaperA4": "A4",
+  "@settingsPaperA4": {
+    "description": "Papel A4."
+  },
+  "plansPriceMonthly": "{price} al mes",
+  "@plansPriceMonthly": {
+    "description": "Precio mensual (lo da la tienda).",
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "plansPriceYearly": "{price} al año",
+  "@plansPriceYearly": {
+    "description": "Precio anual (lo da la tienda).",
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "plansUnavailable": "Premium se compra desde la app en Android o iPhone.",
+  "@plansUnavailable": {
+    "description": "Aviso cuando no hay tienda (PC o web)."
+  },
+  "plansNotLoaded": "No pudimos cargar los precios. Revisa tu conexión a internet.",
+  "@plansNotLoaded": {
+    "description": "Aviso cuando la tienda no devuelve productos."
+  },
+  "plansPending": "Compra pendiente: Premium se activa cuando la tienda la confirme.",
+  "@plansPending": {
+    "description": "Compra pendiente."
+  },
+  "plansSuccess": "¡Listo! Ya tienes Premium.",
+  "@plansSuccess": {
+    "description": "Compra completada."
+  },
+  "plansError": "No se pudo completar la compra: {error}",
+  "@plansError": {
+    "description": "Error de compra.",
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "plansRestoreNone": "No encontramos una suscripción activa en tu cuenta de la tienda.",
+  "@plansRestoreNone": {
+    "description": "Restaurar sin resultados."
+  },
+  "plansActive": "Tienes Premium. Puedes cancelarlo cuando quieras desde la tienda.",
+  "@plansActive": {
+    "description": "Aviso cuando ya es Premium."
+  },
+  "plansReasonExams": "El plan gratis permite {max} exámenes activos a la vez. Con Premium no hay límite.",
+  "@plansReasonExams": {
+    "description": "Motivo del paywall: límite de exámenes.",
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "plansReasonStudents": "El plan gratis imprime y corrige hasta {max} estudiantes por examen. Este grupo tiene más.",
+  "@plansReasonStudents": {
+    "description": "Motivo del paywall: límite de estudiantes.",
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "printStudentLimit": "El plan gratis imprime hojas con nombre para {max} estudiantes por examen.",
+  "@printStudentLimit": {
+    "description": "Aviso en Imprimir cuando el grupo supera el límite.",
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "printSeePlans": "Ver planes",
+  "@printSeePlans": {
+    "description": "Botón para ir a Planes."
+  },
+  "signalsTitle": "Señales para revisar",
+  "@signalsTitle": {
+    "description": "Título de las señales de integridad."
+  },
+  "signalsDisclaimer": "Son pistas para mirar con calma, no una prueba de copia: dos estudiantes pueden equivocarse igual o terminar rápido por saberse el tema.",
+  "@signalsDisclaimer": {
+    "description": "Aviso que acompaña las señales."
+  },
+  "signalsSameWrong": "{count} respuestas incorrectas iguales a las de {other}",
+  "@signalsSameWrong": {
+    "description": "Señal: respuestas incorrectas idénticas.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "other": {
+        "type": "String"
+      }
+    }
+  },
+  "signalsLeftApp": "En el Modo Aula cambió de app o de pestaña {count, plural, =1{1 vez} other{{count} veces}}",
+  "@signalsLeftApp": {
+    "description": "Señal: salidas de la app.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "signalsLeftMoment": "Salió un momento de la pantalla {count, plural, =1{1 vez} other{{count} veces}}",
+  "@signalsLeftMoment": {
+    "description": "Señal: salidas breves.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "signalsTooFast": "Entregó en {minutes} min, mucho menos que la mayoría",
+  "@signalsTooFast": {
+    "description": "Señal: tiempo anómalo.",
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "signalsNone": "Sin señales.",
+  "@signalsNone": {
+    "description": "Cuando no hay señales."
+  },
+  "exportSheetSignals": "Señales",
+  "@exportSheetSignals": {
+    "description": "Hoja de Excel con las señales."
+  },
+  "exportColSignal": "Señal",
+  "@exportColSignal": {
+    "description": "Columna: tipo de señal."
+  },
+  "exportColDetail": "Detalle",
+  "@exportColDetail": {
+    "description": "Columna: detalle."
+  },
+  "onboardingImStudent": "Soy estudiante",
+  "@onboardingImStudent": {
+    "description": "Bienvenida: botón para entrar al modo estudiante (Modo Aula)."
+  },
+  "studentJoinTitle": "Unirme a un examen",
+  "@studentJoinTitle": {
+    "description": "Modo estudiante en la app: título de la pantalla para conectarse."
+  },
+  "studentJoinSubtitle": "Escanea el QR de la pantalla de tu maestra.",
+  "@studentJoinSubtitle": {
+    "description": "Modo estudiante en la app: subtítulo."
+  },
+  "studentScanQrHint": "Apunta la cámara al QR de la pantalla de tu maestra.",
+  "@studentScanQrHint": {
+    "description": "Etiqueta de accesibilidad de la vista de cámara."
+  },
+  "studentTypeAddress": "O escribe la dirección",
+  "@studentTypeAddress": {
+    "description": "Separador entre la cámara y el campo de dirección."
+  },
+  "studentAddressLabel": "Dirección",
+  "@studentAddressLabel": {
+    "description": "Campo: dirección del examen en vivo."
+  },
+  "studentAddressHint": "192.168.1.20:8080",
+  "@studentAddressHint": {
+    "description": "Ejemplo de dirección local."
+  },
+  "studentConnect": "Conectar",
+  "@studentConnect": {
+    "description": "Botón: conectarse con la dirección escrita."
+  },
+  "studentImTeacher": "Soy maestro",
+  "@studentImTeacher": {
+    "description": "Botón: volver a la bienvenida del maestro."
+  },
+  "studentBadAddress": "Esa dirección no es válida. Escríbela tal como aparece en la pantalla de tu maestra.",
+  "@studentBadAddress": {
+    "description": "Error: la dirección escrita no es válida."
+  },
+  "studentNotSessionQr": "Ese QR no es de un examen en vivo. Escanea el de la pantalla de tu maestra.",
+  "@studentNotSessionQr": {
+    "description": "Error: el QR leído no es de una sesión del Modo Aula."
+  },
+  "liveIsolationTitle": "Nadie ha podido entrar todavía",
+  "@liveIsolationTitle": {
+    "description": "Panel en vivo: título del aviso de posible aislamiento de clientes."
+  },
+  "liveIsolationBody": "Si los estudiantes ya escanearon el QR, esta red no permite el Modo Aula: bloquea la conexión entre dispositivos. Usa el hotspot de tu teléfono o un router portátil, y conecta a todos a esa red.",
+  "@liveIsolationBody": {
+    "description": "Panel en vivo: cuerpo del aviso de aislamiento de clientes."
+  },
+  "studentErrorOtherNetwork": "Tu dispositivo no está en la red del aula. Conéctate al mismo Wi-Fi que tu maestra y escanea el código otra vez.",
+  "@studentErrorOtherNetwork": {
+    "description": "Estudiante: error cuando se conecta desde otra red."
+  },
+  "liveAppOnly": "Solo con la app",
+  "@liveAppOnly": {
+    "description": "Configuración del examen en vivo: interruptor \"Solo app\"."
+  },
+  "liveAppOnlyDetail": "Nadie podrá entrar desde el navegador. Úsalo si todos tienen la app instalada",
+  "@liveAppOnlyDetail": {
+    "description": "Detalle del interruptor \"Solo app\"."
+  },
+  "livePerQuestion": "Tiempo por pregunta",
+  "@livePerQuestion": {
+    "description": "Configuración del examen en vivo: etiqueta del tiempo por pregunta."
+  },
+  "livePerQuestionNone": "Sin límite",
+  "@livePerQuestionNone": {
+    "description": "Opción: sin tiempo por pregunta."
+  },
+  "livePerQuestionNoBack": "Con tiempo por pregunta no se puede volver atrás",
+  "@livePerQuestionNoBack": {
+    "description": "Detalle del interruptor de volver atrás cuando hay tiempo por pregunta."
+  },
+  "studentErrorAppOnly": "Este examen solo se puede tomar con la app Examen en Celular. Pídele ayuda a tu maestra.",
+  "@studentErrorAppOnly": {
+    "description": "Estudiante en el navegador: el examen es solo para la app."
+  },
+  "livePlatformAppNoLock": "App sin bloqueo",
+  "@livePlatformAppNoLock": {
+    "description": "Tarjeta del panel: el estudiante usa la app pero el bloqueo nativo no está activo."
+  },
+  "stateErrorTitle": "Algo salió mal",
+  "@stateErrorTitle": {
+    "description": "Estado de error al cargar datos: título."
+  },
+  "stateErrorBody": "No pudimos cargar esto. Tus datos siguen guardados en este dispositivo. Intenta otra vez; si sigue pasando, cierra y abre la app.",
+  "@stateErrorBody": {
+    "description": "Estado de error al cargar datos: qué pasó y qué hacer."
+  },
+  "stateRetry": "Intentar otra vez",
+  "@stateRetry": {
+    "description": "Botón para reintentar una carga."
+  },
+  "stateGoneTitle": "Esto ya no existe",
+  "@stateGoneTitle": {
+    "description": "El registro que se quería abrir fue eliminado."
+  },
+  "stateGoneBody": "Quizás se eliminó en este dispositivo o en otro.",
+  "@stateGoneBody": {
+    "description": "Detalle del estado 'ya no existe'."
+  },
+  "stateBack": "Volver",
+  "@stateBack": {
+    "description": "Botón para volver a la pantalla anterior."
   }
 }

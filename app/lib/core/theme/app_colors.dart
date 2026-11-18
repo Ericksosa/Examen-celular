@@ -23,9 +23,11 @@ class AppColors extends ThemeExtension<AppColors> {
     required this.text,
     required this.textMuted,
     required this.disabledBg,
+    required this.chartMuted,
     required this.disabledText,
     required this.success,
     required this.successContainer,
+    required this.onSuccessContainer,
     required this.warning,
     required this.warningContainer,
     required this.onWarningContainer,
@@ -67,10 +69,16 @@ class AppColors extends ThemeExtension<AppColors> {
   final Color textMuted;
 
   final Color disabledBg;
+
+  /// Bars that are not highlighted in charts (Resultados).
+  final Color chartMuted;
   final Color disabledText;
 
   final Color success;
   final Color successContainer;
+
+  /// Text on [successContainer] (Onboarding note).
+  final Color onSuccessContainer;
   final Color warning;
   final Color warningContainer;
   final Color onWarningContainer;
@@ -104,9 +112,11 @@ class AppColors extends ThemeExtension<AppColors> {
     text: Color(0xFF0F1B33),
     textMuted: Color(0xFF5A6478),
     disabledBg: Color(0xFFE8ECF2),
+    chartMuted: Color(0xFFD5DCE8),
     disabledText: Color(0xFF667085),
     success: Color(0xFF2B7A2F),
     successContainer: Color(0xFFE2F2DF),
+    onSuccessContainer: Color(0xFF1D5420),
     warning: Color(0xFF8F5A00),
     warningContainer: Color(0xFFFCEFD6),
     onWarningContainer: Color(0xFF5A3800),
@@ -138,9 +148,11 @@ class AppColors extends ThemeExtension<AppColors> {
     text: Color(0xFFE8EDF7),
     textMuted: Color(0xFFA7B1C5),
     disabledBg: Color(0xFF222C42),
+    chartMuted: Color(0xFF34405A),
     disabledText: Color(0xFF8792A8),
     success: Color(0xFF7FD07F),
     successContainer: Color(0xFF18331A),
+    onSuccessContainer: Color(0xFFBFE6BC),
     warning: Color(0xFFF0B65A),
     warningContainer: Color(0xFF33260F),
     onWarningContainer: Color(0xFFF0B65A),
@@ -173,9 +185,11 @@ class AppColors extends ThemeExtension<AppColors> {
     Color? text,
     Color? textMuted,
     Color? disabledBg,
+    Color? chartMuted,
     Color? disabledText,
     Color? success,
     Color? successContainer,
+    Color? onSuccessContainer,
     Color? warning,
     Color? warningContainer,
     Color? onWarningContainer,
@@ -205,9 +219,11 @@ class AppColors extends ThemeExtension<AppColors> {
       text: text ?? this.text,
       textMuted: textMuted ?? this.textMuted,
       disabledBg: disabledBg ?? this.disabledBg,
+      chartMuted: chartMuted ?? this.chartMuted,
       disabledText: disabledText ?? this.disabledText,
       success: success ?? this.success,
       successContainer: successContainer ?? this.successContainer,
+      onSuccessContainer: onSuccessContainer ?? this.onSuccessContainer,
       warning: warning ?? this.warning,
       warningContainer: warningContainer ?? this.warningContainer,
       onWarningContainer: onWarningContainer ?? this.onWarningContainer,
@@ -243,9 +259,11 @@ class AppColors extends ThemeExtension<AppColors> {
       text: l(text, other.text),
       textMuted: l(textMuted, other.textMuted),
       disabledBg: l(disabledBg, other.disabledBg),
+      chartMuted: l(chartMuted, other.chartMuted),
       disabledText: l(disabledText, other.disabledText),
       success: l(success, other.success),
       successContainer: l(successContainer, other.successContainer),
+      onSuccessContainer: l(onSuccessContainer, other.onSuccessContainer),
       warning: l(warning, other.warning),
       warningContainer: l(warningContainer, other.warningContainer),
       onWarningContainer: l(onWarningContainer, other.onWarningContainer),

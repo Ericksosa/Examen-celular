@@ -2,12 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../../theme/app_theme.dart';
+import 'app_icons.dart';
 import 'bubble.dart';
 import 'focus_ring.dart';
 
 /// Label shown above fields (`label` 700).
-class _FieldLabel extends StatelessWidget {
-  const _FieldLabel(this.text, {required this.enabled});
+class AppFieldLabel extends StatelessWidget {
+  const AppFieldLabel(this.text, {super.key, this.enabled = true});
 
   final String text;
   final bool enabled;
@@ -16,11 +17,13 @@ class _FieldLabel extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = context.colors;
     return Padding(
-      padding: const EdgeInsets.only(bottom: AppSpacing.s8),
+      padding: const EdgeInsets.only(bottom: 6),
       child: Text(
         text,
         style: context.type.label.copyWith(
-          fontSize: 14,
+          fontSize: 13,
+          height: 18 / 13,
+          letterSpacing: 0.13,
           color: enabled ? c.text : c.disabledText,
         ),
       ),
@@ -29,8 +32,8 @@ class _FieldLabel extends StatelessWidget {
 }
 
 /// Error line: icon + message (never color alone).
-class _FieldError extends StatelessWidget {
-  const _FieldError(this.message);
+class AppFieldError extends StatelessWidget {
+  const AppFieldError(this.message, {super.key});
 
   final String message;
 
@@ -40,7 +43,7 @@ class _FieldError extends StatelessWidget {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Icon(Icons.error_rounded, size: AppSizes.iconInline, color: c.danger),
+        AppIcon(AppIcons.error, size: AppSizes.iconInline, color: c.danger),
         const SizedBox(width: AppSpacing.s4),
         Expanded(
           child: Text(
@@ -58,44 +61,63 @@ class _FieldError extends StatelessWidget {
 
 /// Text field from DESIGN.md §3: label above, 52 px (56 student), radius 14,
 /// 1.5 px `outline` border, 2 px `primary` when focused, 2 px `danger` + icon
-/// + message on error.
+/// + message on error. Works inside a `Form` ([validator]) or standalone
+/// ([errorText]).
 class AppTextField extends StatelessWidget {
   const AppTextField({
     super.key,
     required this.label,
+    this.fieldKey,
     this.controller,
+    this.focusNode,
     this.hint,
     this.helper,
     this.errorText,
+    this.validator,
     this.onChanged,
     this.onSubmitted,
     this.keyboardType,
     this.textInputAction,
+    this.textCapitalization = TextCapitalization.none,
     this.inputFormatters,
     this.prefixIcon,
+    this.suffix,
     this.obscureText = false,
     this.enabled = true,
     this.student = false,
+    this.minLines,
     this.maxLines = 1,
+    this.maxLength,
     this.autofocus = false,
+    this.textAlign = TextAlign.start,
   });
 
   final String label;
+
+  /// Key of the inner text field (tests use it to enter text).
+  final Key? fieldKey;
   final TextEditingController? controller;
+  final FocusNode? focusNode;
   final String? hint;
   final String? helper;
   final String? errorText;
+  final FormFieldValidator<String>? validator;
   final ValueChanged<String>? onChanged;
   final ValueChanged<String>? onSubmitted;
   final TextInputType? keyboardType;
   final TextInputAction? textInputAction;
+  final TextCapitalization textCapitalization;
   final List<TextInputFormatter>? inputFormatters;
-  final IconData? prefixIcon;
+  final AppIconData? prefixIcon;
+  final Widget? suffix;
   final bool obscureText;
   final bool enabled;
   final bool student;
+  final int? minLines;
   final int? maxLines;
+  final int? maxLength;
   final bool autofocus;
+  final TextAlign textAlign;
 
   @override
   Widget build(BuildContext context) {
@@ -108,29 +130,42 @@ class AppTextField extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         mainAxisSize: MainAxisSize.min,
         children: [
-          _FieldLabel(label, enabled: enabled),
-          TextField(
+          AppFieldLabel(label, enabled: enabled),
+          TextFormField(
+            key: fieldKey,
             controller: controller,
+            focusNode: focusNode,
             onChanged: onChanged,
-            onSubmitted: onSubmitted,
+            onFieldSubmitted: onSubmitted,
+            validator: validator,
+            forceErrorText: errorText,
+            errorBuilder: (context, message) => Padding(
+              padding: const EdgeInsets.only(top: AppSpacing.s4),
+              child: AppFieldError(message),
+            ),
             keyboardType: keyboardType,
             textInputAction: textInputAction,
+            textCapitalization: textCapitalization,
             inputFormatters: inputFormatters,
             obscureText: obscureText,
             enabled: enabled,
+            minLines: minLines,
             maxLines: obscureText ? 1 : maxLines,
+            maxLength: maxLength,
             autofocus: autofocus,
-            style: context.type.body.copyWith(
+            textAlign: textAlign,
+            style: context.type.bodyMedium.copyWith(
               color: enabled ? c.text : c.disabledText,
             ),
             decoration: InputDecoration(
               hintText: hint,
-              helperText: errorText == null ? helper : null,
-              error: errorText == null ? null : _FieldError(errorText!),
+              // The counter is noise for short fields; the limit still applies.
+              counterText: '',
               fillColor: enabled ? c.surface : c.disabledBg,
               prefixIcon: prefixIcon == null
                   ? null
-                  : Icon(prefixIcon, size: AppSizes.iconSmall),
+                  : AppIcon(prefixIcon!, size: AppSizes.iconSmall),
+              suffixIcon: suffix,
               constraints: BoxConstraints(minHeight: minHeight),
               contentPadding: EdgeInsets.symmetric(
                 horizontal: AppSpacing.s16,
@@ -138,6 +173,16 @@ class AppTextField extends StatelessWidget {
               ),
             ),
           ),
+          // Helper under the field, flush left (hidden while there is an
+          // error, which takes its place).
+          if (helper != null && errorText == null)
+            Padding(
+              padding: const EdgeInsets.only(top: 6),
+              child: Text(
+                helper!,
+                style: context.type.caption.copyWith(color: c.textMuted),
+              ),
+            ),
         ],
       ),
     );
@@ -172,31 +217,42 @@ class AppSearchField extends StatelessWidget {
         controller: controller,
         onChanged: onChanged,
         textInputAction: TextInputAction.search,
-        style: context.type.body.copyWith(color: c.text),
+        style: context.type.bodyMedium.copyWith(color: c.text),
         decoration: InputDecoration(
           hintText: hint,
-          prefixIcon: const Icon(Icons.search_rounded),
+          hintStyle: context.type.bodyMedium.copyWith(color: c.textMuted),
+          filled: true,
+          fillColor: c.surface,
+          prefixIcon: Padding(
+            padding: const EdgeInsets.only(left: 16, right: 10),
+            child: AppIcon(AppIcons.search, size: 20, color: c.textMuted),
+          ),
+          prefixIconConstraints: const BoxConstraints(minWidth: 46),
           constraints: const BoxConstraints(minHeight: AppSizes.field),
           border: border(c.outline, AppSizes.border),
           enabledBorder: border(c.outline, AppSizes.border),
           focusedBorder: border(c.primary, AppSizes.borderStrong),
-          contentPadding: const EdgeInsets.symmetric(
-            horizontal: AppSpacing.s16,
-            vertical: AppSpacing.s12,
-          ),
+          contentPadding: const EdgeInsets.fromLTRB(0, 14, 16, 14),
         ),
       ),
     );
   }
 }
 
-/// One choice of [AppSelectField].
+/// One choice of [AppSelectField]. [value] may be null (e.g. "Ninguna").
 @immutable
 class AppSelectItem<T> {
   const AppSelectItem(this.value, this.label);
 
   final T value;
   final String label;
+}
+
+/// Wraps the picked value so a null choice is not mistaken for "dismissed".
+class _Picked<T> {
+  const _Picked(this.value);
+
+  final T value;
 }
 
 /// Selector: looks like a field with a chevron; opens a bottom sheet.
@@ -219,7 +275,7 @@ class AppSelectField<T> extends StatelessWidget {
   final String? errorText;
 
   Future<void> _open(BuildContext context) async {
-    final picked = await showModalBottomSheet<T>(
+    final picked = await showModalBottomSheet<_Picked<T>>(
       context: context,
       isScrollControlled: true,
       builder: (sheetContext) => SafeArea(
@@ -236,7 +292,12 @@ class AppSelectField<T> extends StatelessWidget {
             children: [
               Semantics(
                 header: true,
-                child: Text(label, style: sheetContext.type.section),
+                child: Text(
+                  label,
+                  style: sheetContext.type.section.copyWith(
+                    color: sheetContext.colors.text,
+                  ),
+                ),
               ),
               const SizedBox(height: AppSpacing.s8),
               Flexible(
@@ -253,13 +314,12 @@ class AppSelectField<T> extends StatelessWidget {
                             state: item.value == value
                                 ? BubbleState.filled
                                 : BubbleState.empty,
-                            icon: item.value == value
-                                ? Icons.check_rounded
-                                : null,
+                            icon: item.value == value ? AppIcons.check : null,
                           ),
                           title: Text(item.label),
-                          onTap: () =>
-                              Navigator.of(sheetContext).pop(item.value),
+                          onTap: () => Navigator.of(
+                            sheetContext,
+                          ).pop(_Picked<T>(item.value)),
                         ),
                       ),
                   ],
@@ -270,7 +330,7 @@ class AppSelectField<T> extends StatelessWidget {
         ),
       ),
     );
-    if (picked != null) onChanged?.call(picked);
+    if (picked != null) onChanged?.call(picked.value);
   }
 
   @override
@@ -283,7 +343,7 @@ class AppSelectField<T> extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       mainAxisSize: MainAxisSize.min,
       children: [
-        _FieldLabel(label, enabled: enabled),
+        AppFieldLabel(label, enabled: enabled),
         Semantics(
           button: true,
           enabled: enabled,
@@ -323,8 +383,8 @@ class AppSelectField<T> extends StatelessWidget {
                             ),
                           ),
                         ),
-                        Icon(
-                          Icons.expand_more_rounded,
+                        AppIcon(
+                          AppIcons.chevronDown,
                           color: enabled ? c.textMuted : c.disabledText,
                         ),
                       ],
@@ -337,7 +397,7 @@ class AppSelectField<T> extends StatelessWidget {
         ),
         if (hasError) ...[
           const SizedBox(height: AppSpacing.s4),
-          _FieldError(errorText!),
+          AppFieldError(errorText!),
         ],
       ],
     );

@@ -42,7 +42,7 @@ abstract final class AppSizes {
   static const double navBar = 70;
   static const double navIndicatorWidth = 18;
   static const double navIndicatorHeight = 3;
-  static const double sideNavWidth = 240;
+  static const double sideNavWidth = 230;
   static const double answerOptionMinHeight = 70;
   static const double pillTab = 40;
   static const double progressBar = 8;

@@ -6,9 +6,12 @@ import '../../features/curriculum/data/curriculum_tables.dart';
 import '../../features/curriculum/domain/curriculum_module_spec.dart';
 import '../../features/exams/data/exam_tables.dart';
 import '../../features/exams/domain/exam_enums.dart';
+import '../../features/grading/data/grading_tables.dart';
 import '../../features/groups/data/groups_tables.dart';
+import '../../features/live_session/data/live_tables.dart';
 import '../../features/question_bank/data/question_tables.dart';
 import '../../features/question_bank/domain/question_draft.dart';
+import '../preferences/preferences_table.dart';
 import 'sync_columns.dart';
 
 part 'app_database.g.dart';
@@ -27,13 +30,18 @@ part 'app_database.g.dart';
     Questions,
     Exams,
     ExamQuestions,
+    ExamVersions,
+    Submissions,
+    AppPreferences,
+    LiveSessions,
+    IntegrityEvents,
   ],
 )
 class AppDatabase extends _$AppDatabase {
   AppDatabase([QueryExecutor? executor]) : super(executor ?? _openConnection());
 
   @override
-  int get schemaVersion => 5;
+  int get schemaVersion => 8;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -55,6 +63,26 @@ class AppDatabase extends _$AppDatabase {
       if (from < 5) {
         await m.createTable(exams);
         await m.createTable(examQuestions);
+      }
+      if (from >= 5 && from < 6) {
+        await m.addColumn(exams, exams.shuffleQuestions);
+        await m.addColumn(exams, exams.shuffleOptions);
+        await m.addColumn(examQuestions, examQuestions.pinned);
+      }
+      if (from < 6) {
+        await m.createTable(examVersions);
+        await m.createTable(submissions);
+        await m.createTable(appPreferences);
+      }
+      if (from < 7) {
+        await m.createTable(liveSessions);
+        await m.createTable(integrityEvents);
+      }
+      if (from >= 5 && from < 8) {
+        await m.addColumn(examQuestions, examQuestions.voided);
+      }
+      if (from >= 6 && from < 8) {
+        await m.addColumn(submissions, submissions.scanImage);
       }
     },
     beforeOpen: (details) async {

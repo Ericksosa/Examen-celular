@@ -184,7 +184,7 @@ class _HeaderSection extends StatelessWidget {
           IconButton(
             onPressed: () {},
             tooltip: l10n.navSettings,
-            icon: Icon(Icons.settings_rounded, color: c.onBrand),
+            icon: AppIcon(AppIcons.settings, color: c.onBrand),
           ),
         ],
         title: l10n.catalogSampleGreeting,
@@ -221,7 +221,7 @@ class _HeaderSection extends StatelessWidget {
                       ],
                     ),
                   ),
-                  Icon(Icons.chevron_right_rounded, color: c.textMuted),
+                  AppIcon(AppIcons.chevronRight, color: c.textMuted),
                 ],
               ),
             ),
@@ -370,7 +370,7 @@ class _ButtonSection extends StatelessWidget {
           children: [
             AppButton(
               label: l10n.catalogSampleScan,
-              icon: Icons.document_scanner_rounded,
+              icon: AppIcons.scan,
               onPressed: () {},
             ),
             AppButton.outline(
@@ -380,7 +380,7 @@ class _ButtonSection extends StatelessWidget {
             AppButton.text(label: l10n.catalogSampleSeeAll, onPressed: () {}),
             AppButton.destructive(
               label: l10n.catalogSampleDelete,
-              icon: Icons.delete_rounded,
+              icon: AppIcons.trash,
               onPressed: () {},
             ),
             AppButton(label: l10n.catalogSampleDisabled, onPressed: null),
@@ -515,7 +515,7 @@ class _CardSection extends StatelessWidget {
                   ],
                 ),
               ),
-              Icon(Icons.chevron_right_rounded, color: c.textMuted),
+              AppIcon(AppIcons.chevronRight, color: c.textMuted),
             ],
           ),
         ),
@@ -846,26 +846,26 @@ class _NavSectionState extends State<_NavSection> {
     final c = context.colors;
     final items = [
       AppNavItem(
-        icon: Icons.home_outlined,
-        selectedIcon: Icons.home_rounded,
+        icon: AppIcons.home,
+        selectedIcon: AppIcons.home,
         label: l10n.navHome,
       ),
       AppNavItem(
-        icon: Icons.groups_outlined,
-        selectedIcon: Icons.groups_rounded,
+        icon: AppIcons.groups,
+        selectedIcon: AppIcons.groups,
         label: l10n.navGroups,
       ),
       AppNavItem(
-        icon: Icons.assignment_outlined,
-        selectedIcon: Icons.assignment_rounded,
+        icon: AppIcons.document,
+        selectedIcon: AppIcons.document,
         label: l10n.navExams,
       ),
       AppNavItem(
-        icon: Icons.menu_book_outlined,
-        selectedIcon: Icons.menu_book_rounded,
+        icon: AppIcons.book,
+        selectedIcon: AppIcons.book,
         label: l10n.navBank,
       ),
-      AppNavItem(icon: Icons.bar_chart_rounded, label: l10n.navReports),
+      AppNavItem(icon: AppIcons.chart, label: l10n.navReports),
     ];
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -900,14 +900,14 @@ class _NavSectionState extends State<_NavSection> {
                       contentPadding: const EdgeInsets.symmetric(
                         horizontal: AppSpacing.s16,
                       ),
-                      leading: const Icon(Icons.settings_rounded),
+                      leading: const AppIcon(AppIcons.settings),
                       title: Text(l10n.navSettings),
                       onTap: () {},
                     ),
                     Row(
                       children: [
-                        Icon(
-                          Icons.cloud_done_rounded,
+                        AppIcon(
+                          AppIcons.checkCircle,
                           size: AppSizes.iconInline,
                           color: c.success,
                         ),

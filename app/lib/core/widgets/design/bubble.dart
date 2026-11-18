@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 
 import '../../theme/app_theme.dart';
+import 'app_icons.dart';
 
 /// Visual state of an answer-sheet bubble (DESIGN.md §3 "Burbuja").
 enum BubbleState {
@@ -39,7 +40,7 @@ class AnswerBubble extends StatelessWidget {
   final double size;
 
   /// Shown instead of [label] (e.g. a check on a done step).
-  final IconData? icon;
+  final AppIconData? icon;
   final String? semanticLabel;
 
   @override
@@ -58,7 +59,7 @@ class AnswerBubble extends StatelessWidget {
 
     Widget? content;
     if (icon != null) {
-      content = Icon(icon, size: size * 0.55, color: fg);
+      content = AppIcon(icon!, size: size * 0.55, color: fg);
     } else if (label != null) {
       content = Padding(
         padding: EdgeInsets.all(size * 0.14),
@@ -180,14 +181,14 @@ class BrandMark extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
-    final stroke = onBlue ? c.onBrandMuted : c.outline;
-    final fill = onBlue ? c.azulClaro : c.primary;
+    final stroke = onBlue ? c.onBrandMuted : c.textMuted;
+    final fill = onBlue ? c.azulClaro : c.primaryContainer;
     return ExcludeSemantics(
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
           for (var i = 0; i < 4; i++) ...[
-            if (i > 0) SizedBox(width: size / 5),
+            if (i > 0) SizedBox(width: size / 4),
             SizedBox.square(
               dimension: size,
               child: CustomPaint(
@@ -238,7 +239,7 @@ class AppCheckbox extends StatelessWidget {
                 AnswerBubble(
                   size: AppSizes.bubbleCheckbox,
                   state: value ? BubbleState.filled : BubbleState.empty,
-                  icon: value ? Icons.check_rounded : null,
+                  icon: value ? AppIcons.check : null,
                 ),
                 const SizedBox(width: AppSpacing.s12),
                 Expanded(

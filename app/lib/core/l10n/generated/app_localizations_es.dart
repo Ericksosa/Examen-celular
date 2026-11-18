@@ -49,11 +49,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get answerSheetPreviewTitle => 'Hoja de respuestas';
 
   @override
-  String get scannerTitle => 'Escanear hoja';
+  String get scannerTitle => 'Escanear hojas';
 
   @override
-  String get scannerHint =>
-      'Encuadra la hoja completa: que se vean las 4 esquinas.';
+  String get scannerHint => 'Pon la hoja dentro del marco';
 
   @override
   String get scannerCapture => 'Tomar foto';
@@ -78,7 +77,7 @@ class AppLocalizationsEs extends AppLocalizations {
       'No encontramos la hoja. Asegúrate de que se vean las 4 esquinas y vuelve a intentarlo.';
 
   @override
-  String get scanReviewTitle => 'Revisar respuestas';
+  String get scanReviewTitle => 'Revisar hoja';
 
   @override
   String scanReviewSheetInfo(String examId, String version, String studentId) {
@@ -128,7 +127,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get homeOpenGroups => 'Mis grupos';
 
   @override
-  String get groupsTitle => 'Mis grupos';
+  String get groupsTitle => 'Grupos';
 
   @override
   String get groupsArchivedTitle => 'Grupos archivados';
@@ -309,13 +308,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String importConfirm(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Importar $count estudiantes',
-      one: 'Importar 1 estudiante',
-    );
-    return '$_temp0';
+    return 'Importar $count';
   }
 
   @override
@@ -348,7 +341,7 @@ class AppLocalizationsEs extends AppLocalizations {
       'Ninguna pregunta coincide con los filtros.';
 
   @override
-  String get questionBankSearch => 'Buscar en las preguntas';
+  String get questionBankSearch => 'Buscar pregunta';
 
   @override
   String get questionBankFilterAllTypes => 'Todos los tipos';
@@ -378,7 +371,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get questionTypeMultipleChoice => 'Selección múltiple';
 
   @override
-  String get questionTypeTrueFalse => 'Verdadero o falso';
+  String get questionTypeTrueFalse => 'Verdadero / falso';
 
   @override
   String get questionTrue => 'Verdadero';
@@ -424,8 +417,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get questionOptions => 'Opciones';
 
   @override
-  String get questionOptionsHint =>
-      'Marca la casilla de la respuesta correcta.';
+  String get questionOptionsHint => 'Toca la letra de cada respuesta correcta.';
 
   @override
   String questionOptionLabel(String letter) {
@@ -499,7 +491,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get homeOpenExams => 'Mis exámenes';
 
   @override
-  String get examsTitle => 'Mis exámenes';
+  String get examsTitle => 'Exámenes';
 
   @override
   String get examsEmpty =>
@@ -521,7 +513,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get examFieldGroup => 'Grupo';
 
   @override
-  String get examFieldInstructions => 'Instrucciones (opcional)';
+  String get examFieldInstructions => 'Instrucciones';
 
   @override
   String get examNoGroups => 'Primero crea un grupo con tus estudiantes.';
@@ -908,4 +900,1920 @@ class AppLocalizationsEs extends AppLocalizations {
   String catalogTextScale(int percent) {
     return 'Texto $percent %';
   }
+
+  @override
+  String get homeGreetingMorning => 'Buenos días';
+
+  @override
+  String get homeGreetingAfternoon => 'Buenas tardes';
+
+  @override
+  String get homeGreetingEvening => 'Buenas noches';
+
+  @override
+  String homeStatExams(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'exámenes',
+      one: 'examen',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String homeStatGroups(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'grupos',
+      one: 'grupo',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String homeStatQuestions(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'preguntas en el banco',
+      one: 'pregunta en el banco',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get homeQuickTitle => '¿Qué quieres hacer?';
+
+  @override
+  String get homeQuickBody =>
+      'Escanea las hojas ya llenas o prepara un examen nuevo.';
+
+  @override
+  String get homeScan => 'Escanear hojas';
+
+  @override
+  String get homeRecent => 'Recientes';
+
+  @override
+  String get homeSeeAll => 'Ver todos';
+
+  @override
+  String get homeTools => 'Herramientas de prueba';
+
+  @override
+  String get moreOptions => 'Más opciones';
+
+  @override
+  String get groupsSearch => 'Buscar grupo';
+
+  @override
+  String get groupsNoResults => 'Ningún grupo coincide con la búsqueda.';
+
+  @override
+  String get groupsArchivedLink => 'Archivados';
+
+  @override
+  String get groupTabStudents => 'Estudiantes';
+
+  @override
+  String get groupTabExams => 'Exámenes';
+
+  @override
+  String groupStatStudents(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'estudiantes',
+      one: 'estudiante',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String groupStatExams(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'exámenes',
+      one: 'examen',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get studentsNoAccount => 'Los estudiantes no necesitan cuenta.';
+
+  @override
+  String get groupExamsEmpty => 'Este grupo todavía no tiene exámenes.';
+
+  @override
+  String get studentAddShort => 'Agregar';
+
+  @override
+  String get studentsImportShort => 'Importar lista';
+
+  @override
+  String studentOptions(String name) {
+    return 'Opciones de $name';
+  }
+
+  @override
+  String get importStepFile => 'Archivo';
+
+  @override
+  String get importStepReview => 'Revisar';
+
+  @override
+  String get importStepSave => 'Importar';
+
+  @override
+  String importSubtitle(String file, String group) {
+    return '$file → $group';
+  }
+
+  @override
+  String importReady(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count listos',
+      one: '1 listo',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get importColumnsTitle => 'Columnas';
+
+  @override
+  String get examsFilterAll => 'Todos';
+
+  @override
+  String get examsFilterDrafts => 'Borradores';
+
+  @override
+  String get examsFilterReady => 'Listos';
+
+  @override
+  String get examsFilterGraded => 'Corregidos';
+
+  @override
+  String get examsFilterEmpty => 'No hay exámenes con este filtro.';
+
+  @override
+  String examsPlanUsage(int used, int max) {
+    return 'Plan gratis: $used de $max exámenes activos';
+  }
+
+  @override
+  String get examStepDetails => 'Detalles';
+
+  @override
+  String get examStepQuestions => 'Preguntas';
+
+  @override
+  String get examTitleHelper => 'Aparece en la hoja de cada estudiante.';
+
+  @override
+  String get examGroupHint => 'Elige un grupo';
+
+  @override
+  String get next => 'Siguiente';
+
+  @override
+  String examQuestionCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count preguntas',
+      one: '1 pregunta',
+      zero: 'Sin preguntas',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get examAddNew => 'Nueva';
+
+  @override
+  String get examAddBank => 'Del banco';
+
+  @override
+  String examQuestionMeta(String type, String points) {
+    return '$type · $points pts';
+  }
+
+  @override
+  String bankCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'preguntas propias',
+      one: 'pregunta propia',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get scannerClose => 'Cerrar escáner';
+
+  @override
+  String scannerMarkers(int count) {
+    return '$count de 4 esquinas a la vista';
+  }
+
+  @override
+  String get reportsTitle => 'Informes';
+
+  @override
+  String get reportsSubtitle => 'Calificaciones por grupo y período';
+
+  @override
+  String get reportsEmpty =>
+      'Cuando corrijas tus primeros exámenes, aquí verás las notas de cada grupo y podrás exportarlas a Excel o PDF.';
+
+  @override
+  String selectedCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count seleccionadas',
+      one: '1 seleccionada',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String groupsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count grupos',
+      one: '1 grupo',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String importDiscardedShort(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count descartados',
+      one: '1 descartado',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get pointsUnit => 'pts';
+
+  @override
+  String scanReviewBubble(int number, String letter) {
+    return 'Pregunta $number, opción $letter';
+  }
+
+  @override
+  String get brandWordmark => 'examen en celular';
+
+  @override
+  String get homeSavedStatus => 'Todo guardado en el teléfono';
+
+  @override
+  String homeStatSheetsToScan(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'hojas por escanear',
+      one: 'hoja por escanear',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String homeStatMarksToReview(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'marcas por revisar',
+      one: 'marca por revisar',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get homeContinueScan => 'Seguir escaneando';
+
+  @override
+  String get homeNew => 'Nuevo';
+
+  @override
+  String homeSheetsProgress(String group, int done, int total) {
+    return '$group · $done de $total hojas';
+  }
+
+  @override
+  String get homeSheetsProgressLabel => 'Hojas escaneadas';
+
+  @override
+  String get adLabel => 'Anuncio';
+
+  @override
+  String get adPlaceholder => 'Banner · solo plan gratis';
+
+  @override
+  String get settingsNoAccountTitle => 'Sin cuenta';
+
+  @override
+  String get settingsNoAccountBody => 'Tus datos están solo en este teléfono';
+
+  @override
+  String get settingsBackup => 'Respaldar';
+
+  @override
+  String get settingsSectionPlan => 'Plan';
+
+  @override
+  String get settingsCurrentPlan => 'Plan actual';
+
+  @override
+  String get settingsPlanFree => 'Gratis';
+
+  @override
+  String get settingsPlanPremium => 'Premium';
+
+  @override
+  String get settingsSectionPreferences => 'Preferencias';
+
+  @override
+  String get settingsLanguage => 'Idioma';
+
+  @override
+  String get settingsLanguageSpanish => 'Español';
+
+  @override
+  String get settingsCurriculum => 'Currículo';
+
+  @override
+  String get settingsGradeScale => 'Escala de notas';
+
+  @override
+  String settingsGradeScaleValue(String max, String pass) {
+    return '0–$max · $pass';
+  }
+
+  @override
+  String get settingsPaper => 'Papel';
+
+  @override
+  String get settingsPaperLetter => 'Carta';
+
+  @override
+  String get settingsTheme => 'Tema';
+
+  @override
+  String get settingsThemeSystem => 'Sistema';
+
+  @override
+  String get settingsSectionData => 'Datos';
+
+  @override
+  String get settingsExportBackup => 'Exportar copia de seguridad';
+
+  @override
+  String get settingsImportBackup => 'Importar copia';
+
+  @override
+  String settingsFooter(String version) {
+    return 'Privacidad y términos · versión $version · nombre provisional';
+  }
+
+  @override
+  String get settingsComingSoonTitle => 'Muy pronto';
+
+  @override
+  String get settingsComingSoonBody =>
+      'Esta opción llega en una próxima versión. Por ahora se usa el valor que ves.';
+
+  @override
+  String get plansTitle => 'Planes';
+
+  @override
+  String get plansSubtitle => 'Cancela cuando quieras desde la tienda.';
+
+  @override
+  String get plansMonthly => 'Mensual';
+
+  @override
+  String get plansYearly => 'Anual';
+
+  @override
+  String get plansPeriod => 'Período de pago';
+
+  @override
+  String get plansYourPlan => 'Tu plan';
+
+  @override
+  String plansFreeExams(int count) {
+    return 'Hasta $count exámenes activos';
+  }
+
+  @override
+  String plansFreeStudents(int count) {
+    return 'Hasta $count estudiantes por examen';
+  }
+
+  @override
+  String get plansFreeScanner => 'Escáner y reportes básicos';
+
+  @override
+  String get plansFreeAds => 'Con anuncios';
+
+  @override
+  String get plansPricePending => '[Precio por definir]';
+
+  @override
+  String get plansPremiumNoAds => 'Sin anuncios';
+
+  @override
+  String get plansPremiumUnlimited => 'Exámenes y estudiantes ilimitados';
+
+  @override
+  String get plansPremiumAnalysis => 'Análisis por pregunta y competencia';
+
+  @override
+  String get plansPremiumAi => 'IA para generar y corregir (pronto)';
+
+  @override
+  String get plansNote =>
+      'Precios y límites pendientes de confirmar. Tus estudiantes nunca ven anuncios ni compras.';
+
+  @override
+  String get plansChoosePremium => 'Elegir Premium';
+
+  @override
+  String get plansRestore => 'Restaurar compras';
+
+  @override
+  String get plansComingSoon =>
+      'Las compras llegan en una próxima versión. Por ahora todo funciona con el plan gratis.';
+
+  @override
+  String get accountTitle => 'Cuenta';
+
+  @override
+  String get accountHeadline => 'Respalda tus datos.\nSi quieres.';
+
+  @override
+  String get accountBenefitBackup =>
+      'Copia de seguridad de grupos, exámenes y notas';
+
+  @override
+  String get accountBenefitDevices => 'Usa la app en el teléfono y en la PC';
+
+  @override
+  String get accountBenefitPremium => 'Necesaria solo para el plan premium';
+
+  @override
+  String get accountEmail => 'Correo electrónico';
+
+  @override
+  String get accountPassword => 'Contraseña';
+
+  @override
+  String get accountPasswordHelp => 'Mínimo 8 caracteres.';
+
+  @override
+  String get accountCreate => 'Crear cuenta';
+
+  @override
+  String get accountOr => 'o';
+
+  @override
+  String get accountGoogle => 'Google';
+
+  @override
+  String get accountApple => 'Apple';
+
+  @override
+  String get accountNotNow => 'Ahora no';
+
+  @override
+  String get accountWorksWithout => 'La app funciona igual sin cuenta.';
+
+  @override
+  String get accountComingSoon =>
+      'Las cuentas llegan en una próxima versión. Mientras tanto, todo se guarda en este dispositivo.';
+
+  @override
+  String groupsSchoolYear(String year) {
+    return 'Año escolar $year';
+  }
+
+  @override
+  String get groupsImport => 'Importar';
+
+  @override
+  String get groupsImportPick => '¿A qué grupo importas la lista?';
+
+  @override
+  String groupsArchivedToggle(int count) {
+    return 'Archivados · $count';
+  }
+
+  @override
+  String groupExamCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count exámenes',
+      one: '1 examen',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String groupDraftCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count borradores',
+      one: '1 borrador',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String groupReadyCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count listos',
+      one: '1 listo',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get groupStatAverage => 'promedio';
+
+  @override
+  String get groupNoAverage => '—';
+
+  @override
+  String studentsFooter(String count) {
+    return '$count · los estudiantes no necesitan cuenta.';
+  }
+
+  @override
+  String get examsFilterToGrade => 'Por corregir';
+
+  @override
+  String get examsFilterLabel => 'Filtrar exámenes';
+
+  @override
+  String get examsSearch => 'Buscar examen';
+
+  @override
+  String get examsNoResults => 'Ningún examen coincide con la búsqueda.';
+
+  @override
+  String get examsPlanPrefix => 'Plan gratis: ';
+
+  @override
+  String examsPlanCount(int used, int max) {
+    return '$used de $max';
+  }
+
+  @override
+  String get examsPlanSuffix => ' exámenes activos';
+
+  @override
+  String get examsSeePlans => 'Ver planes';
+
+  @override
+  String get examStatusReadyLong => 'Listo para imprimir';
+
+  @override
+  String get examStepVersions => 'Versiones';
+
+  @override
+  String get examFieldScale => 'Escala';
+
+  @override
+  String examScaleOption(int max, int pass) {
+    return '0–$max · aprueba $pass';
+  }
+
+  @override
+  String get examFieldPaper => 'Papel';
+
+  @override
+  String get examPaperA4 => 'A4';
+
+  @override
+  String get examPaperComingSoon =>
+      'Por ahora las hojas se imprimen en tamaño carta. A4 llega en una próxima versión.';
+
+  @override
+  String get examDraftSaved => 'Borrador guardado';
+
+  @override
+  String get examStepsLabel => 'Pasos para crear el examen';
+
+  @override
+  String examPointsShort(String points) {
+    return '$points pts';
+  }
+
+  @override
+  String get examEditQuestion => 'Editar pregunta';
+
+  @override
+  String examQuestionOptionsTitle(int number) {
+    return 'Pregunta $number';
+  }
+
+  @override
+  String get examQuestionTapHint =>
+      'Toca para cambiar el puntaje o quitarla; mantén presionada para moverla.';
+
+  @override
+  String get bankFilterGrade => 'Grado';
+
+  @override
+  String get bankFilterArea => 'Área';
+
+  @override
+  String get bankFilterType => 'Tipo';
+
+  @override
+  String get bankAllGrades => 'Todos los grados';
+
+  @override
+  String get bankAllAreas => 'Todas las áreas';
+
+  @override
+  String get bankCompetencyNotice =>
+      'Las etiquetas de competencia se activarán cuando el currículo esté validado.';
+
+  @override
+  String bankUsage(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count exámenes',
+      one: '1 examen',
+      zero: 'Sin usar',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get bankQuestionHint =>
+      'Toca para editar; mantén presionada para más opciones.';
+
+  @override
+  String importStepCaption(int step, int total, String text) {
+    return 'Paso $step de $total · $text';
+  }
+
+  @override
+  String get importStepFileDesc => 'elige el archivo';
+
+  @override
+  String get importStepReviewDesc => 'revisa antes de importar';
+
+  @override
+  String get importNumberColumnShort => 'Número de lista';
+
+  @override
+  String get importNameColumnShort => 'Nombre';
+
+  @override
+  String importColumnOnly(String letter) {
+    return 'Columna $letter';
+  }
+
+  @override
+  String get importColNumber => 'N.º';
+
+  @override
+  String get importColName => 'Nombre';
+
+  @override
+  String get importColStatus => 'Estado';
+
+  @override
+  String importRowEmpty(int row) {
+    return 'Fila $row vacía';
+  }
+
+  @override
+  String importRowNoName(int row) {
+    return 'Fila $row sin nombre';
+  }
+
+  @override
+  String importRowDuplicate(String name) {
+    return '$name · duplicada';
+  }
+
+  @override
+  String get importStatusOk => 'Se importará';
+
+  @override
+  String get importStatusDiscarded => 'Descartada';
+
+  @override
+  String get importMoreOptions => 'Más opciones de columnas';
+
+  @override
+  String homeStatSheetsGroup(String label, String group) {
+    return '$label · $group';
+  }
+
+  @override
+  String homeStatMarksWaiting(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'marcas esperan tu confirmación',
+      one: 'marca espera tu confirmación',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String homeStatStudents(int students, int groups) {
+    String _temp0 = intl.Intl.pluralLogic(
+      students,
+      locale: localeName,
+      other: 'estudiantes',
+      one: 'estudiante',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      groups,
+      locale: localeName,
+      other: '$groups grupos',
+      one: '1 grupo',
+    );
+    return '$_temp0 en $_temp1';
+  }
+
+  @override
+  String get homeRecentExams => 'Exámenes recientes';
+
+  @override
+  String get homeColExam => 'Examen';
+
+  @override
+  String get homeColGroup => 'Grupo';
+
+  @override
+  String get homeColStatus => 'Estado';
+
+  @override
+  String get homeColDetail => 'Detalle';
+
+  @override
+  String get sideNavSaved => 'Todo guardado en este dispositivo';
+
+  @override
+  String get scannerSubtitle => 'Sin internet · se lee en el teléfono';
+
+  @override
+  String get scannerFlash => 'Linterna';
+
+  @override
+  String scanReviewPending(int current, int total) {
+    return '$current de $total por revisar';
+  }
+
+  @override
+  String get scanReviewNonePending => 'Nada por revisar';
+
+  @override
+  String get scanReviewDoubtful => 'Dudosa';
+
+  @override
+  String get scanReviewRead => 'Leída';
+
+  @override
+  String scanReviewDoubleMark(int number) {
+    return 'La pregunta $number tiene dos marcas. Toca la que vale o déjala en blanco: nunca se cuenta sola.';
+  }
+
+  @override
+  String scanReviewFaintMark(int number) {
+    return 'La pregunta $number tiene una marca débil o borrada. Toca la que vale o déjala en blanco: nunca se cuenta sola.';
+  }
+
+  @override
+  String get scanReviewAllClear =>
+      'No quedan marcas dudosas. Revisa y confirma la hoja.';
+
+  @override
+  String scanReviewAnswered(int total) {
+    return 'de $total · respondidas';
+  }
+
+  @override
+  String get scanReviewLeaveBlank => 'Dejar en blanco';
+
+  @override
+  String get scanReviewConfirm => 'Confirmar';
+
+  @override
+  String scanReviewStudent(String studentId) {
+    return 'Estudiante $studentId';
+  }
+
+  @override
+  String scanReviewSheetMeta(String version, int ms) {
+    return 'Versión $version · leída en $ms ms';
+  }
+
+  @override
+  String get reportsGroup => 'Grupo';
+
+  @override
+  String get reportsPeriod => 'Período';
+
+  @override
+  String get reportsWholeYear => 'Todo el año';
+
+  @override
+  String get reportsAverage => 'promedio';
+
+  @override
+  String reportsBelow(int pass) {
+    return 'bajo $pass';
+  }
+
+  @override
+  String get reportsStudent => 'Estudiante';
+
+  @override
+  String get reportsNoGrade => '—';
+
+  @override
+  String get reportsNoGradesYet =>
+      'Las notas aparecen aquí cuando escanees las hojas de cada examen.';
+
+  @override
+  String get reportsExportPdf => 'PDF';
+
+  @override
+  String get reportsExportExcel => 'Exportar Excel';
+
+  @override
+  String get reportsExportSoon =>
+      'La exportación llega en una próxima versión, junto con las notas.';
+
+  @override
+  String get reportsNoGroups =>
+      'Crea un grupo para ver sus calificaciones aquí.';
+
+  @override
+  String get printTitle => 'Imprimir';
+
+  @override
+  String printSubtitle(String exam, String group) {
+    return '$exam · $group';
+  }
+
+  @override
+  String printSheetsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'hojas para imprimir',
+      one: 'hoja para imprimir',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get printSheetsBody => 'Cada una con nombre, versión y QR. Carta.';
+
+  @override
+  String get printExam => 'Examen';
+
+  @override
+  String printExamDetail(int versions, int pages) {
+    String _temp0 = intl.Intl.pluralLogic(
+      versions,
+      locale: localeName,
+      other: '$versions versiones',
+      one: '1 versión',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      pages,
+      locale: localeName,
+      other: '$pages páginas',
+      one: '1 página',
+    );
+    return '$_temp0 · $_temp1';
+  }
+
+  @override
+  String get printAnswerSheets => 'Hojas de respuestas';
+
+  @override
+  String printAnswerSheetsDetail(int count) {
+    return '$count, una por estudiante';
+  }
+
+  @override
+  String get printExtraSheets => 'Hojas extra en blanco';
+
+  @override
+  String get printExtraSheetsDetail => 'Se asignan al escanear';
+
+  @override
+  String get printKey => 'Clave del maestro';
+
+  @override
+  String get printKeyDetail => '1 página · no la entregues';
+
+  @override
+  String get printOfflineNote =>
+      'Funciona sin internet. Si no hay impresora cerca, comparte el PDF.';
+
+  @override
+  String get printShare => 'Compartir PDF';
+
+  @override
+  String get printPrint => 'Imprimir';
+
+  @override
+  String get printLess => 'Una hoja extra menos';
+
+  @override
+  String get printMore => 'Una hoja extra más';
+
+  @override
+  String get printIncluded => 'Incluido';
+
+  @override
+  String get printExcluded => 'No incluido';
+
+  @override
+  String printTooManyQuestions(int max) {
+    return 'La hoja de respuestas admite hasta $max preguntas con hasta 5 opciones (A–E). Divide el examen o quita opciones.';
+  }
+
+  @override
+  String printPoints(String points) {
+    return '($points pts)';
+  }
+
+  @override
+  String get printKeyTitle => 'Clave de respuestas';
+
+  @override
+  String get printKeyWarning => 'no la entregues a los estudiantes';
+
+  @override
+  String printSheetStudent(String exam, String student) {
+    return '$exam · $student';
+  }
+
+  @override
+  String printExamSubtitle(String group, String points) {
+    return '$group · $points pts';
+  }
+
+  @override
+  String versionsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count versiones',
+      one: '1 versión',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get versionsShuffleQuestions => 'Barajar preguntas';
+
+  @override
+  String get versionsShuffleOptions => 'Barajar opciones';
+
+  @override
+  String get versionsPinNone => 'Fijar preguntas';
+
+  @override
+  String versionsPinSome(String numbers) {
+    return 'Fijar preguntas $numbers';
+  }
+
+  @override
+  String versionsPinOne(String number) {
+    return 'Fijar pregunta $number';
+  }
+
+  @override
+  String get versionsPinDetail => 'Quedan en su lugar en todas las versiones';
+
+  @override
+  String listAnd(String first, String last) {
+    return '$first y $last';
+  }
+
+  @override
+  String versionsNote(String letter) {
+    return 'Siempre salen iguales a partir de una semilla: la versión $letter es la misma en cualquier dispositivo. Se asignan alternadas por número de lista.';
+  }
+
+  @override
+  String get versionsNoteSingle =>
+      'Sin barajar, todos reciben el mismo examen.';
+
+  @override
+  String get versionsSeeKeys => 'Ver claves';
+
+  @override
+  String get versionsGoPrint => 'Ir a imprimir';
+
+  @override
+  String get versionsKeysTitle => 'Claves de respuestas';
+
+  @override
+  String get versionsKeysQuestion => 'Preg.';
+
+  @override
+  String versionTileSemantics(String letter, String key) {
+    return 'Versión $letter. Clave: $key';
+  }
+
+  @override
+  String get versionsPinPickerTitle => 'Preguntas fijas';
+
+  @override
+  String versionLetter(String letter) {
+    return 'Versión $letter';
+  }
+
+  @override
+  String onboardingStep(int step, int total) {
+    return 'Paso $step de $total';
+  }
+
+  @override
+  String get onboardingWelcomeTitle => 'Crea, imprime\ny corrige';
+
+  @override
+  String get onboardingWelcomeBody =>
+      'Exámenes en papel que corriges con la cámara de tu celular, en segundos.';
+
+  @override
+  String get onboardingLanguage => 'Idioma';
+
+  @override
+  String get onboardingStart => 'Empezar';
+
+  @override
+  String get onboardingHowTitle => 'Así\nfunciona';
+
+  @override
+  String get onboardingHowBody => 'Tres pasos, sin internet y sin cuenta.';
+
+  @override
+  String get onboardingHowCreate => 'Crea el examen';
+
+  @override
+  String get onboardingHowCreateBody =>
+      'Escribe tus preguntas o tómalas de tu banco. Salen 4 versiones.';
+
+  @override
+  String get onboardingHowPrint => 'Imprime';
+
+  @override
+  String get onboardingHowPrintBody =>
+      'Cada estudiante recibe su hoja de respuestas con nombre y QR.';
+
+  @override
+  String get onboardingHowScan => 'Corrige con la cámara';
+
+  @override
+  String get onboardingHowScanBody =>
+      'Pasa las hojas frente al celular y las notas salen solas.';
+
+  @override
+  String get onboardingWhereTitle => '¿Dónde\nenseñas?';
+
+  @override
+  String get onboardingWhereBody =>
+      'Así organizamos tus grupos y preguntas. Lo puedes cambiar después.';
+
+  @override
+  String get onboardingName => 'Tu nombre';
+
+  @override
+  String get onboardingNameHelper => 'Aparece en los exámenes impresos.';
+
+  @override
+  String get onboardingCurriculum => 'Currículo';
+
+  @override
+  String get onboardingCurriculumCountryDetail =>
+      'Niveles, grados y áreas · competencias por validar';
+
+  @override
+  String get onboardingCurriculumOther => 'Otro país';
+
+  @override
+  String get onboardingCurriculumOtherDetail =>
+      'Banco genérico por materia y grado';
+
+  @override
+  String get onboardingOfflineNote =>
+      'Funciona sin internet y no necesitas cuenta para empezar.';
+
+  @override
+  String get onboardingGradeTitle => '¿Cómo\ncalificas?';
+
+  @override
+  String get onboardingGradeBody =>
+      'La usamos en los exámenes nuevos. Puedes cambiarla en cada examen.';
+
+  @override
+  String get onboardingGradeScale => 'Escala de notas';
+
+  @override
+  String gradeScaleOption(String max) {
+    return 'De 0 a $max';
+  }
+
+  @override
+  String gradeScalePassDetail(String pass) {
+    return 'Aprueba con $pass';
+  }
+
+  @override
+  String get onboardingBack => 'Atrás';
+
+  @override
+  String get onboardingContinue => 'Continuar';
+
+  @override
+  String get settingsThemeLight => 'Claro';
+
+  @override
+  String get settingsThemeDark => 'Oscuro';
+
+  @override
+  String get settingsGradeScaleTitle => 'Escala de notas';
+
+  @override
+  String get settingsPaperA4Soon =>
+      'Por ahora las hojas salen en tamaño Carta. El tamaño A4 llega pronto.';
+
+  @override
+  String get settingsLanguageSoon =>
+      'Por ahora la app está en español. Inglés y portugués llegan pronto.';
+
+  @override
+  String get settingsBackupSoon =>
+      'La copia de seguridad en archivo llega pronto. Mientras, tus datos se guardan en este dispositivo.';
+
+  @override
+  String scanSaved(String name, String grade, String scale) {
+    return '$name: $grade de $scale';
+  }
+
+  @override
+  String scanSavedExtra(String grade, String scale) {
+    return 'Hoja extra guardada: $grade de $scale';
+  }
+
+  @override
+  String scanReplaced(String message) {
+    return 'Ya estaba corregida; se reemplazó. $message';
+  }
+
+  @override
+  String get scanExamNotFound =>
+      'Esta hoja es de un examen que no está en este teléfono.';
+
+  @override
+  String get scanVersionNotPrinted =>
+      'Imprime el examen desde este teléfono antes de corregirlo.';
+
+  @override
+  String resultsCorrected(int done, int total) {
+    return '$done de $total corregidos';
+  }
+
+  @override
+  String get resultsAverage => 'promedio';
+
+  @override
+  String resultsPassed(int total) {
+    return 'aprobaron de $total';
+  }
+
+  @override
+  String get resultsHardest => 'la más difícil';
+
+  @override
+  String resultsQuestionShort(int number) {
+    return 'P$number';
+  }
+
+  @override
+  String get resultsTabSummary => 'Resumen';
+
+  @override
+  String get resultsTabStudents => 'Estudiantes';
+
+  @override
+  String get resultsTabQuestions => 'Preguntas';
+
+  @override
+  String resultsMajority(String from, String to) {
+    return 'La mayoría sacó entre $from y $to';
+  }
+
+  @override
+  String get resultsReinforce => 'Para reforzar';
+
+  @override
+  String resultsCommonWrong(String letter) {
+    return 'Muchos eligieron $letter.';
+  }
+
+  @override
+  String get resultsNothingToReinforce =>
+      'Ninguna pregunta quedó por debajo de 70 % de aciertos.';
+
+  @override
+  String get resultsExportPdf => 'PDF';
+
+  @override
+  String get resultsExportExcel => 'Exportar Excel';
+
+  @override
+  String get resultsEmpty =>
+      'Todavía no hay hojas corregidas. Escanéalas y aquí verás las notas.';
+
+  @override
+  String get resultsScan => 'Escanear hojas';
+
+  @override
+  String get resultsExtraSheet => 'Hoja extra';
+
+  @override
+  String resultsCorrectShare(int pct) {
+    return '$pct % acertó';
+  }
+
+  @override
+  String resultsPoints(String score, String max, String version) {
+    return '$score de $max pts · versión $version';
+  }
+
+  @override
+  String resultsBarSemantics(int count, String from, String to) {
+    return '$count estudiantes entre $from y $to';
+  }
+
+  @override
+  String get examSeeResults => 'Ver resultados';
+
+  @override
+  String get liveTakeLive => 'Tomar en Modo Aula';
+
+  @override
+  String get liveSetupTitle => 'Modo Aula';
+
+  @override
+  String get liveSetupBody =>
+      'Tus estudiantes entran desde su celular, sin internet: solo tienen que estar en la misma red Wi-Fi que este dispositivo.';
+
+  @override
+  String get liveDuration => 'Tiempo';
+
+  @override
+  String liveMinutes(int minutes) {
+    return '$minutes min';
+  }
+
+  @override
+  String get liveAllowBack => 'Permitir volver atrás';
+
+  @override
+  String get liveAllowBackDetail =>
+      'Si está apagado, una pregunta a la vez, sin volver atrás';
+
+  @override
+  String get liveOpen => 'Abrir el aula';
+
+  @override
+  String get liveStarting => 'Abriendo el aula…';
+
+  @override
+  String liveStartError(String error) {
+    return 'No se pudo abrir el aula en este dispositivo: $error';
+  }
+
+  @override
+  String get liveNoNetwork =>
+      'No estás conectado a una red Wi-Fi. Conéctate al Wi-Fi del aula, a un router o activa tu hotspot.';
+
+  @override
+  String get liveBadge => 'Modo Aula en vivo';
+
+  @override
+  String get liveRules => 'una pregunta a la vez, sin volver atrás';
+
+  @override
+  String get liveRulesBack => 'se puede volver atrás';
+
+  @override
+  String get liveRemaining => 'restantes';
+
+  @override
+  String get liveAddTime => '+5 min';
+
+  @override
+  String get liveEnd => 'Terminar examen';
+
+  @override
+  String get liveEndConfirm =>
+      'Se termina el examen para todos y se guardan las respuestas.';
+
+  @override
+  String get liveScanToJoin => 'Escanea para entrar';
+
+  @override
+  String get liveQrNote => 'Con la app o con el navegador. Cambia cada 10 s.';
+
+  @override
+  String get liveCountGreen => 'en la app';
+
+  @override
+  String get liveCountYellow => 'salieron un momento';
+
+  @override
+  String get liveCountRed => 'fuera de la app';
+
+  @override
+  String get livePlatformApp => 'App';
+
+  @override
+  String get livePlatformWeb => 'Navegador';
+
+  @override
+  String liveProgress(String platform, int done, int total) {
+    return '$platform · $done/$total';
+  }
+
+  @override
+  String liveSubmitted(String platform) {
+    return '$platform · entregó';
+  }
+
+  @override
+  String liveLeftAgo(String time) {
+    return 'Salió hace $time';
+  }
+
+  @override
+  String liveNoSignal(String time) {
+    return 'Sin señal $time';
+  }
+
+  @override
+  String liveChangedApp(String time) {
+    return 'Cambió de app · $time';
+  }
+
+  @override
+  String liveSeconds(int n) {
+    return '$n s';
+  }
+
+  @override
+  String liveMinutesShort(int n) {
+    return '$n min';
+  }
+
+  @override
+  String liveGridNote(int shown, int total) {
+    return '$shown de $total · por número de lista. Quien necesita atención se marca con borde grueso, icono y texto.';
+  }
+
+  @override
+  String livePendingTitle(int count) {
+    return 'Esperando tu aprobación · $count';
+  }
+
+  @override
+  String livePendingJoin(int n, String platform) {
+    return 'N.º $n · $platform';
+  }
+
+  @override
+  String livePendingReentry(int n, String time) {
+    return 'N.º $n · salió $time · pide volver';
+  }
+
+  @override
+  String get liveApprove => 'Aprobar';
+
+  @override
+  String get liveAllow => 'Permitir';
+
+  @override
+  String get liveReject => 'Rechazar';
+
+  @override
+  String get liveNobodyYet =>
+      'Todavía no entra nadie. Pide a tus estudiantes que escaneen el código.';
+
+  @override
+  String get liveNetworkNote =>
+      'Red local · sin internet · todo se guarda en este dispositivo';
+
+  @override
+  String get liveKeepOpen =>
+      'Deja esta pantalla abierta mientras dure el examen.';
+
+  @override
+  String get studentLiveBadge => 'Examen en vivo';
+
+  @override
+  String get studentClassNetwork => 'Red del aula';
+
+  @override
+  String get studentQuestionsCount => 'preguntas';
+
+  @override
+  String get studentMinutes => 'min';
+
+  @override
+  String get studentName => 'Tu nombre';
+
+  @override
+  String get studentListNumber => 'Número de lista';
+
+  @override
+  String get studentListNumberHelper =>
+      'Pregúntale a tu maestra si no lo sabes.';
+
+  @override
+  String get studentRuleApproval => 'Tu maestra aprobará tu entrada.';
+
+  @override
+  String get studentRuleLeave =>
+      'Si sales de esta pantalla, ella lo verá y tendrá que dejarte volver.';
+
+  @override
+  String get studentRuleNoAds =>
+      'Sin anuncios. No usamos tu cámara ni tu micrófono.';
+
+  @override
+  String get studentJoin => 'Unirme al examen';
+
+  @override
+  String get studentConnecting => 'Conectando con tu maestra…';
+
+  @override
+  String get studentDisconnected =>
+      'Se perdió la conexión. Tus respuestas están guardadas; reintentando…';
+
+  @override
+  String get studentWaitingJoin =>
+      'Listo. Espera a que tu maestra apruebe tu entrada.';
+
+  @override
+  String get studentWaitingReentry =>
+      'Saliste del examen. Pídele a tu maestra que te deje volver.';
+
+  @override
+  String get studentErrorExpired =>
+      'Este código ya cambió. Escanea otra vez el código de la pantalla.';
+
+  @override
+  String get studentErrorUnknown =>
+      'Ese número de lista no está en el grupo. Revísalo con tu maestra.';
+
+  @override
+  String get studentErrorClosed => 'Este examen ya no recibe estudiantes.';
+
+  @override
+  String get studentNeedListNumber => 'Escribe tu número de lista.';
+
+  @override
+  String get studentSaved => 'Respuesta guardada en tu teléfono';
+
+  @override
+  String get studentNext => 'Siguiente pregunta';
+
+  @override
+  String get studentPrevious => 'Anterior';
+
+  @override
+  String get studentSubmit => 'Entregar';
+
+  @override
+  String studentSubmitConfirm(int done, int total) {
+    return 'Respondiste $done de $total. Después de entregar no puedes cambiar nada.';
+  }
+
+  @override
+  String get studentDone => '¡Listo! Entregaste tu examen.';
+
+  @override
+  String get studentDoneBody => 'Ya puedes cerrar esta página.';
+
+  @override
+  String get studentKicked => 'Tu maestra te sacó del examen.';
+
+  @override
+  String studentWho(String name, int n) {
+    return '$name · N.º $n';
+  }
+
+  @override
+  String get studentTimeUp => 'Se acabó el tiempo.';
+
+  @override
+  String get liveOtherAddress =>
+      'Toca para ver otra dirección de este dispositivo (si los estudiantes no pueden entrar)';
+
+  @override
+  String liveWasAway(String time) {
+    return 'La app estuvo en segundo plano $time';
+  }
+
+  @override
+  String get liveWasAwayBody =>
+      'Mientras no está en pantalla, el teléfono puede cortar la conexión con los estudiantes. Déjala abierta hasta terminar el examen; quienes perdieron la señal se reconectan solos.';
+
+  @override
+  String get exportSheetGrades => 'Notas';
+
+  @override
+  String get exportSheetQuestions => 'Preguntas';
+
+  @override
+  String get exportSheetTags => 'Competencias';
+
+  @override
+  String get exportColNumber => 'N.º';
+
+  @override
+  String get exportColStudent => 'Estudiante';
+
+  @override
+  String get exportColVersion => 'Versión';
+
+  @override
+  String get exportColScore => 'Puntos';
+
+  @override
+  String get exportColMax => 'De';
+
+  @override
+  String get exportColGrade => 'Nota';
+
+  @override
+  String get exportColPassed => 'Aprobó';
+
+  @override
+  String get exportYes => 'Sí';
+
+  @override
+  String get exportNo => 'No';
+
+  @override
+  String get exportColQuestion => 'Pregunta';
+
+  @override
+  String get exportColText => 'Enunciado';
+
+  @override
+  String get exportColKey => 'Clave';
+
+  @override
+  String get exportColCorrect => '% aciertos';
+
+  @override
+  String get exportColCommonWrong => 'Más elegida al fallar';
+
+  @override
+  String get exportColQuestions => 'Preguntas';
+
+  @override
+  String get exportVoided => 'Anulada';
+
+  @override
+  String exportSummary(
+    String average,
+    String highest,
+    String lowest,
+    int passed,
+    int total,
+  ) {
+    return 'Promedio $average · máxima $highest · mínima $lowest · aprobaron $passed de $total';
+  }
+
+  @override
+  String get exportSaved => 'Archivo guardado.';
+
+  @override
+  String exportFailed(String error) {
+    return 'No se pudo guardar el archivo: $error';
+  }
+
+  @override
+  String resultsHighLow(String highest, String lowest) {
+    return 'Máxima $highest · mínima $lowest';
+  }
+
+  @override
+  String get resultsByTag => 'Por competencia';
+
+  @override
+  String get resultsVoid => 'Anular esta pregunta';
+
+  @override
+  String get resultsRestore => 'Volver a contar esta pregunta';
+
+  @override
+  String get resultsVoidConfirm =>
+      'Nadie gana ni pierde puntos por esta pregunta y las notas se recalculan. Puedes deshacerlo después.';
+
+  @override
+  String get resultsVoided => 'Anulada · no cuenta';
+
+  @override
+  String resultsStudentTitle(String name, String grade) {
+    return '$name · $grade';
+  }
+
+  @override
+  String resultsChose(String chosen, String key) {
+    return 'Marcó $chosen · clave $key';
+  }
+
+  @override
+  String get resultsBlank => 'sin marcar';
+
+  @override
+  String scanAlreadyScanned(String name, String grade) {
+    return 'Esta hoja ya estaba corregida ($name: $grade). ¿Reemplazarla con esta lectura?';
+  }
+
+  @override
+  String get scanReplace => 'Reemplazar';
+
+  @override
+  String get scanWhoseSheet => '¿De quién es esta hoja?';
+
+  @override
+  String get resultsScanImage => 'Foto de la hoja escaneada';
+
+  @override
+  String get resultsDeleteImage => 'Borrar la foto';
+
+  @override
+  String get resultsDeleteImageConfirm =>
+      'Se borra la foto de esta hoja. La nota y las respuestas se quedan.';
+
+  @override
+  String get printDateLabel => 'Fecha:';
+
+  @override
+  String get settingsBackupSaved =>
+      'Copia de seguridad guardada. Guárdala fuera del teléfono (correo, nube o computadora).';
+
+  @override
+  String get settingsBackupInvalid =>
+      'Ese archivo no es una copia de seguridad de esta app (o es de una versión más nueva).';
+
+  @override
+  String settingsBackupRestoreConfirm(
+    int groups,
+    int students,
+    int exams,
+    int questions,
+  ) {
+    return 'La copia tiene $groups grupos, $students estudiantes, $exams exámenes y $questions preguntas. Reemplaza todo lo que hay ahora en este teléfono; no se puede deshacer.';
+  }
+
+  @override
+  String get settingsBackupRestore => 'Reemplazar mis datos';
+
+  @override
+  String get settingsBackupRestored => 'Listo: tus datos se restauraron.';
+
+  @override
+  String get settingsPaperA4 => 'A4';
+
+  @override
+  String plansPriceMonthly(String price) {
+    return '$price al mes';
+  }
+
+  @override
+  String plansPriceYearly(String price) {
+    return '$price al año';
+  }
+
+  @override
+  String get plansUnavailable =>
+      'Premium se compra desde la app en Android o iPhone.';
+
+  @override
+  String get plansNotLoaded =>
+      'No pudimos cargar los precios. Revisa tu conexión a internet.';
+
+  @override
+  String get plansPending =>
+      'Compra pendiente: Premium se activa cuando la tienda la confirme.';
+
+  @override
+  String get plansSuccess => '¡Listo! Ya tienes Premium.';
+
+  @override
+  String plansError(String error) {
+    return 'No se pudo completar la compra: $error';
+  }
+
+  @override
+  String get plansRestoreNone =>
+      'No encontramos una suscripción activa en tu cuenta de la tienda.';
+
+  @override
+  String get plansActive =>
+      'Tienes Premium. Puedes cancelarlo cuando quieras desde la tienda.';
+
+  @override
+  String plansReasonExams(int max) {
+    return 'El plan gratis permite $max exámenes activos a la vez. Con Premium no hay límite.';
+  }
+
+  @override
+  String plansReasonStudents(int max) {
+    return 'El plan gratis imprime y corrige hasta $max estudiantes por examen. Este grupo tiene más.';
+  }
+
+  @override
+  String printStudentLimit(int max) {
+    return 'El plan gratis imprime hojas con nombre para $max estudiantes por examen.';
+  }
+
+  @override
+  String get printSeePlans => 'Ver planes';
+
+  @override
+  String get signalsTitle => 'Señales para revisar';
+
+  @override
+  String get signalsDisclaimer =>
+      'Son pistas para mirar con calma, no una prueba de copia: dos estudiantes pueden equivocarse igual o terminar rápido por saberse el tema.';
+
+  @override
+  String signalsSameWrong(int count, String other) {
+    return '$count respuestas incorrectas iguales a las de $other';
+  }
+
+  @override
+  String signalsLeftApp(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count veces',
+      one: '1 vez',
+    );
+    return 'En el Modo Aula cambió de app o de pestaña $_temp0';
+  }
+
+  @override
+  String signalsLeftMoment(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count veces',
+      one: '1 vez',
+    );
+    return 'Salió un momento de la pantalla $_temp0';
+  }
+
+  @override
+  String signalsTooFast(int minutes) {
+    return 'Entregó en $minutes min, mucho menos que la mayoría';
+  }
+
+  @override
+  String get signalsNone => 'Sin señales.';
+
+  @override
+  String get exportSheetSignals => 'Señales';
+
+  @override
+  String get exportColSignal => 'Señal';
+
+  @override
+  String get exportColDetail => 'Detalle';
+
+  @override
+  String get onboardingImStudent => 'Soy estudiante';
+
+  @override
+  String get studentJoinTitle => 'Unirme a un examen';
+
+  @override
+  String get studentJoinSubtitle =>
+      'Escanea el QR de la pantalla de tu maestra.';
+
+  @override
+  String get studentScanQrHint =>
+      'Apunta la cámara al QR de la pantalla de tu maestra.';
+
+  @override
+  String get studentTypeAddress => 'O escribe la dirección';
+
+  @override
+  String get studentAddressLabel => 'Dirección';
+
+  @override
+  String get studentAddressHint => '192.168.1.20:8080';
+
+  @override
+  String get studentConnect => 'Conectar';
+
+  @override
+  String get studentImTeacher => 'Soy maestro';
+
+  @override
+  String get studentBadAddress =>
+      'Esa dirección no es válida. Escríbela tal como aparece en la pantalla de tu maestra.';
+
+  @override
+  String get studentNotSessionQr =>
+      'Ese QR no es de un examen en vivo. Escanea el de la pantalla de tu maestra.';
+
+  @override
+  String get liveIsolationTitle => 'Nadie ha podido entrar todavía';
+
+  @override
+  String get liveIsolationBody =>
+      'Si los estudiantes ya escanearon el QR, esta red no permite el Modo Aula: bloquea la conexión entre dispositivos. Usa el hotspot de tu teléfono o un router portátil, y conecta a todos a esa red.';
+
+  @override
+  String get studentErrorOtherNetwork =>
+      'Tu dispositivo no está en la red del aula. Conéctate al mismo Wi-Fi que tu maestra y escanea el código otra vez.';
+
+  @override
+  String get liveAppOnly => 'Solo con la app';
+
+  @override
+  String get liveAppOnlyDetail =>
+      'Nadie podrá entrar desde el navegador. Úsalo si todos tienen la app instalada';
+
+  @override
+  String get livePerQuestion => 'Tiempo por pregunta';
+
+  @override
+  String get livePerQuestionNone => 'Sin límite';
+
+  @override
+  String get livePerQuestionNoBack =>
+      'Con tiempo por pregunta no se puede volver atrás';
+
+  @override
+  String get studentErrorAppOnly =>
+      'Este examen solo se puede tomar con la app Examen en Celular. Pídele ayuda a tu maestra.';
+
+  @override
+  String get livePlatformAppNoLock => 'App sin bloqueo';
+
+  @override
+  String get stateErrorTitle => 'Algo salió mal';
+
+  @override
+  String get stateErrorBody =>
+      'No pudimos cargar esto. Tus datos siguen guardados en este dispositivo. Intenta otra vez; si sigue pasando, cierra y abre la app.';
+
+  @override
+  String get stateRetry => 'Intentar otra vez';
+
+  @override
+  String get stateGoneTitle => 'Esto ya no existe';
+
+  @override
+  String get stateGoneBody =>
+      'Quizás se eliminó en este dispositivo o en otro.';
+
+  @override
+  String get stateBack => 'Volver';
 }
