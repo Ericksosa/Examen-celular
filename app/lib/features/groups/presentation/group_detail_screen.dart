@@ -1,10 +1,16 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../core/widgets/async_state.dart';
 import '../../../core/database/app_database.dart';
 import '../../../core/l10n/l10n.dart';
 import '../../../core/router/app_router.dart';
+import '../../../core/widgets/design_system.dart';
+import '../../exams/data/exams_repository.dart';
+import '../../exams/presentation/exams_list_screen.dart' show ExamStatusChip;
 import '../data/groups_repository.dart';
 import '../domain/list_numbering.dart';
 
@@ -12,130 +18,279 @@ enum _GroupAction { edit, archive, unarchive, delete }
 
 enum _StudentAction { edit, delete }
 
-/// A group with its students: add, edit, delete, reorder, import.
-class GroupDetailScreen extends ConsumerWidget {
+enum _Tab { students, exams }
+
+/// A group with its students and exams
+/// (docs/design/pantallas/GrupoDetalle.dc.html): add, edit, delete, reorder,
+/// import.
+class GroupDetailScreen extends ConsumerStatefulWidget {
   const GroupDetailScreen({super.key, required this.groupId});
 
   final String groupId;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<GroupDetailScreen> createState() => _GroupDetailScreenState();
+}
+
+class _GroupDetailScreenState extends ConsumerState<GroupDetailScreen> {
+  _Tab _tab = _Tab.students;
+
+  /// Local order shown while a reorder is saved, so the list does not jump.
+  List<Student>? _pending;
+  List<Student>? _lastStudents;
+
+  String get groupId => widget.groupId;
+
+  @override
+  Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final group = ref.watch(groupByIdProvider(groupId));
-    final students = ref.watch(groupStudentsProvider(groupId));
-    final g = group.value;
+    final c = context.colors;
+    final groupAsync = ref.watch(groupByIdProvider(groupId));
+    final gate = asyncGate(
+      context,
+      groupAsync,
+      onRetry: () => ref.invalidate(groupByIdProvider(groupId)),
+    );
+    if (gate != null) return gate;
+    final g = groupAsync.value;
+    final studentsAsync = ref.watch(groupStudentsProvider(groupId));
+    final students = studentsAsync.value;
+    if (!identical(students, _lastStudents)) {
+      _lastStudents = students;
+      _pending = null;
+    }
+    final exams = [
+      for (final s in ref.watch(examListProvider).value ?? const [])
+        if (s.exam.groupId == groupId) s,
+    ];
+    final details = g == null
+        ? ''
+        : [g.grade, g.schoolYear].where((s) => s.isNotEmpty).join(' · ');
+    final title = g == null
+        ? ''
+        : g.subjectArea.trim().isEmpty
+        ? g.name
+        : '${g.subjectArea} · ${g.name}';
+
     return Scaffold(
-      appBar: AppBar(
-        title: Text(g?.name ?? ''),
-        actions: [
-          IconButton(
-            tooltip: l10n.studentsImport,
-            icon: const Icon(Icons.upload_file_outlined),
+      bottomNavigationBar: AppBottomActions(
+        flex: const [10, 13],
+        children: [
+          AppButton.outline(
+            label: l10n.studentAddShort,
+            icon: AppIcons.plus,
+            height: AppSizes.minTouch,
+            onPressed: () => _addStudent(context),
+          ),
+          AppButton(
+            label: l10n.studentsImportShort,
+            icon: AppIcons.upload,
+            height: AppSizes.minTouch,
             onPressed: () => context.push(AppRoutes.groupImport(groupId)),
           ),
-          if (g != null)
-            PopupMenuButton<_GroupAction>(
-              onSelected: (a) => _onGroupAction(context, ref, g, a),
-              itemBuilder: (_) => [
-                PopupMenuItem(
-                  value: _GroupAction.edit,
-                  child: Text(l10n.groupEdit),
-                ),
-                PopupMenuItem(
-                  value: g.archived
-                      ? _GroupAction.unarchive
-                      : _GroupAction.archive,
-                  child: Text(
-                    g.archived ? l10n.groupUnarchive : l10n.groupArchive,
-                  ),
-                ),
-                PopupMenuItem(
-                  value: _GroupAction.delete,
-                  child: Text(l10n.groupDelete),
-                ),
-              ],
-            ),
         ],
       ),
-      floatingActionButton: FloatingActionButton.extended(
-        onPressed: () => _addStudent(context, ref),
-        icon: const Icon(Icons.person_add_alt_1_outlined),
-        label: Text(l10n.studentAdd),
-      ),
-      body: students.when(
-        loading: () => const Center(child: CircularProgressIndicator()),
-        error: (e, _) => Center(child: Text('$e')),
-        data: (list) => Column(
-          children: [
-            if (g?.archived ?? false)
-              MaterialBanner(
-                content: Text(l10n.groupArchivedBanner),
-                actions: [
-                  TextButton(
-                    onPressed: () => ref
-                        .read(groupsRepositoryProvider)
-                        .setArchived(groupId, archived: false),
-                    child: Text(l10n.groupUnarchive),
-                  ),
-                ],
-              ),
-            if (list.isEmpty)
-              Expanded(
-                child: Center(
-                  child: Padding(
-                    padding: const EdgeInsets.all(32),
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Text(
-                          l10n.groupStudentsEmpty,
-                          textAlign: TextAlign.center,
-                          style: Theme.of(context).textTheme.bodyLarge,
-                        ),
-                        const SizedBox(height: 16),
-                        OutlinedButton.icon(
-                          onPressed: () =>
-                              context.push(AppRoutes.groupImport(groupId)),
-                          icon: const Icon(Icons.upload_file_outlined),
-                          label: Text(l10n.studentsImport),
-                        ),
-                      ],
+      body: LayoutBuilder(
+        builder: (context, constraints) {
+          final side = math.max(
+            AppSpacing.gutter,
+            (constraints.maxWidth - AppSizes.mediumContentMax) / 2 +
+                AppSpacing.gutter,
+          );
+          final list = _pending ?? students ?? const <Student>[];
+          return CustomScrollView(
+            slivers: [
+              SliverToBoxAdapter(
+                child: BlueHeader(
+                  compact: true,
+                  leading: const AppBackButton(onBrand: true),
+                  actions: [if (g != null) _groupMenu(context, g)],
+                  title: title,
+                  subtitle: details.isEmpty ? null : details,
+                  stats: [
+                    HeaderStat(
+                      value: '${students?.length ?? 0}',
+                      label: l10n.groupStatStudents(students?.length ?? 0),
+                      highlight: true,
                     ),
-                  ),
-                ),
-              )
-            else ...[
-              Padding(
-                padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
-                child: Row(
-                  children: [
-                    Text(
-                      l10n.groupStudentCount(list.length),
-                      style: Theme.of(context).textTheme.titleSmall,
+                    HeaderStat(
+                      value: '${exams.length}',
+                      label: l10n.groupStatExams(exams.length),
+                    ),
+                    // TODO(fase-1): the group's average once grades exist
+                    // (task 1.8).
+                    HeaderStat(
+                      value: l10n.groupNoAverage,
+                      label: l10n.groupStatAverage,
                     ),
                   ],
                 ),
               ),
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 16),
-                child: Text(
-                  l10n.studentReorderHint,
-                  style: Theme.of(context).textTheme.bodySmall,
+              SliverPadding(
+                padding: EdgeInsets.fromLTRB(
+                  side,
+                  AppSpacing.s16,
+                  side,
+                  AppSpacing.s12,
+                ),
+                sliver: SliverList.list(
+                  children: [
+                    if (g?.archived ?? false) ...[
+                      AppBanner(
+                        tone: AppTone.warning,
+                        message: l10n.groupArchivedBanner,
+                        action: AppButton.text(
+                          label: l10n.groupUnarchive,
+                          onPressed: () => ref
+                              .read(groupsRepositoryProvider)
+                              .setArchived(groupId, archived: false),
+                        ),
+                      ),
+                      const SizedBox(height: AppSpacing.s12),
+                    ],
+                    Wrap(
+                      spacing: 6,
+                      children: [
+                        AppFilterPill(
+                          label: l10n.groupTabStudents,
+                          selected: _tab == _Tab.students,
+                          onTap: () => setState(() => _tab = _Tab.students),
+                        ),
+                        AppFilterPill(
+                          label: l10n.groupTabExams,
+                          selected: _tab == _Tab.exams,
+                          onTap: () => setState(() => _tab = _Tab.exams),
+                        ),
+                      ],
+                    ),
+                  ],
                 ),
               ),
-              Expanded(
-                child: _StudentList(groupId: groupId, students: list),
-              ),
+              if (_tab == _Tab.students) ...[
+                if (studentsAsync.isLoading && students == null)
+                  const SliverToBoxAdapter(child: AppLoadingView())
+                else if (studentsAsync.hasError && students == null)
+                  SliverToBoxAdapter(
+                    child: LoadErrorView(
+                      studentsAsync.error!,
+                      onRetry: () =>
+                          ref.invalidate(groupStudentsProvider(groupId)),
+                    ),
+                  )
+                else if (list.isEmpty)
+                  SliverToBoxAdapter(
+                    child: AppEmptyState(
+                      icon: AppIcons.plus,
+                      message: l10n.groupStudentsEmpty,
+                    ),
+                  )
+                else
+                  SliverPadding(
+                    padding: EdgeInsets.symmetric(horizontal: side),
+                    sliver: DecoratedSliver(
+                      decoration: BoxDecoration(
+                        color: c.surface,
+                        borderRadius: BorderRadius.circular(AppRadii.card),
+                        border: Border.all(
+                          color: c.outlineSubtle,
+                          width: AppSizes.borderThin,
+                        ),
+                        boxShadow: AppShadows.card(c),
+                      ),
+                      sliver: SliverPadding(
+                        padding: const EdgeInsets.all(10),
+                        sliver: SliverReorderableList(
+                          itemCount: list.length,
+                          onReorderItem: (a, b) => _onReorder(list, a, b),
+                          itemBuilder: (context, i) => _StudentRow(
+                            key: ValueKey(list[i].id),
+                            index: i,
+                            divider: i > 0,
+                            student: list[i],
+                            onAction: (a) => _onStudentAction(list[i], a),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                if (list.isNotEmpty)
+                  SliverPadding(
+                    padding: EdgeInsets.fromLTRB(
+                      side,
+                      AppSpacing.s12,
+                      side,
+                      AppSpacing.s24,
+                    ),
+                    sliver: SliverToBoxAdapter(
+                      child: Text(
+                        l10n.studentsFooter(
+                          l10n.groupStudentCount(list.length),
+                        ),
+                        style: context.type.caption.copyWith(
+                          color: c.textMuted,
+                        ),
+                      ),
+                    ),
+                  ),
+              ] else if (exams.isEmpty)
+                SliverToBoxAdapter(
+                  child: AppEmptyState(
+                    icon: AppIcons.document,
+                    message: l10n.groupExamsEmpty,
+                  ),
+                )
+              else
+                SliverPadding(
+                  padding: EdgeInsets.fromLTRB(side, 0, side, AppSpacing.s24),
+                  sliver: SliverList.list(
+                    children: [
+                      for (final s in exams)
+                        AppListCard(
+                          title: s.exam.title,
+                          subtitle: l10n.examQuestionCount(s.questionCount),
+                          trailing: ExamStatusChip(s.exam.status),
+                          onTap: () => context.push(AppRoutes.exam(s.exam.id)),
+                        ),
+                    ],
+                  ),
+                ),
             ],
-          ],
-        ),
+          );
+        },
       ),
     );
   }
 
+  Widget _groupMenu(BuildContext context, SchoolGroup g) {
+    final l10n = context.l10n;
+    return PopupMenuButton<_GroupAction>(
+      tooltip: l10n.moreOptions,
+      icon: AppIcon(AppIcons.more, color: context.colors.onBrand),
+      onSelected: (a) => _onGroupAction(context, g, a),
+      itemBuilder: (_) => [
+        PopupMenuItem(value: _GroupAction.edit, child: Text(l10n.groupEdit)),
+        PopupMenuItem(
+          value: g.archived ? _GroupAction.unarchive : _GroupAction.archive,
+          child: Text(g.archived ? l10n.groupUnarchive : l10n.groupArchive),
+        ),
+        PopupMenuItem(
+          value: _GroupAction.delete,
+          child: Text(l10n.groupDelete),
+        ),
+      ],
+    );
+  }
+
+  Future<void> _onReorder(List<Student> current, int oldIndex, int newIndex) {
+    final reordered = ListNumbering.reorder(current, oldIndex, newIndex);
+    setState(() => _pending = reordered);
+    return ref.read(groupsRepositoryProvider).reorderStudents(groupId, [
+      for (final s in reordered) s.id,
+    ]);
+  }
+
   Future<void> _onGroupAction(
     BuildContext context,
-    WidgetRef ref,
     SchoolGroup g,
     _GroupAction action,
   ) async {
@@ -160,7 +315,7 @@ class GroupDetailScreen extends ConsumerWidget {
     }
   }
 
-  Future<void> _addStudent(BuildContext context, WidgetRef ref) async {
+  Future<void> _addStudent(BuildContext context) async {
     final name = await studentNameDialog(
       context,
       title: context.l10n.studentAdd,
@@ -168,77 +323,8 @@ class GroupDetailScreen extends ConsumerWidget {
     if (name == null) return;
     await ref.read(groupsRepositoryProvider).addStudent(groupId, name);
   }
-}
 
-class _StudentList extends ConsumerStatefulWidget {
-  const _StudentList({required this.groupId, required this.students});
-
-  final String groupId;
-  final List<Student> students;
-
-  @override
-  ConsumerState<_StudentList> createState() => _StudentListState();
-}
-
-class _StudentListState extends ConsumerState<_StudentList> {
-  /// Local order shown while the reorder is saved, so the list does not jump.
-  List<Student>? _pending;
-
-  @override
-  void didUpdateWidget(covariant _StudentList oldWidget) {
-    super.didUpdateWidget(oldWidget);
-    _pending = null;
-  }
-
-  Future<void> _onReorder(int oldIndex, int newIndex) async {
-    final reordered = ListNumbering.reorder(
-      _pending ?? widget.students,
-      oldIndex,
-      newIndex,
-    );
-    setState(() => _pending = reordered);
-    await ref.read(groupsRepositoryProvider).reorderStudents(widget.groupId, [
-      for (final s in reordered) s.id,
-    ]);
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = context.l10n;
-    final list = _pending ?? widget.students;
-    return ReorderableListView.builder(
-      padding: const EdgeInsets.only(bottom: 88),
-      itemCount: list.length,
-      onReorderItem: _onReorder,
-      itemBuilder: (context, i) {
-        final s = list[i];
-        return ListTile(
-          key: ValueKey(s.id),
-          leading: CircleAvatar(child: Text('${ListNumbering.numberAt(i)}')),
-          title: Text(s.name),
-          trailing: PopupMenuButton<_StudentAction>(
-            onSelected: (a) => _onStudentAction(context, s, a),
-            itemBuilder: (_) => [
-              PopupMenuItem(
-                value: _StudentAction.edit,
-                child: Text(l10n.studentEdit),
-              ),
-              PopupMenuItem(
-                value: _StudentAction.delete,
-                child: Text(l10n.delete),
-              ),
-            ],
-          ),
-        );
-      },
-    );
-  }
-
-  Future<void> _onStudentAction(
-    BuildContext context,
-    Student s,
-    _StudentAction action,
-  ) async {
+  Future<void> _onStudentAction(Student s, _StudentAction action) async {
     final l10n = context.l10n;
     final repo = ref.read(groupsRepositoryProvider);
     switch (action) {
@@ -257,6 +343,72 @@ class _StudentListState extends ConsumerState<_StudentList> {
         );
         if (ok) await repo.deleteStudent(s.id);
     }
+  }
+}
+
+class _StudentRow extends StatelessWidget {
+  const _StudentRow({
+    super.key,
+    required this.index,
+    required this.student,
+    required this.onAction,
+    this.divider = false,
+  });
+
+  final bool divider;
+  final int index;
+  final Student student;
+  final ValueChanged<_StudentAction> onAction;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final c = context.colors;
+    return ReorderableDelayedDragStartListener(
+      index: index,
+      child: Material(
+        color: c.surface,
+        shape: Border(
+          top: BorderSide(
+            color: divider ? c.outlineSubtle : Colors.transparent,
+            width: AppSizes.borderThin,
+          ),
+        ),
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(4, 4, 0, 4),
+          child: Row(
+            children: [
+              AnswerBubble(size: 34, label: '${ListNumbering.numberAt(index)}'),
+              const SizedBox(width: AppSpacing.s12),
+              Expanded(
+                child: Text(
+                  student.name,
+                  style: context.type.bodyMedium.copyWith(
+                    color: c.text,
+                    fontSize: 15,
+                  ),
+                ),
+              ),
+              PopupMenuButton<_StudentAction>(
+                tooltip: l10n.studentOptions(student.name),
+                icon: AppIcon(AppIcons.more, color: c.textMuted),
+                onSelected: onAction,
+                itemBuilder: (_) => [
+                  PopupMenuItem(
+                    value: _StudentAction.edit,
+                    child: Text(l10n.studentEdit),
+                  ),
+                  PopupMenuItem(
+                    value: _StudentAction.delete,
+                    child: Text(l10n.delete),
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
   }
 }
 
@@ -303,49 +455,30 @@ class _StudentNameDialogState extends State<_StudentNameDialog> {
       title: Text(widget.title),
       content: Form(
         key: _formKey,
-        child: TextFormField(
+        child: AppTextField(
           controller: _controller,
           autofocus: true,
           maxLength: 160,
           textCapitalization: TextCapitalization.words,
-          decoration: InputDecoration(labelText: l10n.studentFieldName),
+          label: l10n.studentFieldName,
           validator: (v) =>
               (v ?? '').trim().isEmpty ? l10n.fieldRequired : null,
-          onFieldSubmitted: (_) => _submit(),
+          onSubmitted: (_) => _submit(),
         ),
       ),
+      actionsPadding: const EdgeInsets.fromLTRB(
+        AppSpacing.s16,
+        0,
+        AppSpacing.s16,
+        AppSpacing.s16,
+      ),
       actions: [
-        TextButton(
+        AppButton.text(
+          label: l10n.cancel,
           onPressed: () => Navigator.of(context).pop(),
-          child: Text(l10n.cancel),
         ),
-        FilledButton(onPressed: _submit, child: Text(l10n.save)),
+        AppButton(label: l10n.save, onPressed: _submit),
       ],
     );
   }
-}
-
-/// Yes/no confirmation. Returns true when confirmed.
-Future<bool> confirmDialog(
-  BuildContext context, {
-  required String message,
-  required String confirm,
-}) async {
-  final ok = await showDialog<bool>(
-    context: context,
-    builder: (context) => AlertDialog(
-      content: Text(message),
-      actions: [
-        TextButton(
-          onPressed: () => Navigator.of(context).pop(false),
-          child: Text(context.l10n.cancel),
-        ),
-        FilledButton(
-          onPressed: () => Navigator.of(context).pop(true),
-          child: Text(confirm),
-        ),
-      ],
-    ),
-  );
-  return ok ?? false;
 }

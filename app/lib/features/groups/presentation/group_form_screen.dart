@@ -2,8 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../core/database/app_database.dart';
+import '../../../core/widgets/async_state.dart';
 import '../../../core/l10n/l10n.dart';
 import '../../../core/router/app_router.dart';
+import '../../../core/widgets/design_system.dart';
 import '../data/groups_repository.dart';
 
 /// Creates a group, or edits it when [groupId] is given.
@@ -23,6 +26,11 @@ class _GroupFormScreenState extends ConsumerState<GroupFormScreen> {
   final _area = TextEditingController();
   final _year = TextEditingController(text: defaultSchoolYear(DateTime.now()));
   bool _loading = false;
+
+  /// Loading the record failed, or it no longer exists (PLAN 1.15).
+  Object? _loadError;
+  bool _gone = false;
+  bool get _blocked => _loadError != null || _gone;
   bool _saving = false;
 
   bool get _isEdit => widget.groupId != null;
@@ -34,11 +42,24 @@ class _GroupFormScreenState extends ConsumerState<GroupFormScreen> {
   }
 
   Future<void> _load() async {
-    setState(() => _loading = true);
-    final g = await ref
-        .read(groupsRepositoryProvider)
-        .getGroup(widget.groupId!);
+    setState(() {
+      _loading = true;
+      _loadError = null;
+    });
+    final SchoolGroup? g;
+    try {
+      g = await ref.read(groupsRepositoryProvider).getGroup(widget.groupId!);
+    } on Object catch (e) {
+      if (mounted) {
+        setState(() {
+          _loading = false;
+          _loadError = e;
+        });
+      }
+      return;
+    }
     if (!mounted) return;
+    _gone = g == null;
     if (g != null) {
       _name.text = g.name;
       _grade.text = g.grade;
@@ -84,52 +105,49 @@ class _GroupFormScreenState extends ConsumerState<GroupFormScreen> {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     return Scaffold(
-      appBar: AppBar(title: Text(_isEdit ? l10n.groupEdit : l10n.groupNew)),
+      appBar: AppTopBar(title: _isEdit ? l10n.groupEdit : l10n.groupNew),
+      bottomNavigationBar: AppFooterBar(
+        children: [
+          AppButton.outline(label: l10n.cancel, onPressed: () => context.pop()),
+          AppButton(
+            label: l10n.save,
+            onPressed: _saving || _loading || _blocked ? null : _save,
+          ),
+        ],
+      ),
       body: _loading
-          ? const Center(child: CircularProgressIndicator())
+          ? const AppLoadingView()
+          : _loadError != null
+          ? LoadErrorView(_loadError!, onRetry: _load)
+          : _gone
+          ? const GoneView()
           : Form(
               key: _formKey,
-              child: ListView(
-                padding: const EdgeInsets.all(16),
+              child: AppListBody(
                 children: [
-                  TextFormField(
+                  const SizedBox(height: AppSpacing.s8),
+                  AppTextField(
                     controller: _name,
                     autofocus: !_isEdit,
                     maxLength: 120,
                     textCapitalization: TextCapitalization.sentences,
-                    decoration: InputDecoration(
-                      labelText: l10n.groupFieldName,
-                      hintText: l10n.groupFieldNameHint,
-                    ),
+                    label: l10n.groupFieldName,
+                    hint: l10n.groupFieldNameHint,
                     validator: (v) =>
                         (v ?? '').trim().isEmpty ? l10n.fieldRequired : null,
                   ),
-                  const SizedBox(height: 8),
-                  TextFormField(
-                    controller: _grade,
-                    decoration: InputDecoration(
-                      labelText: l10n.groupFieldGrade,
-                    ),
-                  ),
-                  const SizedBox(height: 16),
-                  TextFormField(
+                  const SizedBox(height: AppSpacing.s16),
+                  AppTextField(controller: _grade, label: l10n.groupFieldGrade),
+                  const SizedBox(height: AppSpacing.s16),
+                  AppTextField(
                     controller: _area,
                     textCapitalization: TextCapitalization.sentences,
-                    decoration: InputDecoration(
-                      labelText: l10n.groupFieldSubjectArea,
-                    ),
+                    label: l10n.groupFieldSubjectArea,
                   ),
-                  const SizedBox(height: 16),
-                  TextFormField(
+                  const SizedBox(height: AppSpacing.s16),
+                  AppTextField(
                     controller: _year,
-                    decoration: InputDecoration(
-                      labelText: l10n.groupFieldSchoolYear,
-                    ),
-                  ),
-                  const SizedBox(height: 24),
-                  FilledButton(
-                    onPressed: _saving ? null : _save,
-                    child: Text(l10n.save),
+                    label: l10n.groupFieldSchoolYear,
                   ),
                 ],
               ),

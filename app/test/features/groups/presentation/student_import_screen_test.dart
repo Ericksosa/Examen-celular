@@ -71,23 +71,30 @@ void main() {
     await tester.runAsync(() => Future<void>.delayed(Duration.zero));
     await tester.pumpAndSettle();
 
-    expect(find.text('Se importarán 2 estudiantes'), findsOneWidget);
-    expect(find.text('3 filas descartadas'), findsOneWidget);
+    expect(find.text('2 listos'), findsOneWidget);
+    expect(find.text('3 descartados'), findsOneWidget);
     // Numbering continues after the student already in the group.
     expect(
       tester.getTopLeft(find.text('Ana Peña')).dy,
       lessThan(tester.getTopLeft(find.text('Luis Núñez')).dy),
     );
-    expect(find.text('2'), findsOneWidget);
-    expect(find.text('3'), findsOneWidget);
+    final preview = find.byKey(StudentImportScreen.previewKey);
+    expect(
+      find.descendant(of: preview, matching: find.text('2')),
+      findsOneWidget,
+    );
+    expect(
+      find.descendant(of: preview, matching: find.text('3')),
+      findsOneWidget,
+    );
+    // Discarded rows at the end of the table, with the reason.
+    expect(find.text('Fila 4 vacía'), findsOneWidget);
+    expect(find.text('ana peña · duplicada'), findsOneWidget);
+    expect(find.text('PEDRO · duplicada'), findsOneWidget);
 
-    await tester.tap(find.text('3 filas descartadas'));
+    await tester.ensureVisible(find.text('Importar 2'));
     await tester.pumpAndSettle();
-    expect(find.text('Fila 4 · Fila vacía'), findsOneWidget);
-    expect(find.text('Fila 5 · Nombre repetido'), findsOneWidget);
-    expect(find.text('Fila 6 · Nombre repetido'), findsOneWidget);
-
-    await tester.tap(find.text('Importar 2 estudiantes'));
+    await tester.tap(find.text('Importar 2'));
     await tester.runAsync(() => Future<void>.delayed(Duration.zero));
     await tester.pumpAndSettle();
 
