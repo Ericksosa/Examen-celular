@@ -2816,4 +2816,28 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get stateBack => 'Volver';
+
+  @override
+  String get studentCodeLabel => 'Código del examen';
+
+  @override
+  String get studentCodeHelper =>
+      'Está debajo del QR, en la pantalla de tu maestra.';
+
+  @override
+  String get studentNeedCode => 'Escribe el código de 6 letras y números.';
+
+  @override
+  String get studentEnterCode =>
+      'Escribe el código que se ve en la pantalla de tu maestra.';
+
+  @override
+  String get studentErrorCode =>
+      'Ese código no es correcto o ya cambió. Escribe el que se ve ahora en la pantalla de tu maestra.';
+
+  @override
+  String get liveTypeCode => 'O entra a esta dirección y escribe el código:';
+
+  @override
+  String get liveCodeNote => 'El código cambia cada minuto.';
 }

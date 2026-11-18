@@ -75,7 +75,20 @@ class StudentClient extends ChangeNotifier {
   }
 
   final Uri serverUri;
-  final String token;
+
+  /// QR token, or the typed code once the student enters it.
+  String token;
+
+  /// No usable QR token (typed address, or it expired before connecting):
+  /// the join screen asks for the code shown on the teacher's panel.
+  bool needsCode = false;
+  bool _usingCode = false;
+
+  /// Session salt for the typed code (plaintext from the teacher).
+  String? _salt;
+
+  /// The teacher sent the salt: the code can be checked.
+  bool get canUseCode => _salt != null;
   final String platform;
 
   StudentPhase phase = StudentPhase.connecting;
@@ -195,14 +208,18 @@ class StudentClient extends ChangeNotifier {
       if (sid != null && key != null) {
         _own = LiveCipher.fromBase64(key);
         ch.sink.add(LiveMsg.encode(LiveMsg.hello, {'sid': sid}));
-      } else if (token.isNotEmpty) {
+      } else if (_usingCode && _tokenKey != null) {
+        // Reconnected after typing the code.
+        ch.sink.add(
+          LiveMsg.encode(LiveMsg.hello, {'kid': _tokenKey!.keyIdOfKey}),
+        );
+      } else if (token.isNotEmpty && !needsCode) {
         _tokenKey = LiveCipher.fromToken(token);
         ch.sink.add(
           LiveMsg.encode(LiveMsg.hello, {'kid': LiveCipher.keyId(token)}),
         );
       } else {
-        error = LiveError.expiredToken;
-        phase = StudentPhase.join;
+        _askForCode(ch);
       }
       _sub = ch.stream.listen(
         _onMessage,
@@ -245,7 +262,9 @@ class StudentClient extends ChangeNotifier {
     // Plaintext only for errors before the keys are agreed.
     final plain = LiveMsg.decode(raw);
     final m = plain != null
-        ? (plain['t'] == LiveMsg.error ? plain : null)
+        ? (plain['t'] == LiveMsg.error || plain['t'] == LiveMsg.salt
+              ? plain
+              : null)
         : (_own?.open(raw) ?? _tokenKey?.open(raw));
     if (m == null) return;
     if (plain == null) {
@@ -279,9 +298,26 @@ class StudentClient extends ChangeNotifier {
       case LiveMsg.kicked:
         phase = StudentPhase.kicked;
         _release();
+      case LiveMsg.salt:
+        _salt = '${m['s']}';
+        connected = true;
       case LiveMsg.error:
         error = '${m['code']}';
-        if (error == LiveError.badSecret) {
+        if (error == LiveError.expiredToken &&
+            phase != StudentPhase.exam &&
+            !_usingCode) {
+          // The QR token is too old: ask for the code instead of a dead end.
+          StudentPlatform.write('aula.token', '');
+          final ch = _channel;
+          if (ch != null) _askForCode(ch);
+          phase = StudentPhase.join;
+        } else if (error == LiveError.expiredToken && _usingCode) {
+          // Wrong or old code: type it again.
+          _usingCode = false;
+          _tokenKey = null;
+          error = codeRejected;
+          phase = StudentPhase.join;
+        } else if (error == LiveError.badSecret) {
           _write('sid', '');
           _write('key', '');
           _own = null;
@@ -387,13 +423,49 @@ class StudentClient extends ChangeNotifier {
 
   // ---- Actions ----
 
-  void join({required String name, required int listNumber}) {
+  /// Error code (local) for a typed code the teacher did not accept.
+  static const String codeRejected = 'code_rejected';
+
+  void _askForCode(WebSocketChannel ch) {
+    needsCode = true;
+    if (phase == StudentPhase.connecting) phase = StudentPhase.join;
+    try {
+      ch.sink.add(LiveMsg.encode(LiveMsg.hello, {'want': LiveMsg.salt}));
+    } on Object {
+      // Closed: the reconnection asks again.
+    }
+  }
+
+  /// [code]: the one typed from the panel, when [needsCode].
+  Future<void> join({
+    required String name,
+    required int listNumber,
+    String? code,
+  }) async {
     this.name = name.trim();
     this.listNumber = listNumber;
     error = null;
-    _sendJoin();
     phase = StudentPhase.waiting;
     _notify();
+    final salt = _salt;
+    if (needsCode && code != null && salt != null) {
+      // Let the waiting screen paint: the derivation takes a moment.
+      await Future<void>.delayed(const Duration(milliseconds: 30));
+      final key = LiveCipher.fromCode(code, salt);
+      token = LiveCipher.normalizeCode(code);
+      _tokenKey = key;
+      _usingCode = true;
+      // The join goes out when the teacher answers with "info".
+      try {
+        _channel?.sink.add(
+          LiveMsg.encode(LiveMsg.hello, {'kid': key.keyIdOfKey}),
+        );
+      } on Object {
+        // Closed: the reconnection says hello with this code.
+      }
+      return;
+    }
+    _sendJoin();
   }
 
   void _sendJoin() => _send(LiveMsg.join, {

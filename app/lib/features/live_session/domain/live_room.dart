@@ -93,7 +93,19 @@ class LiveRoom {
          ..sort((a, b) => a.listNumber.compareTo(b.listNumber)) {
     _token = _newToken();
     _previousToken = _token;
+    _recent.add(_token);
+    codeSalt = _newCode(16);
+    _previousCode = _newCode(codeLength);
+    _setCode(_previousCode);
   }
+
+  /// Characters of the typed code (no 0/O, 1/I to avoid confusion).
+  static const String _codeChars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  static const int codeLength = LiveCode.length;
+
+  /// How many past QR tokens still open a connection (10 s each: about two
+  /// minutes), so a reload or a slow scan does not say "código vencido".
+  static const int recentTokens = 12;
 
   /// Heartbeat older than this turns yellow; [redAfter] turns red.
   static const Duration yellowAfter = Duration(seconds: 8);
@@ -129,9 +141,56 @@ class LiveRoom {
   void rotateToken() {
     _previousToken = _token;
     _token = _newToken();
+    _recent.add(_token);
+    if (_recent.length > recentTokens) _recent.removeAt(0);
   }
 
   bool tokenValid(String t) => t == _token || t == _previousToken;
+
+  /// QR tokens that still open a connection (newest last).
+  final List<String> _recent = [];
+
+  /// Short code shown on the panel to type by hand (rotates every minute;
+  /// the previous one keeps working until the next turn).
+  String get code => _code;
+  late String _code;
+  late String _previousCode;
+
+  /// Random per session, sent in plaintext: makes the slow code derivation
+  /// useless to precompute.
+  late final String codeSalt;
+  final Map<String, LiveCipher> _codeKeys = {};
+
+  void rotateCode() {
+    _previousCode = _code;
+    _setCode(_newCode(codeLength));
+  }
+
+  void _setCode(String c) {
+    _code = c;
+    _codeKeys.removeWhere((k, _) => k != _previousCode && k != c);
+    _codeKeys[c] = LiveCipher.fromCode(c, codeSalt);
+  }
+
+  bool codeValid(String c) {
+    final n = LiveCipher.normalizeCode(c);
+    return n == _code || n == _previousCode;
+  }
+
+  /// The code (current or previous) whose key id is [kid], with its key.
+  (String, LiveCipher)? codeForKeyId(String kid) {
+    for (final MapEntry(key: c, value: k) in _codeKeys.entries) {
+      if ((c == _code || c == _previousCode) && k.keyIdOfKey == kid) {
+        return (c, k);
+      }
+    }
+    return null;
+  }
+
+  String _newCode(int length) => String.fromCharCodes([
+    for (var i = 0; i < length; i++)
+      _codeChars.codeUnitAt(_random.nextInt(_codeChars.length)),
+  ]);
 
   /// Version of a student: alternated by position in the list, as on paper.
   ExamVersion versionOf(RosterStudent s) =>
@@ -144,9 +203,14 @@ class LiveRoom {
     required int listNumber,
     required String platform,
     required DateTime now,
+    bool tokenChecked = false,
   }) {
     if (ended) return (null, LiveError.sessionClosed);
-    if (!tokenValid(token)) return (null, LiveError.expiredToken);
+    // The server checks the token or code when the connection opens
+    // ([tokenChecked]): taking time to type the name never expires it.
+    if (!tokenChecked && !tokenValid(token) && !codeValid(token)) {
+      return (null, LiveError.expiredToken);
+    }
     final r = roster.where((s) => s.listNumber == listNumber).firstOrNull;
     if (r == null) return (null, LiveError.unknownStudent);
     if (appOnly && platform != 'app') return (null, LiveError.appOnly);
@@ -208,9 +272,10 @@ class LiveRoom {
     return null;
   }
 
-  /// The token (current or previous) whose [LiveCipher.keyId] is [kid].
+  /// A recent QR token (about two minutes) whose [LiveCipher.keyId] is
+  /// [kid].
   String? tokenForKeyId(String kid) {
-    for (final t in {_token, _previousToken}) {
+    for (final t in _recent.reversed) {
       if (LiveCipher.keyId(t) == kid) return t;
     }
     return null;

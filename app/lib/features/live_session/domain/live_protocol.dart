@@ -22,6 +22,10 @@ abstract final class LiveMsg {
   static const String kicked = 'kicked';
   static const String error = 'error';
 
+  /// Plaintext reply to `hello {want: salt}`: the session salt the typed
+  /// code needs (LiveCipher.fromCode).
+  static const String salt = 'salt';
+
   static String encode(String type, [Map<String, Object?> fields = const {}]) =>
       jsonEncode({'t': type, ...fields});
 
@@ -50,6 +54,11 @@ abstract final class LiveError {
 
   /// The exam is "Solo app" and the student came from the browser.
   static const String appOnly = 'app_only';
+}
+
+/// Short code shown on the panel to type by hand with the address.
+abstract final class LiveCode {
+  static const int length = 6;
 }
 
 /// Native exam lock reported in each heartbeat (`lock` field), PLAN 2.7.

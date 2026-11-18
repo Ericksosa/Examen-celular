@@ -8,6 +8,8 @@ import 'package:pointycastle/block/modes/gcm.dart';
 import 'package:pointycastle/digests/sha256.dart';
 import 'package:pointycastle/key_derivators/api.dart';
 import 'package:pointycastle/key_derivators/hkdf.dart';
+import 'package:pointycastle/key_derivators/pbkdf2.dart';
+import 'package:pointycastle/macs/hmac.dart';
 
 /// Encryption of Modo Aula (docs/protocolo-modo-aula.md §6): AES-256-GCM.
 /// Pure Dart (pointycastle), so it works in the browser over plain `http://`
@@ -21,6 +23,40 @@ class LiveCipher {
   /// Key of the entry token: HKDF-SHA256(token).
   factory LiveCipher.fromToken(String token) =>
       LiveCipher(_hkdf(utf8.encode(token), 'token'));
+
+  /// Key of the short code typed by hand (docs/protocolo-modo-aula.md §2):
+  /// PBKDF2-HMAC-SHA256 with the session's [salt]. The code is short (about
+  /// 30 bits), so the derivation is deliberately slow: guessing it from a
+  /// captured frame costs hours on a laptop (tens of minutes on a strong
+  /// GPU). Known limit, documented in the protocol §6.
+  factory LiveCipher.fromCode(String code, String salt) {
+    final kdf = PBKDF2KeyDerivator(HMac(SHA256Digest(), 64))
+      ..init(
+        Pbkdf2Parameters(
+          Uint8List.fromList(utf8.encode('examen-aula-code|$salt')),
+          codeIterations,
+          32,
+        ),
+      );
+    return LiveCipher(
+      kdf.process(Uint8List.fromList(utf8.encode(normalizeCode(code)))),
+    );
+  }
+
+  static const int codeIterations = 20000;
+
+  /// Upper case, without spaces or dashes ("k7m q2x" -> "K7MQ2X").
+  static String normalizeCode(String code) =>
+      code.toUpperCase().replaceAll(RegExp(r'[^A-Z0-9]'), '');
+
+  /// Public id of this key (used for codes): derived from the key, so it
+  /// says nothing about the code without the slow derivation.
+  String get keyIdOfKey {
+    final d = SHA256Digest().process(
+      Uint8List.fromList([...utf8.encode('examen-aula-kid-key|'), ...key]),
+    );
+    return base64Url.encode(d.sublist(0, 12));
+  }
 
   /// New random key for one student (sent inside the encrypted approval).
   factory LiveCipher.random([math.Random? random]) {

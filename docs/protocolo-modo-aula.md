@@ -19,14 +19,18 @@
 1. El panel muestra un QR con `http://<ip>:<puerto>/s#<token>`.
    - El `token` tiene 20 caracteres (unos 100 bits) y **rota cada 10 s**.
    - Va después de `#`: el navegador nunca manda esa parte por la red, así que quien escuche la red no lo ve.
-   - El servidor acepta el token actual y el anterior, para tolerar los 10 s de escaneo.
+   - Para **abrir la conexión** (`hello`), el servidor acepta los últimos 12 tokens (unos 2 minutos): una recarga de la página o un escaneo lento no dicen "código vencido".
+   - **Entrada escribiendo (sin cámara):** debajo del QR, el panel muestra la dirección y un **código de 6 caracteres** que rota cada minuto (se acepta el actual y el anterior). Ver el paso 2b.
 2. El navegador abre la página, lee el `token` y abre `ws://<mismo host>/ws`.
    - Envía en claro `hello` con `kid`, un id público del token (SHA-256), para que el maestro sepa qué clave usar.
    - Desde ahí, todo va cifrado (§6).
+   - **2b. Con el código escrito:** el cliente pide la sal de la sesión con `hello {want: salt}` (respuesta en claro `salt {s}`; la sal no es secreta). Deriva la clave con PBKDF2-HMAC-SHA256 (20 000 iteraciones, sal de la sesión) y envía `hello {kid}`, donde `kid` sale de la clave, no del código. Si el maestro no reconoce el `kid`: `error: expired_token` y el estudiante escribe el código otra vez.
+   - Si el token del QR ya es muy viejo, el cliente no se queda en un callejón sin salida: pasa a pedir el código.
 3. El estudiante escribe su nombre y su número de lista y envía `join`.
+   - El token (o código) se verifica **una sola vez, al abrir la conexión**: tardar escribiendo el nombre nunca lo vence.
 4. El servidor busca el número de lista en el grupo del examen y lo pone en **esperando aprobación**.
    - Si el número no existe, rechaza con `error: unknown_student`.
-   - Si el token venció, rechaza con `error: expired_token`.
+   - Si el token venció antes de abrir la conexión, rechaza con `error: expired_token` (en el `hello`).
 5. El maestro **aprueba**. El servidor responde `approved` con:
    - `sid`, un id público del estudiante;
    - `key`, la **clave propia** del estudiante (AES-256 aleatoria). Desde ese momento, el estudiante usa esa clave para todo y para reconectarse;
@@ -37,7 +41,8 @@
 
 | Dirección | `t` | Campos | Notas |
 |---|---|---|---|
-| E→M | `hello` | `kid` (entrar) o `sid` (reconectar) | **En claro.** El único mensaje sin cifrar. |
+| E→M | `hello` | `kid` (entrar), `sid` (reconectar) o `want: salt` (pedir la sal del código) | **En claro.** El único mensaje sin cifrar. |
+| M→E | `salt` | `s` | **En claro.** Sal de la sesión para el código escrito. |
 | E→M | `join` | `name`, `listNumber`, `platform` (`web`/`app`) | Cifrado con la clave del token. |
 | E→M | `answer` | `q` (posición en su versión), `o` (opción o `null`) | Idempotente: la última gana. |
 | E→M | `answers` | `a`: lista completa | Se envía al reconectar; reemplaza todo. |
@@ -90,6 +95,7 @@ El cliente calcula el reloj con `endsAt - now` del maestro, para no depender de 
   - El estudiante descarta los del maestro con `n` repetido en la misma conexión.
 - **En claro solo viajan:** `hello` (con `kid` o `sid`, que no revelan claves) y los errores anteriores al saludo.
 - **Además:** aprobación del maestro, la clave de respuestas nunca sale del dispositivo del maestro, y solo se aceptan números de lista del grupo.
+- **Límite conocido del código escrito:** tiene unos 30 bits. Quien capture en la red el `join` cifrado con el código podría adivinarlo probando códigos, pero cada intento cuesta 20 000 iteraciones de PBKDF2 con la sal de esa sesión: en un portátil, horas; con una tarjeta gráfica potente, del orden de decenas de minutos. Con eso podría leer la aprobación de ese estudiante y hacerse pasar por él; para entrar por su cuenta igual necesita la aprobación del maestro. Es un riesgo bajo en un aula, pero el QR (100 bits) sigue siendo la vía más segura. El QR (100 bits) sigue siendo la vía más segura.
 - **Límite conocido:** la página web y su código se sirven sin cifrar (no hay HTTPS en una IP local sin certificado). Alguien en la red podría modificarlos en tránsito; para eso haría falta además que esté activo durante el examen. Queda documentado para la prueba en aula.
 
 ## 7. Red y opciones del examen

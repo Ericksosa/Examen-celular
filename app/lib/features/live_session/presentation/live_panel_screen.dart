@@ -581,6 +581,12 @@ class _QrCard extends StatelessWidget {
                   semanticLabel: l10n.liveScanToJoin,
                 ),
               ),
+              // Typed entry (no camera): the address and the short code.
+              Text(
+                l10n.liveTypeCode,
+                textAlign: TextAlign.center,
+                style: t.bodySmall.copyWith(color: c.textMuted),
+              ),
               Tooltip(
                 message: l10n.liveOtherAddress,
                 child: InkWell(
@@ -597,6 +603,22 @@ class _QrCard extends StatelessWidget {
                     ),
                   ),
                 ),
+              ),
+              Semantics(
+                label:
+                    '${l10n.studentCodeLabel}: ${live.code.split('').join(' ')}',
+                excludeSemantics: true,
+                child: SelectableText(
+                  '${live.code.substring(0, 3)} ${live.code.substring(3)}',
+                  style: t
+                      .numberOf(34)
+                      .copyWith(color: c.primary, letterSpacing: 4),
+                ),
+              ),
+              Text(
+                l10n.liveCodeNote,
+                textAlign: TextAlign.center,
+                style: t.bodySmall.copyWith(color: c.textMuted),
               ),
               Text(
                 l10n.liveQrNote,

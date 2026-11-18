@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 
 import '../../../core/l10n/l10n.dart';
 import '../../../core/widgets/design_system.dart';
+import '../../live_session/domain/live_crypto.dart';
 import '../../live_session/domain/live_protocol.dart';
 import '../data/student_client.dart';
 
@@ -84,29 +85,45 @@ class _StudentJoinScreenState extends State<StudentJoinScreen> {
   late final _number = TextEditingController(
     text: widget.client.listNumber > 0 ? '${widget.client.listNumber}' : '',
   );
+  final _code = TextEditingController();
   String? _numberError;
+  String? _codeError;
 
   @override
   void dispose() {
     _name.dispose();
     _number.dispose();
+    _code.dispose();
     super.dispose();
   }
 
   void _join() {
+    final l10n = context.l10n;
     final n = int.tryParse(_number.text.trim());
-    if (n == null || n <= 0) {
-      setState(() => _numberError = context.l10n.studentNeedListNumber);
-      return;
-    }
-    setState(() => _numberError = null);
-    widget.client.join(name: _name.text, listNumber: n);
+    final needsCode = widget.client.needsCode;
+    final code = LiveCipher.normalizeCode(_code.text);
+    setState(() {
+      _numberError = n == null || n <= 0 ? l10n.studentNeedListNumber : null;
+      _codeError = needsCode && code.length != LiveCode.length
+          ? l10n.studentNeedCode
+          : null;
+    });
+    if (_numberError != null || _codeError != null) return;
+    widget.client.join(
+      name: _name.text,
+      listNumber: n!,
+      code: needsCode ? code : null,
+    );
   }
 
   String? _errorText(String? code) {
     final l10n = context.l10n;
     return switch (code) {
-      LiveError.expiredToken => l10n.studentErrorExpired,
+      LiveError.expiredToken =>
+        widget.client.needsCode
+            ? l10n.studentEnterCode
+            : l10n.studentErrorExpired,
+      StudentClient.codeRejected => l10n.studentErrorCode,
       LiveError.unknownStudent => l10n.studentErrorUnknown,
       LiveError.sessionClosed => l10n.studentErrorClosed,
       LiveError.otherNetwork => l10n.studentErrorOtherNetwork,
@@ -139,6 +156,23 @@ class _StudentJoinScreenState extends State<StudentJoinScreen> {
                     children: [
                       if (error != null) ...[
                         AppBanner(tone: AppTone.danger, message: error),
+                        const SizedBox(height: 16),
+                      ],
+                      // No QR (typed address) or it expired: the code
+                      // shown on the teacher's panel.
+                      if (widget.client.needsCode) ...[
+                        AppTextField(
+                          label: l10n.studentCodeLabel,
+                          controller: _code,
+                          helper: l10n.studentCodeHelper,
+                          errorText: _codeError,
+                          student: true,
+                          textCapitalization: TextCapitalization.characters,
+                          textInputAction: TextInputAction.next,
+                          inputFormatters: [
+                            LengthLimitingTextInputFormatter(8),
+                          ],
+                        ),
                         const SizedBox(height: 16),
                       ],
                       AppTextField(
@@ -206,7 +240,10 @@ class _StudentJoinScreenState extends State<StudentJoinScreen> {
               padding: const EdgeInsets.fromLTRB(20, 8, 20, 8),
               child: AppButton(
                 label: l10n.studentJoin,
-                onPressed: widget.client.connected && info.isNotEmpty
+                onPressed:
+                    (widget.client.needsCode
+                        ? widget.client.canUseCode
+                        : widget.client.connected && info.isNotEmpty)
                     ? _join
                     : null,
               ),

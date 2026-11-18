@@ -3813,5 +3813,33 @@
   "stateBack": "Volver",
   "@stateBack": {
     "description": "Botón para volver a la pantalla anterior."
+  },
+  "studentCodeLabel": "Código del examen",
+  "@studentCodeLabel": {
+    "description": "Campo: código corto que se ve en la pantalla del maestro."
+  },
+  "studentCodeHelper": "Está debajo del QR, en la pantalla de tu maestra.",
+  "@studentCodeHelper": {
+    "description": "Ayuda del campo de código."
+  },
+  "studentNeedCode": "Escribe el código de 6 letras y números.",
+  "@studentNeedCode": {
+    "description": "Validación del código."
+  },
+  "studentEnterCode": "Escribe el código que se ve en la pantalla de tu maestra.",
+  "@studentEnterCode": {
+    "description": "Aviso cuando no hay QR válido y hace falta el código."
+  },
+  "studentErrorCode": "Ese código no es correcto o ya cambió. Escribe el que se ve ahora en la pantalla de tu maestra.",
+  "@studentErrorCode": {
+    "description": "Error: el maestro no aceptó el código escrito."
+  },
+  "liveTypeCode": "O entra a esta dirección y escribe el código:",
+  "@liveTypeCode": {
+    "description": "Panel: texto antes del código para escribir a mano."
+  },
+  "liveCodeNote": "El código cambia cada minuto.",
+  "@liveCodeNote": {
+    "description": "Panel: nota bajo el código."
   }
 }

@@ -61,7 +61,9 @@ void main() {
     );
     sw.stop();
     // ignore: avoid_print
-    print('PERF pdf40: ${sw.elapsedMilliseconds} ms, ${bytes.length ~/ 1024} KB');
+    print(
+      'PERF pdf40: ${sw.elapsedMilliseconds} ms, ${bytes.length ~/ 1024} KB',
+    );
     expect(sw.elapsed, lessThan(const Duration(seconds: 20)));
   });
 

@@ -61,6 +61,7 @@ class LiveServer {
 
   HttpServer? _http;
   Timer? _rotation;
+  Timer? _codeRotation;
   final Map<String, _Conn> _byStudent = {};
   final Set<_Conn> _all = {};
 
@@ -70,6 +71,7 @@ class LiveServer {
   Future<void> start({
     int port = 8080,
     Duration rotateEvery = const Duration(seconds: 10),
+    Duration codeEvery = const Duration(minutes: 1),
   }) async {
     final handler = const Pipeline().addHandler(_handle);
     Object? lastError;
@@ -83,6 +85,10 @@ class LiveServer {
       }
     }
     if (_http == null) throw lastError ?? StateError('no port');
+    _codeRotation = Timer.periodic(codeEvery, (_) {
+      room.rotateCode();
+      onChange?.call();
+    });
     _rotation = Timer.periodic(rotateEvery, (_) {
       room.rotateToken();
       onChange?.call();
@@ -91,6 +97,7 @@ class LiveServer {
 
   Future<void> stop() async {
     _rotation?.cancel();
+    _codeRotation?.cancel();
     for (final c in [..._all]) {
       await c.channel.sink.close();
     }
@@ -292,8 +299,16 @@ class LiveServer {
       onChange?.call();
       return;
     }
-    final token = room.tokenForKeyId('${m['kid']}');
-    if (token == null || room.ended) {
+    // Typing the code: first the salt (plaintext, not secret), then a new
+    // hello with the code's key id.
+    if (m['want'] == LiveMsg.salt) {
+      c.plain({'t': LiveMsg.salt, 's': room.codeSalt});
+      return;
+    }
+    final kid = '${m['kid']}';
+    final token = room.tokenForKeyId(kid);
+    final code = token == null ? room.codeForKeyId(kid) : null;
+    if ((token == null && code == null) || room.ended) {
       c.plain({
         't': LiveMsg.error,
         'code': room.ended ? LiveError.sessionClosed : LiveError.expiredToken,
@@ -301,8 +316,8 @@ class LiveServer {
       return;
     }
     c
-      ..token = LiveCipher.fromToken(token)
-      ..tokenText = token
+      ..token = code?.$2 ?? LiveCipher.fromToken(token!)
+      ..tokenText = code?.$1 ?? token
       ..ready = true;
     c.send(_infoMsg());
   }
@@ -315,6 +330,8 @@ class LiveServer {
       final n = m['listNumber'];
       final (s, e) = room.join(
         token: c.tokenText ?? '',
+        // Checked when this connection said hello.
+        tokenChecked: true,
         listNumber: n is int ? n : int.tryParse('$n') ?? -1,
         platform: m['platform'] == 'app' ? 'app' : 'web',
         now: now,

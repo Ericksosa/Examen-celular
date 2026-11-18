@@ -228,7 +228,7 @@
 
 ### 2.3 Conexión y descubrimiento
 - [x] QR rotativo con URL local (`http://<ip>:<puerto>/s/<token>`), rota cada ~10 s.
-- [ ] Descubrimiento mDNS (`_examen._tcp`) como respaldo; dirección corta para escribir a mano. *(Pospuesto por Erick el 2026-11-17: sin dependencia nueva por ahora.)*
+- [ ] Descubrimiento mDNS (`_examen._tcp`) como respaldo; dirección corta para escribir a mano. *(Dirección + código de 6 caracteres para escribir: hecho el 2026-11-17, a pedido de Erick. mDNS: pospuesto.)*
 - [x] Detección de aislamiento de clientes al abrir la sesión, con aviso y recomendaciones (hotspot, router). *(Un dispositivo solo no puede probar la red: si a los 45 s ningún otro dispositivo llegó al servidor, el panel cambia la nota de red por el aviso. Es una sospecha: quizás nadie escaneó todavía.)*
 - [x] Verificación de misma subred. *(Dart no da la máscara de red: se acepta una dirección privada con los dos primeros números iguales a los del maestro (/16); el resto recibe `other_network`. `LiveNetwork.sameNetwork`.)*
 - [x] Permisos: `NSLocalNetworkUsageDescription` (iOS/macOS), configuración de red local en Android. *(iOS y macOS: descripción en `Info.plist`; macOS: `network.server` y `network.client` en las dos entitlements (Release no tenía servidor). Android: basta `INTERNET`, que ya estaba.)*

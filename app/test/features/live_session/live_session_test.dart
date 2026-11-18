@@ -91,6 +91,31 @@ void main() {
       expect(s.status, LiveStatus.locked);
     });
 
+    test('a typed code works for its minute and the next; key ids match', () {
+      final room = _room(t0);
+      final code = room.code;
+      expect(code, hasLength(LiveCode.length));
+      final key = LiveCipher.fromCode(code.toLowerCase(), room.codeSalt);
+      expect(room.codeForKeyId(key.keyIdOfKey)?.$1, code);
+      room.rotateCode();
+      expect(room.codeValid(code), isTrue);
+      expect(room.codeForKeyId(key.keyIdOfKey)?.$1, code);
+      room.rotateCode();
+      expect(room.codeValid(code), isFalse);
+      expect(room.codeForKeyId(key.keyIdOfKey), isNull);
+    });
+
+    test('QR tokens open a connection for about two minutes', () {
+      final room = _room(t0);
+      final first = room.token;
+      for (var i = 0; i < LiveRoom.recentTokens - 1; i++) {
+        room.rotateToken();
+      }
+      expect(room.tokenForKeyId(LiveCipher.keyId(first)), first);
+      room.rotateToken();
+      expect(room.tokenForKeyId(LiveCipher.keyId(first)), isNull);
+    });
+
     test('previous token still works after one rotation, not after two', () {
       final room = _room(t0);
       final first = room.token;
@@ -263,6 +288,46 @@ void main() {
       expect(s.lock, LiveLock.on);
       await c.close();
     });
+
+    test('typing the code: salt, hello with its key id, join', () async {
+      final c = await connect();
+      c.ws.add(jsonEncode({'t': LiveMsg.hello, 'want': LiveMsg.salt}));
+      final salt = await c.nextPlain();
+      expect(salt['t'], LiveMsg.salt);
+      final key = LiveCipher.fromCode(server.room.code, salt['s']! as String);
+      c.token = key;
+      c.ws.add(jsonEncode({'t': LiveMsg.hello, 'kid': key.keyIdOfKey}));
+      expect((await c.next())['t'], LiveMsg.info);
+      c.send({'t': LiveMsg.join, 'listNumber': 1, 'platform': 'web'});
+      expect((await c.next())['t'], LiveMsg.waiting);
+      await c.close();
+    });
+
+    test('a wrong code is rejected', () async {
+      final c = await connect();
+      c.ws.add(jsonEncode({'t': LiveMsg.hello, 'want': LiveMsg.salt}));
+      final salt = (await c.nextPlain())['s']! as String;
+      final wrong = LiveCipher.fromCode('ZZZZZZ', salt);
+      c.ws.add(jsonEncode({'t': LiveMsg.hello, 'kid': wrong.keyIdOfKey}));
+      expect((await c.nextPlain())['code'], LiveError.expiredToken);
+      await c.close();
+    });
+
+    test(
+      'joining late on an open connection is not "código vencido"',
+      () async {
+        final c = await connect();
+        c.hello(token: server.room.token);
+        expect((await c.next())['t'], LiveMsg.info);
+        // The student takes a while typing their name: the QR rotates.
+        for (var i = 0; i < 5; i++) {
+          server.room.rotateToken();
+        }
+        c.send({'t': LiveMsg.join, 'listNumber': 3, 'platform': 'web'});
+        expect((await c.next())['t'], LiveMsg.waiting);
+        await c.close();
+      },
+    );
 
     test('serves the student page for /s', () async {
       final client = HttpClient();

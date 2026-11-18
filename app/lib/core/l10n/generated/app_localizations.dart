@@ -4520,6 +4520,48 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Volver'**
   String get stateBack;
+
+  /// Campo: código corto que se ve en la pantalla del maestro.
+  ///
+  /// In es, this message translates to:
+  /// **'Código del examen'**
+  String get studentCodeLabel;
+
+  /// Ayuda del campo de código.
+  ///
+  /// In es, this message translates to:
+  /// **'Está debajo del QR, en la pantalla de tu maestra.'**
+  String get studentCodeHelper;
+
+  /// Validación del código.
+  ///
+  /// In es, this message translates to:
+  /// **'Escribe el código de 6 letras y números.'**
+  String get studentNeedCode;
+
+  /// Aviso cuando no hay QR válido y hace falta el código.
+  ///
+  /// In es, this message translates to:
+  /// **'Escribe el código que se ve en la pantalla de tu maestra.'**
+  String get studentEnterCode;
+
+  /// Error: el maestro no aceptó el código escrito.
+  ///
+  /// In es, this message translates to:
+  /// **'Ese código no es correcto o ya cambió. Escribe el que se ve ahora en la pantalla de tu maestra.'**
+  String get studentErrorCode;
+
+  /// Panel: texto antes del código para escribir a mano.
+  ///
+  /// In es, this message translates to:
+  /// **'O entra a esta dirección y escribe el código:'**
+  String get liveTypeCode;
+
+  /// Panel: nota bajo el código.
+  ///
+  /// In es, this message translates to:
+  /// **'El código cambia cada minuto.'**
+  String get liveCodeNote;
 }
 
 class _AppLocalizationsDelegate

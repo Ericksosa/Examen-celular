@@ -85,6 +85,9 @@ class LiveController extends ChangeNotifier {
     visitors: server.visitors,
   );
 
+  /// Code to type by hand with the address (rotates every minute).
+  String get code => room.code;
+
   /// The token goes after "#": browsers never send it on the network.
   String get joinUrl => 'http://$host/s#${room.token}';
 
