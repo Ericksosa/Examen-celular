@@ -1,8 +1,10 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/preferences/preferences_repository.dart';
+import 'subscription.dart';
+
 /// What the teacher's plan allows. The single place every feature asks
-/// before applying a free-plan limit. Purchases arrive in task 1.14; until
-/// then everyone is on the free plan.
+/// before applying a free-plan limit.
 class Entitlements {
   const Entitlements({
     required this.isPremium,
@@ -32,5 +34,16 @@ class Entitlements {
       maxActiveExams == null || activeExams < maxActiveExams!;
 }
 
-/// Current plan. Task 1.14 replaces this with the subscription state.
-final entitlementsProvider = Provider<Entitlements>((ref) => Entitlements.free);
+/// Current plan: premium while the last store confirmation is valid
+/// ([SubscriptionRules]).
+final entitlementsProvider = Provider<Entitlements>((ref) {
+  final prefs = ref.watch(preferencesProvider).value;
+  final product = prefs?.premiumProductId;
+  final at = prefs?.premiumVerifiedAt;
+  final record = product == null || at == null
+      ? null
+      : SubscriptionRecord(productId: product, verifiedAt: at);
+  return SubscriptionRules.isActive(record, DateTime.now())
+      ? Entitlements.premium
+      : Entitlements.free;
+});
