@@ -7,6 +7,7 @@ import 'package:pdf/widgets.dart' as pw;
 import 'package:printing/printing.dart';
 
 import '../../../core/l10n/l10n.dart';
+import '../../../core/widgets/design_system.dart';
 import '../data/answer_sheet_pdf_builder.dart';
 import '../domain/sheet_qr_payload.dart';
 
@@ -20,7 +21,7 @@ class AnswerSheetPreviewScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.answerSheetPreviewTitle)),
+      appBar: AppTopBar(title: l10n.answerSheetPreviewTitle),
       body: PdfPreview(
         build: (_) => _buildSample(l10n),
         initialPageFormat: PdfPageFormat.letter,

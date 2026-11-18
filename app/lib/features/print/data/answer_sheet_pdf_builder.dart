@@ -50,19 +50,28 @@ class AnswerSheetPdfBuilder {
     final doc = pw.Document(
       theme: pw.ThemeData.withFont(base: font, bold: font),
     );
+    addPages(doc, pages);
+    return doc.save();
+  }
+
+  /// Adds the sheets to [doc], so they can be printed together with the
+  /// exam and the key.
+  void addPages(pw.Document doc, List<AnswerSheetPage> pages) {
     for (final page in pages) {
       if (page.payload.layoutId != layout.layoutId) {
         throw ArgumentError('payload layoutId does not match the layout');
       }
       doc.addPage(
         pw.Page(
-          pageFormat: PdfPageFormat.letter,
+          pageFormat: PdfPageFormat(
+            layout.widthMm * PdfPageFormat.mm,
+            layout.heightMm * PdfPageFormat.mm,
+          ),
           margin: pw.EdgeInsets.zero,
           build: (_) => pw.Stack(children: _pageChildren(page)),
         ),
       );
     }
-    return doc.save();
   }
 
   List<pw.Widget> _pageChildren(AnswerSheetPage page) => [
@@ -117,7 +126,7 @@ class AnswerSheetPdfBuilder {
     for (var q = 0; q < layout.questionCount; q++)
       _centeredText(
         layout.questionLabelCenters[q],
-        '${q + 1}',
+        '${layout.firstQuestion + q + 1}',
         const pw.TextStyle(fontSize: 10, color: _ink),
       ),
     for (final b in layout.bubbles) _bubble(b),

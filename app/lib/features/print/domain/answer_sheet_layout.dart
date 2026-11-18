@@ -101,10 +101,25 @@ class BubbleSpec {
       MmRect(center.x - radius, center.y - radius, 2 * radius, 2 * radius);
 }
 
-/// Layout of answer sheet version [layoutId].
+/// Paper of a sheet layout.
+enum SheetPaper {
+  letter(215.9, 279.4),
+  a4(210, 297);
+
+  const SheetPaper(this.width, this.height);
+
+  /// Millimetres.
+  final double width;
+  final double height;
+}
+
+/// Layout of answer sheet version [layoutId]. Every layout keeps the same
+/// corner markers (12 mm from the edges) and QR position (top right), so the
+/// reader can find the QR before it knows the layout.
 class AnswerSheetLayout {
   AnswerSheetLayout._({
     required this.layoutId,
+    required this.paper,
     required this.questionCount,
     required this.optionCount,
     required this.markers,
@@ -114,14 +129,159 @@ class AnswerSheetLayout {
     required this.instructionsRect,
     required this.bubbles,
     required this.questionLabelCenters,
+    this.firstQuestion = 0,
   });
 
   /// Layout 1: US Letter, 20 questions, options A–D, two columns of ten.
-  factory AnswerSheetLayout.standard() {
-    const questionCount = 20;
-    const optionCount = 4;
-    const rowsPerColumn = 10;
+  /// (Printed sheets already exist: never change its geometry.)
+  factory AnswerSheetLayout.standard() => byId(1)!;
 
+  static final List<AnswerSheetLayout> all = [
+    _build(
+      id: 1,
+      paper: SheetPaper.letter,
+      questionCount: 20,
+      optionCount: 4,
+      rowsPerColumn: 10,
+      columnOrigins: const [44, 136],
+      firstRowY: 66,
+      rowPitch: 17,
+      optionPitch: 12,
+      bubbleRadius: 2.75,
+      labelOffset: 13,
+    ),
+    // Letter, 50 questions A–E: three columns of 17.
+    _build(
+      id: 2,
+      paper: SheetPaper.letter,
+      questionCount: 50,
+      optionCount: 5,
+      rowsPerColumn: 17,
+      columnOrigins: const [38, 94, 150],
+      firstRowY: 64,
+      rowPitch: 10.5,
+      optionPitch: 8.5,
+      bubbleRadius: 2.6,
+      labelOffset: 9.5,
+    ),
+    // A4 versions of the two above.
+    _build(
+      id: 3,
+      paper: SheetPaper.a4,
+      questionCount: 20,
+      optionCount: 4,
+      rowsPerColumn: 10,
+      columnOrigins: const [42, 132],
+      firstRowY: 66,
+      rowPitch: 18,
+      optionPitch: 12,
+      bubbleRadius: 2.75,
+      labelOffset: 13,
+    ),
+    _build(
+      id: 4,
+      paper: SheetPaper.a4,
+      questionCount: 50,
+      optionCount: 5,
+      rowsPerColumn: 17,
+      columnOrigins: const [37, 92, 147],
+      firstRowY: 64,
+      rowPitch: 11,
+      optionPitch: 8.5,
+      bubbleRadius: 2.6,
+      labelOffset: 9.5,
+    ),
+    // Second sheet of 51–100 question exams (same geometry as 2 and 4).
+    _build(
+      id: 5,
+      paper: SheetPaper.letter,
+      questionCount: 50,
+      optionCount: 5,
+      rowsPerColumn: 17,
+      columnOrigins: const [38, 94, 150],
+      firstRowY: 64,
+      rowPitch: 10.5,
+      optionPitch: 8.5,
+      bubbleRadius: 2.6,
+      labelOffset: 9.5,
+      firstQuestion: 50,
+    ),
+    _build(
+      id: 6,
+      paper: SheetPaper.a4,
+      questionCount: 50,
+      optionCount: 5,
+      rowsPerColumn: 17,
+      columnOrigins: const [37, 92, 147],
+      firstRowY: 64,
+      rowPitch: 11,
+      optionPitch: 8.5,
+      bubbleRadius: 2.6,
+      labelOffset: 9.5,
+      firstQuestion: 50,
+    ),
+  ];
+
+  static AnswerSheetLayout? byId(int id) =>
+      all.where((l) => l.layoutId == id).firstOrNull;
+
+  /// Smallest single-sheet layout on [paper] that fits the exam; null when
+  /// none does (more than 50 questions or 5 options).
+  static AnswerSheetLayout? forExam({
+    required int questions,
+    required int maxOptions,
+    SheetPaper paper = SheetPaper.letter,
+  }) {
+    for (final l in all) {
+      if (l.paper == paper &&
+          l.firstQuestion == 0 &&
+          l.questionCount >= questions &&
+          l.optionCount >= maxOptions) {
+        return l;
+      }
+    }
+    return null;
+  }
+
+  /// The sheets each student gets: one, or two for 51–100 questions.
+  /// Null when the exam does not fit (more than 100 or more than 5 options).
+  static List<AnswerSheetLayout>? sheetsForExam({
+    required int questions,
+    required int maxOptions,
+    SheetPaper paper = SheetPaper.letter,
+  }) {
+    final one = forExam(
+      questions: questions,
+      maxOptions: maxOptions,
+      paper: paper,
+    );
+    if (one != null) return [one];
+    if (questions > maxQuestions || maxOptions > 5) return null;
+    return [
+      for (final l in all)
+        if (l.paper == paper && l.optionCount == 5) l,
+    ];
+  }
+
+  /// Most questions an exam can have (two sheets of 50).
+  static const int maxQuestions = 100;
+
+  static AnswerSheetLayout _build({
+    required int id,
+    required SheetPaper paper,
+    required int questionCount,
+    required int optionCount,
+    required int rowsPerColumn,
+    required List<double> columnOrigins,
+    required double firstRowY,
+    required double rowPitch,
+    required double optionPitch,
+    required double bubbleRadius,
+    required double labelOffset,
+    int firstQuestion = 0,
+  }) {
+    final w = paper.width;
+    final h = paper.height;
     const markerSize = 14.0;
     const markerInset = 12.0;
     final markers = [
@@ -131,10 +291,10 @@ class AnswerSheetLayout {
           rect: MmRect(
             corner == SheetCorner.topLeft || corner == SheetCorner.bottomLeft
                 ? markerInset
-                : pageWidth - markerInset - markerSize,
+                : w - markerInset - markerSize,
             corner == SheetCorner.topLeft || corner == SheetCorner.topRight
                 ? markerInset
-                : pageHeight - markerInset - markerSize,
+                : h - markerInset - markerSize,
             markerSize,
             markerSize,
           ),
@@ -142,8 +302,8 @@ class AnswerSheetLayout {
     ];
 
     const qrSize = 32.0;
-    const qrRect = MmRect(
-      pageWidth - markerInset - markerSize - 6 - qrSize,
+    final qrRect = MmRect(
+      w - markerInset - markerSize - 6 - qrSize,
       markerInset,
       qrSize,
       qrSize,
@@ -153,13 +313,6 @@ class AnswerSheetLayout {
     const titleRect = MmRect(contentLeft, markerInset, 112, 13);
     const nameRect = MmRect(contentLeft, 28, 112, 12);
     const instructionsRect = MmRect(contentLeft, 48, 160, 8);
-
-    const bubbleRadius = 2.75;
-    const firstRowY = 66.0;
-    const rowPitch = 17.0;
-    const optionPitch = 12.0;
-    const columnOrigins = [44.0, 136.0]; // centre of option A per column
-    const labelOffset = 13.0; // question number sits left of option A
 
     final bubbles = <BubbleSpec>[];
     final labels = <MmPoint>[];
@@ -182,7 +335,8 @@ class AnswerSheetLayout {
     }
 
     return AnswerSheetLayout._(
-      layoutId: 1,
+      layoutId: id,
+      paper: paper,
       questionCount: questionCount,
       optionCount: optionCount,
       markers: markers,
@@ -192,10 +346,11 @@ class AnswerSheetLayout {
       instructionsRect: instructionsRect,
       bubbles: List.unmodifiable(bubbles),
       questionLabelCenters: List.unmodifiable(labels),
+      firstQuestion: firstQuestion,
     );
   }
 
-  /// US Letter.
+  /// US Letter (layout 1; kept for older callers).
   static const double pageWidth = 215.9;
   static const double pageHeight = 279.4;
 
@@ -203,9 +358,13 @@ class AnswerSheetLayout {
   static const double printableMargin = 10;
 
   /// Letters printed inside the bubbles (option labels, not UI text).
-  static const List<String> optionLabels = ['A', 'B', 'C', 'D'];
+  static const List<String> optionLabels = ['A', 'B', 'C', 'D', 'E'];
 
   final int layoutId;
+  final SheetPaper paper;
+
+  /// Exam position of this sheet's first question (50 on a second sheet).
+  final int firstQuestion;
   final int questionCount;
   final int optionCount;
   final List<MarkerSpec> markers;
@@ -218,7 +377,10 @@ class AnswerSheetLayout {
   /// Where each question number is printed (centre of the label).
   final List<MmPoint> questionLabelCenters;
 
-  MmRect get page => const MmRect(0, 0, pageWidth, pageHeight);
+  double get widthMm => paper.width;
+  double get heightMm => paper.height;
+
+  MmRect get page => MmRect(0, 0, widthMm, heightMm);
 
   MmRect get printableArea => page.inflate(-printableMargin);
 
