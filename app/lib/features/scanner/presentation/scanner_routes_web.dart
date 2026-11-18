@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../core/l10n/l10n.dart';
 import '../../../core/router/app_router.dart';
+import '../../../core/widgets/design_system.dart';
 
 List<RouteBase> buildScannerRoutes() => [
   for (final path in [AppRoutes.scanner, AppRoutes.scanReview])
@@ -16,12 +17,10 @@ class _Unsupported extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.scannerTitle)),
-      body: Center(
-        child: Padding(
-          padding: const EdgeInsets.all(24),
-          child: Text(l10n.scannerUnsupported, textAlign: TextAlign.center),
-        ),
+      appBar: AppTopBar(title: l10n.scannerTitle),
+      body: AppEmptyState(
+        icon: AppIcons.cameraOff,
+        message: l10n.scannerUnsupported,
       ),
     );
   }

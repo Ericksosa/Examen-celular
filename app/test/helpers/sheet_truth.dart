@@ -66,6 +66,11 @@ class SheetScore {
       return;
     }
     qrOk = truth.qr == null ? result.qr == null : result.qr == truth.qr;
+    // Read with another layout (QR lost): nothing comparable.
+    if (result.answers.length != truth.answers.length) {
+      qrOk = false;
+      return;
+    }
     for (var q = 0; q < truth.answers.length; q++) {
       final reading = result.answers[q];
       for (var o = 0; o < reading.bubbles.length; o++) {

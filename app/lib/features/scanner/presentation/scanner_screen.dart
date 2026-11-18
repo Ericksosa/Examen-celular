@@ -1,11 +1,17 @@
 import 'dart:async';
 
 import 'package:camera/camera.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/l10n/l10n.dart';
+import '../../exams/domain/exam_enums.dart';
+import '../../grading/data/submissions_repository.dart';
+import '../domain/bubble_classifier.dart';
+import '../../../core/widgets/design_system.dart';
 import '../../../core/router/app_router.dart';
 import '../data/sheet_scan_service.dart';
 import '../domain/sheet_read_result.dart';
@@ -35,6 +41,16 @@ class _ScannerScreenState extends ConsumerState<ScannerScreen>
   bool _analysing = false;
   bool _capturing = false;
   int _markersInView = 0;
+
+  /// QR of the last sheet handled: the same sheet still in front of the
+  /// camera is not read again.
+  String? _lastQr;
+  bool _torch = false;
+
+  /// Torch only where the camera plugin supports it (phones).
+  bool get _canTorch =>
+      defaultTargetPlatform == TargetPlatform.android ||
+      defaultTargetPlatform == TargetPlatform.iOS;
   int _stableFrames = 0;
   DateTime _lastFrame = DateTime.fromMillisecondsSinceEpoch(0);
 
@@ -162,6 +178,17 @@ class _ScannerScreenState extends ConsumerState<ScannerScreen>
     }
   }
 
+  Future<void> _toggleTorch() async {
+    final c = _controller;
+    if (c == null) return;
+    try {
+      await c.setFlashMode(_torch ? FlashMode.off : FlashMode.torch);
+      if (mounted) setState(() => _torch = !_torch);
+    } on CameraException {
+      // No torch on this camera: nothing to do.
+    }
+  }
+
   Future<void> _capture() async {
     final c = _controller;
     if (c == null || _capturing) return;
@@ -177,159 +204,332 @@ class _ScannerScreenState extends ConsumerState<ScannerScreen>
     if (!mounted) return;
     setState(() => _capturing = false);
 
-    if (result != null && result.isOk) {
-      await context.push(AppRoutes.scanReview, extra: result);
+    if (result != null && result.isOk && result.qr?.encode() == _lastQr) {
+      // Same sheet still there: wait for the next one.
+      await Future<void>.delayed(const Duration(milliseconds: 800));
+    } else if (result != null && result.isOk) {
+      await _save(result);
+      _lastQr = result.qr?.encode();
     } else {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(context.l10n.scanErrorSheetNotFound)),
-      );
+      showAppMessage(context, context.l10n.scanErrorSheetNotFound);
     }
     if (mounted) await _startStream();
   }
 
+  /// Grades and stores the sheet. Doubtful marks go through Revisión first;
+  /// leaving it without finishing discards the sheet.
+  Future<void> _save(SheetReadResult result) async {
+    final qr = result.qr;
+    if (qr == null) return;
+    final doubtful = [
+      for (final (i, a) in result.answers.indexed)
+        if (a.isDoubtful) i,
+    ];
+    List<int?>? answers = [
+      for (final a in result.answers)
+        a.state == QuestionState.multiple ? null : a.selected,
+    ];
+    if (doubtful.isNotEmpty) {
+      answers = await context.push<List<int?>>(
+        AppRoutes.scanReview,
+        extra: result,
+      );
+    }
+    if (answers == null || !mounted) return;
+    final repo = ref.read(submissionsRepositoryProvider);
+    final l10n = context.l10n;
+
+    // Already corrected: ask before replacing it.
+    final before = await repo.alreadyScanned(qr);
+    if (before != null && mounted) {
+      final ok = await confirmDialog(
+        context,
+        message: l10n.scanAlreadyScanned(
+          before.studentName ?? l10n.resultsExtraSheet,
+          ExamScoring.format(before.grade),
+        ),
+        confirm: l10n.scanReplace,
+      );
+      if (!ok || !mounted) return;
+    }
+
+    // Blank extra sheet: whose is it?
+    String? assignTo;
+    if (qr.studentId.startsWith('extra-') && mounted) {
+      final students = await repo.studentsToAssign(qr.examId);
+      if (!mounted) return;
+      if (students.isNotEmpty) {
+        final picked = await showChoiceSheet<String>(
+          context,
+          title: l10n.scanWhoseSheet,
+          selected: null,
+          options: [
+            for (final s in students) (s.id, '${s.listNumber} · ${s.name}'),
+          ],
+        );
+        if (picked == null || !mounted) return;
+        assignTo = picked.value;
+      }
+    }
+
+    final saved = await repo.saveScan(
+      qr: qr,
+      answers: answers,
+      doubtful: doubtful,
+      assignTo: assignTo,
+      image: result.sheetJpeg,
+    );
+    if (!mounted) return;
+    final grade = ExamScoring.format(saved.grade);
+    final scale = ExamScoring.format(saved.scale);
+    final message = switch (saved.error) {
+      SaveScanError.examNotFound => l10n.scanExamNotFound,
+      SaveScanError.versionNotPrinted => l10n.scanVersionNotPrinted,
+      null =>
+        saved.studentName == null
+            ? l10n.scanSavedExtra(grade, scale)
+            : l10n.scanSaved(saved.studentName!, grade, scale),
+    };
+    showAppMessage(
+      context,
+      saved.replaced ? l10n.scanReplaced(message) : message,
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
-    final l10n = context.l10n;
-    final controller = _controller;
+    // The scanner always uses its dark theme (DESIGN.md §6).
+    return Theme(
+      data: AppTheme.dark(),
+      child: Builder(builder: _buildDark),
+    );
+  }
 
-    final Widget body;
+  Widget _buildDark(BuildContext context) {
+    final l10n = context.l10n;
+    final c = context.colors;
+    final t = context.type;
+    final controller = _controller;
+    final ready =
+        _issue == _CameraIssue.none &&
+        controller != null &&
+        controller.value.isInitialized;
+
+    final Widget viewfinder;
     if (_issue != _CameraIssue.none) {
-      body = _Message(
-        icon: Icons.no_photography_outlined,
-        text: _issue == _CameraIssue.permissionDenied
+      viewfinder = AppEmptyState(
+        icon: AppIcons.cameraOff,
+        message: _issue == _CameraIssue.permissionDenied
             ? l10n.scannerPermissionDenied
             : l10n.scannerNoCamera,
       );
-    } else if (controller == null || !controller.value.isInitialized) {
-      body = const Center(child: CircularProgressIndicator());
+    } else if (!ready) {
+      viewfinder = const AppLoadingView();
     } else {
-      body = Stack(
+      viewfinder = Stack(
         fit: StackFit.expand,
         children: [
           Center(child: CameraPreview(controller)),
-          IgnorePointer(child: CustomPaint(painter: _FramePainter())),
-          Positioned(
-            left: 16,
-            right: 16,
-            top: 16,
-            child: _Banner(text: l10n.scannerHint, markers: _markersInView),
-          ),
+          const IgnorePointer(child: _SheetGuide()),
           if (_capturing)
             ColoredBox(
-              color: Colors.black54,
-              child: _Message(
-                icon: null,
-                text: l10n.scannerProcessing,
-                light: true,
+              color: c.scannerBg.withValues(alpha: 0.8),
+              child: Center(
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    CircularProgressIndicator(color: c.azulClaro),
+                    const SizedBox(height: AppSpacing.s16),
+                    Semantics(
+                      liveRegion: true,
+                      child: Text(
+                        l10n.scannerProcessing,
+                        style: t.section.copyWith(color: c.onBrand),
+                      ),
+                    ),
+                  ],
+                ),
               ),
             ),
         ],
       );
     }
 
-    return Scaffold(
-      appBar: AppBar(title: Text(l10n.scannerTitle)),
-      body: body,
-      floatingActionButtonLocation: FloatingActionButtonLocation.centerFloat,
-      floatingActionButton: controller != null && !_capturing
-          ? FloatingActionButton.extended(
-              onPressed: _capture,
-              icon: const Icon(Icons.camera_alt),
-              label: Text(l10n.scannerCapture),
-            )
-          : null,
-    );
-  }
-}
-
-class _Banner extends StatelessWidget {
-  const _Banner({required this.text, required this.markers});
-
-  final String text;
-  final int markers;
-
-  @override
-  Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
-    return Card(
-      child: Padding(
-        padding: const EdgeInsets.all(12),
-        child: Row(
-          children: [
-            Expanded(child: Text(text)),
-            const SizedBox(width: 12),
-            for (var i = 0; i < 4; i++)
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: SystemUiOverlayStyle.light,
+      child: Scaffold(
+        backgroundColor: c.scannerBg,
+        body: SafeArea(
+          child: Column(
+            children: [
               Padding(
-                padding: const EdgeInsets.only(left: 4),
-                child: Icon(
-                  Icons.crop_square,
-                  size: 18,
-                  color: i < markers ? scheme.primary : scheme.outlineVariant,
+                padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
+                child: Row(
+                  spacing: AppSpacing.s12,
+                  children: [
+                    AppCircleIconButton(
+                      icon: AppIcons.close,
+                      tooltip: l10n.scannerClose,
+                      onBrand: true,
+                      onPressed: () => Navigator.of(context).maybePop(),
+                    ),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Semantics(
+                            header: true,
+                            child: Text(
+                              l10n.scannerTitle,
+                              style: t.appBarTitle.copyWith(
+                                color: c.onBrand,
+                                fontWeight: FontWeight.w700,
+                              ),
+                            ),
+                          ),
+                          Text(
+                            l10n.scannerSubtitle,
+                            style: t.bodySmall.copyWith(
+                              fontSize: 13,
+                              color: c.onBrandMuted,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    if (ready && _canTorch)
+                      AppCircleIconButton(
+                        icon: AppIcons.flash,
+                        tooltip: l10n.scannerFlash,
+                        onBrand: true,
+                        onPressed: _toggleTorch,
+                      ),
+                  ],
                 ),
               ),
-          ],
+              Expanded(
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 12),
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(28),
+                    child: ColoredBox(
+                      color: c.scannerViewfinder,
+                      child: Column(
+                        children: [
+                          Expanded(child: viewfinder),
+                          if (ready)
+                            Padding(
+                              padding: const EdgeInsets.fromLTRB(
+                                16,
+                                12,
+                                16,
+                                24,
+                              ),
+                              child: Column(
+                                spacing: AppSpacing.s8,
+                                children: [
+                                  Text(
+                                    l10n.scannerHint,
+                                    textAlign: TextAlign.center,
+                                    style: t.label.copyWith(color: c.onBrand),
+                                  ),
+                                  _MarkerDots(count: _markersInView),
+                                ],
+                              ),
+                            ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+              AppContent(
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(2, 20, 2, 16),
+                  child: AppButton.light(
+                    label: l10n.scannerCapture,
+                    icon: AppIcons.scan,
+                    expand: true,
+                    onPressed: ready && !_capturing ? _capture : null,
+                  ),
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );
   }
 }
 
-class _Message extends StatelessWidget {
-  const _Message({required this.icon, required this.text, this.light = false});
+/// How many of the 4 corner markers are in view: one dot per corner.
+class _MarkerDots extends StatelessWidget {
+  const _MarkerDots({required this.count});
 
-  final IconData? icon;
-  final String text;
-  final bool light;
+  final int count;
 
   @override
   Widget build(BuildContext context) {
-    final style = Theme.of(
-      context,
-    ).textTheme.titleMedium?.copyWith(color: light ? Colors.white : null);
-    return Center(
-      child: Padding(
-        padding: const EdgeInsets.all(24),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            if (icon != null)
-              Icon(icon, size: 48)
-            else
-              const CircularProgressIndicator(),
-            const SizedBox(height: 16),
-            Text(text, textAlign: TextAlign.center, style: style),
-          ],
-        ),
+    final c = context.colors;
+    return Semantics(
+      liveRegion: true,
+      label: context.l10n.scannerMarkers(count),
+      excludeSemantics: true,
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          for (var i = 0; i < 4; i++)
+            Padding(
+              padding: const EdgeInsets.only(left: AppSpacing.s4),
+              child: Container(
+                width: 12,
+                height: 12,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: i < count ? c.azulClaro : Colors.transparent,
+                  border: Border.all(
+                    color: c.azulClaro,
+                    width: AppSizes.border,
+                  ),
+                ),
+              ),
+            ),
+        ],
       ),
     );
   }
 }
 
-/// Letter-proportioned framing guide.
-class _FramePainter extends CustomPainter {
-  @override
-  void paint(Canvas canvas, Size size) {
-    const ratio = 215.9 / 279.4;
-    var h = size.height * 0.8;
-    var w = h * ratio;
-    if (w > size.width * 0.9) {
-      w = size.width * 0.9;
-      h = w / ratio;
-    }
-    final rect = Rect.fromCenter(
-      center: size.center(Offset.zero),
-      width: w,
-      height: h,
-    );
-    canvas.drawRRect(
-      RRect.fromRectAndRadius(rect, const Radius.circular(12)),
-      Paint()
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 3
-        ..color = Colors.white70,
-    );
-  }
+/// Letter-proportioned framing guide: the sheet's scan corners in azulClaro.
+class _SheetGuide extends StatelessWidget {
+  const _SheetGuide();
 
   @override
-  bool shouldRepaint(_FramePainter oldDelegate) => false;
+  Widget build(BuildContext context) {
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        const ratio = 215.9 / 279.4;
+        var h = constraints.maxHeight * 0.86;
+        var w = h * ratio;
+        if (w > constraints.maxWidth * 0.9) {
+          w = constraints.maxWidth * 0.9;
+          h = w / ratio;
+        }
+        return Center(
+          child: SizedBox(
+            width: w,
+            height: h,
+            child: const ScanCorners(
+              color: ScanCornerColor.azulClaro,
+              length: 40,
+              stroke: 4,
+              inset: 0,
+              child: SizedBox.expand(),
+            ),
+          ),
+        );
+      },
+    );
+  }
 }

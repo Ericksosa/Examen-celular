@@ -44,13 +44,17 @@ void main() {
     );
     await tester.pumpAndSettle();
 
+    expect(find.text('Estudiante 17'), findsOneWidget);
+    expect(find.text('Versión B · leída en 140 ms'), findsOneWidget);
+    expect(find.text('1 de 2 por revisar'), findsOneWidget);
     expect(
-      find.text('Examen demo · Versión B · Estudiante 17'),
+      find.text(
+        'La pregunta 2 tiene dos marcas. Toca la que vale o déjala en '
+        'blanco: nunca se cuenta sola.',
+      ),
       findsOneWidget,
     );
-    expect(find.text('2 respuestas dudosas: revísalas'), findsOneWidget);
-    expect(find.text('Más de una marca'), findsOneWidget);
-    expect(find.text('Marca débil o borrada'), findsOneWidget);
+    expect(find.text('DUDOSA'), findsNWidgets(2));
   });
 
   testWidgets('warns when the QR is missing', (tester) async {
@@ -74,6 +78,8 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Corregida a mano'), findsOneWidget);
-    expect(find.text('Más de una marca'), findsNothing);
+    // Next doubtful question: the faint mark of question 3.
+    expect(find.text('DUDOSA'), findsOneWidget);
+    expect(find.text('2 de 2 por revisar'), findsOneWidget);
   });
 }

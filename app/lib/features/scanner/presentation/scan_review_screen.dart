@@ -1,14 +1,18 @@
 import 'package:flutter/material.dart';
 
 import '../../../core/l10n/l10n.dart';
+import '../../../core/widgets/design_system.dart';
 import '../../print/domain/answer_sheet_layout.dart';
 import '../../print/domain/sheet_qr_payload.dart';
-import '../domain/bubble_classifier.dart';
+import '../domain/bubble_classifier.dart' hide BubbleState;
+import '../domain/bubble_classifier.dart' as reader show BubbleState;
 import '../domain/sheet_read_result.dart';
 
-/// Shows what the reader found on one sheet. Doubtful questions (double or
-/// faint/half-erased marks) are highlighted; tapping a bubble corrects it.
-/// Prototype: corrections are not saved yet.
+/// Review of one scanned sheet (mocks/Revisión de marcas dudosas.png):
+/// who it belongs to, the doubtful question explained, every question with
+/// its bubbles and the actions "Dejar en blanco" / "Confirmar". A doubtful
+/// mark never counts until the teacher confirms it (DESIGN.md §4).
+/// Prototype: corrections are not saved yet (task 1.7).
 class ScanReviewScreen extends StatefulWidget {
   const ScanReviewScreen({super.key, required this.result});
 
@@ -26,101 +30,183 @@ class _ScanReviewScreenState extends State<ScanReviewScreen> {
   ];
   final Set<int> _edited = {};
 
+  List<int> get _doubtful => [
+    for (var q = 0; q < widget.result.answers.length; q++)
+      if (widget.result.answers[q].isDoubtful) q,
+  ];
+
+  /// First doubtful question the teacher has not resolved yet.
+  int? get _current {
+    for (final q in _doubtful) {
+      if (!_edited.contains(q)) return q;
+    }
+    return null;
+  }
+
   void _tap(int question, int option) => setState(() {
     _selected[question] = _selected[question] == option ? null : option;
     _edited.add(question);
   });
 
+  void _resolve({required bool blank}) {
+    final q = _current;
+    if (q == null) {
+      // Done: the scanner saves these answers.
+      Navigator.of(context).pop(List<int?>.of(_selected));
+      return;
+    }
+    setState(() {
+      if (blank) _selected[q] = null;
+      _edited.add(q);
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
+    final c = context.colors;
+    final t = context.type;
     final r = widget.result;
+    final doubtful = _doubtful;
+    final current = _current;
+    final resolved = doubtful.where(_edited.contains).length;
+
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.scanReviewTitle)),
-      body: ListView(
-        padding: const EdgeInsets.fromLTRB(16, 8, 16, 96),
+      appBar: AppTopBar(
+        title: l10n.scanReviewTitle,
+        subtitle: current == null
+            ? l10n.scanReviewNonePending
+            : l10n.scanReviewPending(resolved + 1, doubtful.length),
+      ),
+      bottomNavigationBar: AppFooterBar(
+        flex: const [11, 10],
         children: [
-          _Header(result: r),
-          const SizedBox(height: 8),
-          Text(
-            l10n.scanReviewTapHint,
-            style: Theme.of(context).textTheme.bodySmall,
+          AppButton.outline(
+            label: l10n.scanReviewLeaveBlank,
+            onPressed: current == null ? null : () => _resolve(blank: true),
           ),
-          const SizedBox(height: 8),
-          for (var q = 0; q < r.answers.length; q++)
-            _QuestionRow(
-              number: q + 1,
-              reading: r.answers[q],
-              selected: _selected[q],
-              edited: _edited.contains(q),
-              onTap: (o) => _tap(q, o),
-            ),
+          AppButton(
+            label: l10n.scanReviewConfirm,
+            onPressed: () => _resolve(blank: false),
+          ),
         ],
       ),
-      floatingActionButtonLocation: FloatingActionButtonLocation.centerFloat,
-      floatingActionButton: FloatingActionButton.extended(
-        onPressed: () => Navigator.of(context).pop(),
-        icon: const Icon(Icons.document_scanner_outlined),
-        label: Text(l10n.scanAgain),
+      body: AppListBody(
+        children: [
+          const SizedBox(height: AppSpacing.s4),
+          _Header(
+            result: r,
+            answered: _selected.where((s) => s != null).length,
+          ),
+          const SizedBox(height: AppSpacing.s16),
+          if (current == null)
+            AppBanner(tone: AppTone.success, message: l10n.scanReviewAllClear)
+          else
+            AppBanner(
+              tone: AppTone.warning,
+              message: r.answers[current].state == QuestionState.multiple
+                  ? l10n.scanReviewDoubleMark(current + 1)
+                  : l10n.scanReviewFaintMark(current + 1),
+            ),
+          const SizedBox(height: AppSpacing.s16),
+          AppCard(
+            padding: const EdgeInsets.all(AppSpacing.s8),
+            child: Column(
+              children: [
+                for (var q = 0; q < r.answers.length; q++)
+                  _QuestionRow(
+                    number:
+                        (AnswerSheetLayout.byId(
+                              r.qr?.layoutId ?? 1,
+                            )?.firstQuestion ??
+                            0) +
+                        q +
+                        1,
+                    reading: r.answers[q],
+                    selected: _selected[q],
+                    edited: _edited.contains(q),
+                    onTap: (o) => _tap(q, o),
+                  ),
+              ],
+            ),
+          ),
+          const SizedBox(height: AppSpacing.s12),
+          Text(
+            l10n.scanReviewTapHint,
+            style: t.caption.copyWith(color: c.textMuted),
+          ),
+          const SizedBox(height: AppSpacing.s24),
+        ],
       ),
     );
   }
 }
 
+/// Brand card: version bubble, who the sheet belongs to (from the QR) and
+/// the answered questions as a big number.
 class _Header extends StatelessWidget {
-  const _Header({required this.result});
+  const _Header({required this.result, required this.answered});
 
   final SheetReadResult result;
+  final int answered;
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final scheme = Theme.of(context).colorScheme;
+    final c = context.colors;
+    final t = context.type;
     final qr = result.qr;
-    final doubtful = result.doubtfulCount;
-    return Card(
-      child: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            if (qr != null)
-              Text(
-                l10n.scanReviewSheetInfo(
-                  qr.examId,
-                  qr.version.code,
-                  qr.studentId,
-                ),
-                style: Theme.of(context).textTheme.titleMedium,
-              )
-            else
-              Row(
-                children: [
-                  Icon(Icons.qr_code_2, color: scheme.error),
-                  const SizedBox(width: 8),
-                  Expanded(
-                    child: Text(
-                      l10n.scanReviewQrMissing,
-                      style: TextStyle(color: scheme.error),
-                    ),
+    if (qr == null) {
+      return AppBanner(
+        tone: AppTone.danger,
+        icon: AppIcons.scan,
+        message: l10n.scanReviewQrMissing,
+      );
+    }
+    return AppCard.brand(
+      padding: const EdgeInsets.fromLTRB(16, 16, 16, 16),
+      child: Row(
+        spacing: 14,
+        children: [
+          CodeBubble(qr.version.code, size: 48, highlight: true),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              spacing: 2,
+              children: [
+                Text(
+                  l10n.scanReviewStudent(qr.studentId),
+                  style: t.body.copyWith(
+                    fontWeight: FontWeight.w700,
+                    color: c.onBrand,
                   ),
-                ],
-              ),
-            const SizedBox(height: 8),
-            Text(
-              l10n.scanReviewDoubtfulCount(doubtful),
-              style: TextStyle(
-                color: doubtful > 0 ? scheme.tertiary : null,
-                fontWeight: FontWeight.w600,
-              ),
+                ),
+                Text(
+                  l10n.scanReviewSheetMeta(
+                    qr.version.code,
+                    result.elapsed.inMilliseconds,
+                  ),
+                  style: t.bodySmall.copyWith(color: c.onBrandMuted),
+                ),
+              ],
             ),
-            const SizedBox(height: 4),
-            Text(
-              l10n.scanReadTime(result.elapsed.inMilliseconds),
-              style: Theme.of(context).textTheme.bodySmall,
+          ),
+          MergeSemantics(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.end,
+              children: [
+                Text(
+                  '$answered',
+                  style: t.numberOf(34).copyWith(color: c.azulClaro),
+                ),
+                Text(
+                  l10n.scanReviewAnswered(result.answers.length),
+                  style: t.caption.copyWith(color: c.onBrandMuted),
+                ),
+              ],
             ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }
@@ -144,104 +230,137 @@ class _QuestionRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final scheme = Theme.of(context).colorScheme;
+    final c = context.colors;
+    final t = context.type;
     final doubtful = reading.isDoubtful && !edited;
 
-    final String? note = edited
-        ? l10n.scanReviewEdited
-        : switch (reading.state) {
-            QuestionState.multiple => l10n.scanReasonMultiple,
-            QuestionState.uncertain => l10n.scanReasonUncertain,
-            QuestionState.blank => l10n.scanReasonBlank,
-            QuestionState.answered => null,
-          };
+    final Widget status;
+    if (doubtful) {
+      status = Text(
+        l10n.scanReviewDoubtful.toUpperCase(),
+        style: t.caption.copyWith(
+          fontWeight: FontWeight.w700,
+          letterSpacing: 0.96,
+          color: c.onWarningContainer,
+        ),
+      );
+    } else if (edited) {
+      status = Text(
+        l10n.scanReviewEdited,
+        textAlign: TextAlign.end,
+        style: t.label.copyWith(fontSize: 13, color: c.primary),
+      );
+    } else if (selected == null) {
+      status = Text(
+        l10n.scanReasonBlank,
+        style: t.label.copyWith(fontSize: 14, color: c.textMuted),
+      );
+    } else {
+      status = Row(
+        mainAxisSize: MainAxisSize.min,
+        spacing: 4,
+        children: [
+          AppIcon(AppIcons.check, size: 18, color: c.success),
+          Text(
+            l10n.scanReviewRead,
+            style: t.label.copyWith(fontSize: 14, color: c.success),
+          ),
+        ],
+      );
+    }
 
     return Container(
       margin: const EdgeInsets.symmetric(vertical: 2),
-      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
       decoration: BoxDecoration(
-        color: doubtful ? scheme.tertiaryContainer : null,
-        borderRadius: BorderRadius.circular(8),
+        color: doubtful ? c.warningContainer : null,
+        borderRadius: BorderRadius.circular(AppRadii.header),
+        border: doubtful
+            ? Border.all(color: c.warning, width: AppSizes.borderStrong)
+            : null,
       ),
       child: Row(
         children: [
           SizedBox(
-            width: 32,
+            width: 30,
             child: Text(
               '$number',
-              style: const TextStyle(fontWeight: FontWeight.w600),
+              style: t.numberOf(20).copyWith(color: c.text),
             ),
           ),
           for (var o = 0; o < reading.fills.length; o++)
             _Bubble(
               label: AnswerSheetLayout.optionLabels[o],
-              fill: reading.fills[o],
-              selected: selected == o,
+              question: number,
+              marked:
+                  selected == o ||
+                  (doubtful && reading.bubbles[o] != reader.BubbleState.empty),
+              doubtful: doubtful,
               onTap: () => onTap(o),
             ),
-          const SizedBox(width: 8),
-          if (note != null)
-            Expanded(
-              child: Text(
-                note,
-                style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                  color: doubtful ? scheme.onTertiaryContainer : null,
-                ),
-              ),
+          const SizedBox(width: AppSpacing.s8),
+          Expanded(
+            child: Align(
+              alignment: AlignmentDirectional.centerEnd,
+              child: status,
             ),
+          ),
         ],
       ),
     );
   }
 }
 
-/// One option. The grey tint shows how dark the reader measured the bubble,
-/// so the teacher can see why a question was flagged.
+/// One option: marked = filled `text` (the pencil mark), else an empty
+/// bubble. On a doubtful row the marks get a 3 px `warning` ring.
 class _Bubble extends StatelessWidget {
   const _Bubble({
     required this.label,
-    required this.fill,
-    required this.selected,
+    required this.question,
+    required this.marked,
+    required this.doubtful,
     required this.onTap,
   });
 
   final String label;
-  final double fill;
-  final bool selected;
+  final int question;
+  final bool marked;
+  final bool doubtful;
   final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
-    final measured = Color.lerp(
-      scheme.surface,
-      scheme.onSurface,
-      fill.clamp(0.0, 1.0) * 0.8,
-    )!;
-    return InkResponse(
-      onTap: onTap,
-      radius: 24,
-      child: SizedBox(
-        width: 48,
-        height: 48,
-        child: Center(
-          child: Container(
-            width: 32,
-            height: 32,
-            alignment: Alignment.center,
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              color: measured,
-              border: Border.all(
-                color: selected ? scheme.primary : scheme.outline,
-                width: selected ? 3 : 1,
+    final c = context.colors;
+    final size = doubtful ? 40.0 : AppSizes.bubbleReview;
+    return Semantics(
+      button: true,
+      selected: marked,
+      label: context.l10n.scanReviewBubble(question, label),
+      excludeSemantics: true,
+      child: InkResponse(
+        onTap: onTap,
+        radius: AppSizes.minTouch / 2,
+        child: SizedBox(
+          width: 46,
+          height: 52,
+          child: Center(
+            child: Container(
+              width: size,
+              height: size,
+              alignment: Alignment.center,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                color: marked ? c.text : c.surface,
+                border: Border.all(
+                  color: marked ? (doubtful ? c.warning : c.text) : c.outline,
+                  width: marked && doubtful ? 3 : AppSizes.border,
+                ),
               ),
-            ),
-            child: Text(
-              label,
-              style: TextStyle(
-                fontWeight: FontWeight.w600,
-                color: fill > 0.45 ? scheme.surface : scheme.onSurface,
+              child: Text(
+                label,
+                style: context.type.label.copyWith(
+                  color: marked ? c.surface : c.text,
+                ),
               ),
             ),
           ),

@@ -24,6 +24,7 @@ class SheetReadResult {
     this.qrText,
     this.answers = const [],
     this.debugWarpedPng,
+    this.sheetJpeg,
   });
 
   final SheetReadStatus status;
@@ -43,6 +44,10 @@ class SheetReadResult {
 
   /// Perspective-corrected sheet (PNG), only when requested for debugging.
   final Uint8List? debugWarpedPng;
+
+  /// The straightened sheet as a small JPEG (3 px/mm), for audit and for
+  /// Revisión. Same proportions as the page.
+  final Uint8List? sheetJpeg;
 
   bool get isOk => status == SheetReadStatus.ok;
 

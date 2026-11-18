@@ -9,6 +9,7 @@ import 'package:examen_app/features/scanner/domain/sheet_reader.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../../helpers/sheet_truth.dart';
+import 'package:examen_app/features/print/domain/answer_sheet_layout.dart';
 import '../../../helpers/synthetic_sheets.dart';
 
 const int syntheticCount = 40;
@@ -62,6 +63,48 @@ void main() {
       reason: 'QR read rate (excluding heavily crumpled)',
     );
   }, timeout: const Timeout(Duration(minutes: 5)));
+
+  // Layouts 2–4 (50 questions A–E, and A4), drawn from their geometry.
+  for (final id in [2, 3, 4, 5]) {
+    test('synthetic sheets, layout $id', () {
+      final layout = AnswerSheetLayout.byId(id)!;
+      final scores = [
+        for (final s in SyntheticSheetGenerator(
+          seed: 100 + id,
+          layout: layout,
+        ).generate(30))
+          SheetScore(
+            name: s.name,
+            result: reader.readEncoded(s.jpeg),
+            truth: s.truth,
+          ),
+      ];
+      expect(scores.every((s) => s.result.isOk), isTrue);
+      // Without the QR the layout is unknown: the app asks to scan the
+      // sheet again (nothing is saved), so accuracy counts read QRs only.
+      final read = scores.where((s) => s.qrOk).toList();
+      final total = read.fold(0, (a, s) => a + s.bubblesTotal);
+      final ok = read.fold(0, (a, s) => a + s.bubblesOk);
+      final silent = read.fold(0, (a, s) => a + s.silentErrors);
+      expect(ok / total, greaterThanOrEqualTo(0.99), reason: 'accuracy');
+      expect(silent, 0, reason: 'silent errors');
+      final normal = scores.where((s) => !s.name.contains('crumpled_heavy'));
+      expect(
+        normal.where((s) => s.qrOk).length / normal.length,
+        greaterThanOrEqualTo(0.95),
+        reason: 'QR read rate',
+      );
+      // The reader picked the right layout from the QR.
+      for (final s in scores.where((s) => s.qrOk)) {
+        expect(s.result.answers, hasLength(layout.questionCount));
+      }
+      // ignore: avoid_print
+      print(
+        'layout $id: ${(100 * ok / total).toStringAsFixed(2)} % '
+        '($ok/$total), silent $silent, QR ${read.length}/${scores.length}',
+      );
+    }, timeout: const Timeout(Duration(minutes: 5)));
+  }
 
   test('real photos', () {
     final dir = Directory(realDir);

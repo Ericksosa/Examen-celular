@@ -15,12 +15,19 @@ import 'sheet_read_result.dart';
 /// [pxPerMm] → illumination flattening → QR decode in its known region →
 /// bubble darkness → [BubbleClassifier].
 class SheetReader {
+  /// [layout] forces one layout; by default the QR says which one it is
+  /// (letter is tried first, then A4).
   SheetReader({
     AnswerSheetLayout? layout,
     this.classifier = const BubbleClassifier(),
-  }) : layout = layout ?? AnswerSheetLayout.standard();
+  }) : _fixed = layout,
+       _current = layout ?? AnswerSheetLayout.standard();
 
-  final AnswerSheetLayout layout;
+  final AnswerSheetLayout? _fixed;
+
+  /// Layout used by the current step of the read.
+  AnswerSheetLayout _current;
+  AnswerSheetLayout get layout => _current;
   final BubbleClassifier classifier;
 
   /// Resolution of the canonical (warped) sheet.
@@ -37,8 +44,8 @@ class SheetReader {
   /// misalignments.
   static const double searchMm = 1.0;
 
-  int get _sheetW => (AnswerSheetLayout.pageWidth * pxPerMm).round();
-  int get _sheetH => (AnswerSheetLayout.pageHeight * pxPerMm).round();
+  int get _sheetW => (layout.widthMm * pxPerMm).round();
+  int get _sheetH => (layout.heightMm * pxPerMm).round();
 
   /// Reads an encoded image (JPEG/PNG...).
   SheetReadResult readEncoded(Uint8List bytes, {bool debugImage = false}) {
@@ -75,13 +82,51 @@ class SheetReader {
       );
     }
 
-    final warped = _warp(gray, markers);
-    final norm = _flattenIllumination(warped);
-    try {
-      final qrText = _decodeQr(warped, norm);
+    // One base layout per paper size: same markers and QR place, so the
+    // QR can be read before knowing the layout.
+    final bases = _fixed != null
+        ? [_fixed]
+        : [
+            for (final paper in SheetPaper.values)
+              AnswerSheetLayout.all.firstWhere((l) => l.paper == paper),
+          ];
+    late cv.Mat warped;
+    late cv.Mat norm;
+    String? qrText;
+    SheetQrPayload? qr;
+    for (final (i, base) in bases.indexed) {
+      _current = base;
+      warped = _warp(gray, markers);
+      norm = _flattenIllumination(warped);
+      qrText = _decodeQr(warped, norm);
       final payload = qrText == null ? null : SheetQrPayload.tryDecode(qrText);
-      final qr = payload?.layoutId == layout.layoutId ? payload : null;
-
+      final target = payload == null
+          ? null
+          : (_fixed ?? AnswerSheetLayout.byId(payload.layoutId));
+      if (target != null &&
+          target.paper == base.paper &&
+          target.layoutId == payload!.layoutId) {
+        _current = target;
+        qr = payload;
+        break;
+      }
+      if (i < bases.length - 1) {
+        warped.dispose();
+        norm.dispose();
+      }
+    }
+    if (qr == null) {
+      // No readable QR: read with the first base so the teacher still sees
+      // the marks (the scanner asks for the sheet again).
+      if (bases.length > 1) {
+        warped.dispose();
+        norm.dispose();
+        _current = bases.first;
+        warped = _warp(gray, markers);
+        norm = _flattenIllumination(warped);
+      }
+    }
+    try {
       final fills = _measureFills(norm);
       final answers = classifier.classify(fills);
 
@@ -89,6 +134,17 @@ class SheetReader {
       if (debugImage) {
         png = cv.imencode('.png', warped).$2;
       }
+      // Small JPEG of the straightened sheet: kept with the grade (audit)
+      // and shown in Revisión. Half the reading resolution is enough.
+      final small = cv.resize(warped, (_sheetW ~/ 2, _sheetH ~/ 2));
+      final jpeg = cv
+          .imencode(
+            '.jpg',
+            small,
+            params: cv.VecI32.fromList([cv.IMWRITE_JPEG_QUALITY, 70]),
+          )
+          .$2;
+      small.dispose();
       return SheetReadResult(
         status: SheetReadStatus.ok,
         markersFound: found,
@@ -97,6 +153,7 @@ class SheetReader {
         answers: answers,
         elapsed: sw.elapsed,
         debugWarpedPng: png,
+        sheetJpeg: jpeg,
       );
     } finally {
       warped.dispose();

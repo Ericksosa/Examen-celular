@@ -5,6 +5,7 @@ import 'package:examen_app/features/print/domain/answer_sheet_layout.dart';
 import 'package:examen_app/features/print/domain/sheet_qr_payload.dart';
 import 'package:opencv_dart/opencv_dart.dart' as cv;
 
+import 'sheet_template.dart';
 import 'sheet_truth.dart';
 
 /// Rendered from the real PDF (see test/fixtures/sheets/README.md).
@@ -35,16 +36,33 @@ enum _Ink { pen, pencil, lightPencil }
 /// (including upside down), crumple warp, uneven light and shadows,
 /// photocopied paper, blur, sensor noise and JPEG compression.
 class SyntheticSheetGenerator {
-  SyntheticSheetGenerator({int seed = 2026}) : _rnd = math.Random(seed);
+  /// Layout 1 uses the template rendered from the real PDF; other layouts
+  /// are drawn from their geometry ([renderTemplate]).
+  SyntheticSheetGenerator({int seed = 2026, AnswerSheetLayout? layout})
+    : _rnd = math.Random(seed),
+      layout = layout ?? AnswerSheetLayout.standard(),
+      qr = (layout ?? AnswerSheetLayout.standard()).layoutId == 1
+          ? templateQr
+          : SheetQrPayload(
+              layoutId: layout!.layoutId,
+              examId: 'demo',
+              version: ExamVersion.c,
+              studentId: '23',
+            );
 
   final math.Random _rnd;
-  final AnswerSheetLayout layout = AnswerSheetLayout.standard();
+  final AnswerSheetLayout layout;
+
+  /// QR printed on the template.
+  final SheetQrPayload qr;
 
   double _r(double a, double b) => a + _rnd.nextDouble() * (b - a);
   bool _p(double p) => _rnd.nextDouble() < p;
 
   List<SyntheticSheet> generate(int count) {
-    final template = cv.imread(templatePath, flags: cv.IMREAD_GRAYSCALE);
+    final template = layout.layoutId == 1
+        ? cv.imread(templatePath, flags: cv.IMREAD_GRAYSCALE)
+        : renderTemplate(layout, qr);
     if (template.isEmpty) throw StateError('missing $templatePath');
     final sheets = [for (var i = 0; i < count; i++) _one(template, i)];
     template.dispose();
@@ -52,7 +70,7 @@ class SyntheticSheetGenerator {
   }
 
   SyntheticSheet _one(cv.Mat template, int index) {
-    final pxPerMm = template.cols / AnswerSheetLayout.pageWidth;
+    final pxPerMm = template.cols / layout.widthMm;
     final photocopy = _p(0.25);
     final ink = _Ink.values[_rnd.nextInt(3)];
     final tags = <String>[ink.name, if (photocopy) 'photocopy'];
@@ -64,7 +82,8 @@ class SyntheticSheetGenerator {
     final erased = <String>[];
     for (var q = 0; q < layout.questionCount; q++) {
       final roll = _rnd.nextDouble();
-      final pick = _rnd.nextInt(4);
+      final n = layout.optionCount;
+      final pick = _rnd.nextInt(n);
       var filled = '';
       var rubbed = '';
       if (roll < 0.66) {
@@ -72,19 +91,19 @@ class SyntheticSheetGenerator {
       } else if (roll < 0.74) {
         // blank
       } else if (roll < 0.82) {
-        final other = (pick + 1 + _rnd.nextInt(3)) % 4;
+        final other = (pick + 1 + _rnd.nextInt(n - 1)) % n;
         filled = [
           pick,
           other,
         ].map((o) => AnswerSheetLayout.optionLabels[o]).join();
       } else if (roll < 0.95) {
-        final other = (pick + 1 + _rnd.nextInt(3)) % 4;
+        final other = (pick + 1 + _rnd.nextInt(n - 1)) % n;
         filled = AnswerSheetLayout.optionLabels[pick];
         rubbed = AnswerSheetLayout.optionLabels[other];
       } else {
         rubbed = AnswerSheetLayout.optionLabels[pick];
       }
-      for (var o = 0; o < 4; o++) {
+      for (var o = 0; o < n; o++) {
         final letter = AnswerSheetLayout.optionLabels[o];
         final b = layout.bubble(q, o);
         if (filled.contains(letter)) _drawFill(paper, b, pxPerMm, ink);
@@ -121,7 +140,7 @@ class SyntheticSheetGenerator {
     return SyntheticSheet(
       name,
       jpeg,
-      SheetTruth(qr: templateQr, answers: answers, erased: erased),
+      SheetTruth(qr: qr, answers: answers, erased: erased),
     );
   }
 
@@ -307,8 +326,7 @@ class SyntheticSheetGenerator {
     for (var attempt = 0; ; attempt++) {
       final fill = _r(0.70, 0.92) * math.pow(0.95, attempt);
       final pageH = fh * fill;
-      final pageW =
-          pageH * AnswerSheetLayout.pageWidth / AnswerSheetLayout.pageHeight;
+      final pageW = pageH * layout.widthMm / layout.heightMm;
       final cx = fw / 2 + _r(-0.05, 0.05) * fw,
           cy = fh / 2 + _r(-0.03, 0.03) * fh;
       corners = [
