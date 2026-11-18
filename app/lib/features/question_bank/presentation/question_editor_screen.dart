@@ -2,8 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../core/database/app_database.dart';
+import '../../../core/widgets/async_state.dart';
 import '../../../core/database/sync_columns.dart';
 import '../../../core/l10n/l10n.dart';
+import '../../../core/widgets/design_system.dart';
 import '../data/question_image_picker.dart';
 import '../data/questions_repository.dart';
 import '../domain/question_draft.dart';
@@ -33,6 +36,11 @@ class _QuestionEditorScreenState extends ConsumerState<QuestionEditorScreen> {
   late final QuestionImagePicker _picker =
       widget.imagePicker ?? QuestionImagePicker();
   bool _loading = false;
+
+  /// Loading the record failed, or it no longer exists (PLAN 1.15).
+  Object? _loadError;
+  bool _gone = false;
+  bool get _blocked => _loadError != null || _gone;
   bool _saving = false;
   bool _showErrors = false;
   bool _imageError = false;
@@ -47,11 +55,26 @@ class _QuestionEditorScreenState extends ConsumerState<QuestionEditorScreen> {
   }
 
   Future<void> _load() async {
-    setState(() => _loading = true);
-    final q = await ref
-        .read(questionsRepositoryProvider)
-        .getQuestion(widget.questionId!);
+    setState(() {
+      _loading = true;
+      _loadError = null;
+    });
+    final Question? q;
+    try {
+      q = await ref
+          .read(questionsRepositoryProvider)
+          .getQuestion(widget.questionId!);
+    } on Object catch (e) {
+      if (mounted) {
+        setState(() {
+          _loading = false;
+          _loadError = e;
+        });
+      }
+      return;
+    }
     if (!mounted) return;
+    _gone = q == null;
     if (q != null) {
       _draft = QuestionsRepository.toDraft(q);
       _stem.text = _draft.stem;
@@ -148,38 +171,47 @@ class _QuestionEditorScreenState extends ConsumerState<QuestionEditorScreen> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
+    final c = context.colors;
+    final t = context.type;
     final errors = _showErrors ? _current.validate() : const <QuestionError>[];
     return Scaffold(
-      appBar: AppBar(
-        title: Text(_isEdit ? l10n.questionEdit : l10n.questionNew),
-        actions: [
-          TextButton(
-            onPressed: _saving || _loading ? null : _save,
-            child: Text(l10n.save),
+      appBar: AppTopBar(title: _isEdit ? l10n.questionEdit : l10n.questionNew),
+      bottomNavigationBar: AppFooterBar(
+        children: [
+          AppButton.outline(label: l10n.cancel, onPressed: () => context.pop()),
+          AppButton(
+            label: l10n.save,
+            onPressed: _saving || _loading || _blocked ? null : _save,
           ),
         ],
       ),
       body: _loading
-          ? const Center(child: CircularProgressIndicator())
-          : ListView(
-              padding: const EdgeInsets.all(16),
+          ? const AppLoadingView()
+          : _loadError != null
+          ? LoadErrorView(_loadError!, onRetry: _load)
+          : _gone
+          ? const GoneView()
+          : AppListBody(
               children: [
-                SegmentedButton<QuestionType>(
-                  segments: [
-                    ButtonSegment(
-                      value: QuestionType.multipleChoice,
-                      label: Text(l10n.questionTypeMultipleChoice),
-                    ),
-                    ButtonSegment(
-                      value: QuestionType.trueFalse,
-                      label: Text(l10n.questionTypeTrueFalse),
-                    ),
+                const SizedBox(height: AppSpacing.s8),
+                Wrap(
+                  spacing: AppSpacing.s8,
+                  children: [
+                    for (final (type, label) in [
+                      (
+                        QuestionType.multipleChoice,
+                        l10n.questionTypeMultipleChoice,
+                      ),
+                      (QuestionType.trueFalse, l10n.questionTypeTrueFalse),
+                    ])
+                      AppFilterPill(
+                        label: label,
+                        selected: _draft.type == type,
+                        onTap: () => _update(_current.withType(type, newId)),
+                      ),
                   ],
-                  selected: {_draft.type},
-                  onSelectionChanged: (s) =>
-                      _update(_current.withType(s.first, newId)),
                 ),
-                const SizedBox(height: 16),
+                const SizedBox(height: AppSpacing.s16),
                 MarkupField(
                   fieldKey: const Key('stem'),
                   controller: _stem,
@@ -192,12 +224,12 @@ class _QuestionEditorScreenState extends ConsumerState<QuestionEditorScreen> {
                 if (_stem.text.contains('*')) ...[
                   Text(
                     l10n.questionPreview,
-                    style: Theme.of(context).textTheme.labelMedium,
+                    style: t.label.copyWith(fontSize: 13, color: c.textMuted),
                   ),
-                  const SizedBox(height: 4),
-                  MarkupText(_stem.text),
+                  const SizedBox(height: AppSpacing.s4),
+                  AppCard(child: MarkupText(_stem.text, style: t.body)),
                 ],
-                const SizedBox(height: 16),
+                const SizedBox(height: AppSpacing.s16),
                 _ImageSection(
                   imageId: _draft.imageId,
                   supportsCamera: _picker.supportsCamera,
@@ -206,28 +238,25 @@ class _QuestionEditorScreenState extends ConsumerState<QuestionEditorScreen> {
                   onRemove: () =>
                       _update(_current.copyWith(imageId: () => null)),
                 ),
-                const Divider(height: 32),
+                const Divider(height: AppSpacing.s32),
                 if (_draft.type == QuestionType.multipleChoice)
                   _multipleChoiceOptions(l10n)
                 else
                   _trueFalseOptions(l10n),
-                const Divider(height: 32),
-                TextField(
+                const Divider(height: AppSpacing.s32),
+                AppTextField(
                   controller: _points,
                   keyboardType: const TextInputType.numberWithOptions(
                     decimal: true,
                   ),
-                  decoration: InputDecoration(labelText: l10n.questionPoints),
+                  label: l10n.questionPoints,
                 ),
-                const SizedBox(height: 24),
-                Text(
-                  l10n.questionTags,
-                  style: Theme.of(context).textTheme.titleSmall,
-                ),
-                const SizedBox(height: 8),
+                const SizedBox(height: AppSpacing.s24),
+                AppSectionHeader(title: l10n.questionTags),
                 Wrap(
-                  spacing: 8,
-                  runSpacing: 8,
+                  spacing: AppSpacing.s8,
+                  runSpacing: AppSpacing.s8,
+                  crossAxisAlignment: WrapCrossAlignment.center,
                   children: [
                     for (final id in _draft.curriculumNodeIds)
                       _TagChip(
@@ -241,67 +270,73 @@ class _QuestionEditorScreenState extends ConsumerState<QuestionEditorScreen> {
                           ),
                         ),
                       ),
-                    ActionChip(
-                      avatar: const Icon(Icons.add),
-                      label: Text(l10n.questionTagAdd),
+                    AppButton.text(
+                      label: l10n.questionTagAdd,
+                      icon: AppIcons.plus,
                       onPressed: _addTag,
                     ),
                   ],
                 ),
                 if (errors.isNotEmpty) ...[
-                  const SizedBox(height: 24),
-                  for (final e in errors)
-                    Padding(
-                      padding: const EdgeInsets.only(bottom: 4),
-                      child: Text(
-                        questionErrorText(l10n, e),
-                        style: TextStyle(
-                          color: Theme.of(context).colorScheme.error,
-                        ),
+                  const SizedBox(height: AppSpacing.s24),
+                  DecoratedBox(
+                    decoration: BoxDecoration(
+                      color: c.dangerContainer,
+                      borderRadius: BorderRadius.circular(AppRadii.banner),
+                    ),
+                    child: Padding(
+                      padding: const EdgeInsets.all(AppSpacing.s12),
+                      child: Column(
+                        spacing: AppSpacing.s4,
+                        children: [
+                          for (final e in errors)
+                            AppFieldError(questionErrorText(l10n, e)),
+                        ],
                       ),
                     ),
+                  ),
                 ],
-                const SizedBox(height: 24),
-                FilledButton(
-                  onPressed: _saving ? null : _save,
-                  child: Text(l10n.save),
-                ),
+                const SizedBox(height: AppSpacing.s24),
               ],
             ),
     );
   }
 
   Widget _multipleChoiceOptions(AppLocalizations l10n) {
+    final c = context.colors;
+    final t = context.type;
     final canRemove = _draft.options.length > QuestionDraft.minOptions;
     final canAdd = _draft.options.length < QuestionDraft.maxOptions;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text(
-          l10n.questionOptions,
-          style: Theme.of(context).textTheme.titleSmall,
-        ),
+        AppSectionHeader(title: l10n.questionOptions),
         Text(
           l10n.questionOptionsHint,
-          style: Theme.of(context).textTheme.bodySmall,
+          style: t.bodySmall.copyWith(color: c.textMuted),
         ),
-        const SizedBox(height: 8),
+        const SizedBox(height: AppSpacing.s12),
         for (final (i, o) in _draft.options.indexed)
           Padding(
-            padding: const EdgeInsets.only(bottom: 8),
+            padding: const EdgeInsets.only(bottom: AppSpacing.s8),
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Checkbox(
-                  key: Key('correct_$i'),
-                  value: _draft.correctOptionIds.contains(o.id),
-                  semanticLabel: l10n.questionCorrectAnswer,
-                  onChanged: (v) {
-                    final ids = {..._draft.correctOptionIds};
-                    v == true ? ids.add(o.id) : ids.remove(o.id);
-                    _update(_current.copyWith(correctOptionIds: ids));
-                  },
+                Padding(
+                  padding: const EdgeInsets.only(top: AppSpacing.s24),
+                  child: _CorrectToggle(
+                    key: Key('correct_$i'),
+                    letter: optionLetter(i),
+                    selected: _draft.correctOptionIds.contains(o.id),
+                    label: l10n.questionCorrectAnswer,
+                    onChanged: (v) {
+                      final ids = {..._draft.correctOptionIds};
+                      v ? ids.add(o.id) : ids.remove(o.id);
+                      _update(_current.copyWith(correctOptionIds: ids));
+                    },
+                  ),
                 ),
+                const SizedBox(width: AppSpacing.s8),
                 Expanded(
                   child: MarkupField(
                     fieldKey: Key('option_$i'),
@@ -309,28 +344,33 @@ class _QuestionEditorScreenState extends ConsumerState<QuestionEditorScreen> {
                     label: l10n.questionOptionLabel(optionLetter(i)),
                   ),
                 ),
-                IconButton(
-                  tooltip: l10n.questionOptionRemove,
-                  icon: const Icon(Icons.close),
-                  onPressed: canRemove
-                      ? () => _update(
-                          _current.copyWith(
-                            options: [
-                              for (final x in _current.options)
-                                if (x.id != o.id) x,
-                            ],
-                            correctOptionIds: {..._draft.correctOptionIds}
-                              ..remove(o.id),
-                          ),
-                        )
-                      : null,
+                Padding(
+                  padding: const EdgeInsets.only(top: AppSpacing.s24),
+                  child: IconButton(
+                    tooltip: l10n.questionOptionRemove,
+                    icon: const AppIcon(AppIcons.close),
+                    onPressed: canRemove
+                        ? () => _update(
+                            _current.copyWith(
+                              options: [
+                                for (final x in _current.options)
+                                  if (x.id != o.id) x,
+                              ],
+                              correctOptionIds: {..._draft.correctOptionIds}
+                                ..remove(o.id),
+                            ),
+                          )
+                        : null,
+                  ),
                 ),
               ],
             ),
           ),
         Align(
           alignment: AlignmentDirectional.centerStart,
-          child: TextButton.icon(
+          child: AppButton.text(
+            label: l10n.questionOptionAdd,
+            icon: AppIcons.plus,
             onPressed: canAdd
                 ? () => _update(
                     _current.copyWith(
@@ -341,8 +381,6 @@ class _QuestionEditorScreenState extends ConsumerState<QuestionEditorScreen> {
                     ),
                   )
                 : null,
-            icon: const Icon(Icons.add),
-            label: Text(l10n.questionOptionAdd),
           ),
         ),
       ],
@@ -356,23 +394,18 @@ class _QuestionEditorScreenState extends ConsumerState<QuestionEditorScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
-          l10n.questionCorrectAnswer,
-          style: Theme.of(context).textTheme.titleSmall,
-        ),
-        const SizedBox(height: 8),
+        AppSectionHeader(title: l10n.questionCorrectAnswer),
         Wrap(
-          spacing: 8,
+          spacing: AppSpacing.s8,
           children: [
             for (final (id, label) in [
               (TrueFalseIds.trueId, l10n.questionTrue),
               (TrueFalseIds.falseId, l10n.questionFalse),
             ])
-              ChoiceChip(
-                label: Text(label),
+              AppFilterPill(
+                label: label,
                 selected: selected == id,
-                onSelected: (_) =>
-                    _update(_current.copyWith(correctOptionIds: {id})),
+                onTap: () => _update(_current.copyWith(correctOptionIds: {id})),
               ),
           ],
         ),
@@ -409,44 +442,88 @@ class _ImageSection extends ConsumerWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(l10n.questionImage, style: Theme.of(context).textTheme.titleSmall),
-        const SizedBox(height: 8),
+        AppFieldLabel(l10n.questionImage),
         if (image != null) ...[
           ClipRRect(
-            borderRadius: BorderRadius.circular(8),
+            borderRadius: BorderRadius.circular(AppRadii.card),
             child: ConstrainedBox(
               constraints: const BoxConstraints(maxHeight: 240),
               child: Image.memory(image.bytes, fit: BoxFit.contain),
             ),
           ),
-          TextButton.icon(
+          AppButton.text(
+            label: l10n.questionImageRemove,
+            icon: AppIcons.trash,
             onPressed: onRemove,
-            icon: const Icon(Icons.delete_outline),
-            label: Text(l10n.questionImageRemove),
           ),
         ] else
           Wrap(
-            spacing: 8,
+            spacing: AppSpacing.s8,
+            runSpacing: AppSpacing.s8,
             children: [
-              OutlinedButton.icon(
+              AppButton.outline(
+                label: l10n.questionImageGallery,
+                icon: AppIcons.image,
                 onPressed: () => onPick(false),
-                icon: const Icon(Icons.image_outlined),
-                label: Text(l10n.questionImageGallery),
               ),
               if (supportsCamera)
-                OutlinedButton.icon(
+                AppButton.outline(
+                  label: l10n.questionImageCamera,
+                  icon: AppIcons.scan,
                   onPressed: () => onPick(true),
-                  icon: const Icon(Icons.photo_camera_outlined),
-                  label: Text(l10n.questionImageCamera),
                 ),
             ],
           ),
-        if (error)
-          Text(
-            l10n.questionImageError,
-            style: TextStyle(color: Theme.of(context).colorScheme.error),
-          ),
+        if (error) ...[
+          const SizedBox(height: AppSpacing.s8),
+          AppFieldError(l10n.questionImageError),
+        ],
       ],
+    );
+  }
+}
+
+/// Marks an option as correct: its letter in a bubble, filled when correct.
+class _CorrectToggle extends StatelessWidget {
+  const _CorrectToggle({
+    super.key,
+    required this.letter,
+    required this.selected,
+    required this.label,
+    required this.onChanged,
+  });
+
+  final String letter;
+  final bool selected;
+  final String label;
+  final ValueChanged<bool> onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    return Tooltip(
+      message: label,
+      child: Semantics(
+        checked: selected,
+        label: '$label $letter',
+        excludeSemantics: true,
+        child: AppFocusRing(
+          child: InkResponse(
+            onTap: () => onChanged(!selected),
+            radius: AppSizes.minTouch / 2,
+            child: SizedBox.square(
+              dimension: AppSizes.minTouch,
+              child: Center(
+                child: AnswerBubble(
+                  size: 36,
+                  label: letter,
+                  icon: selected ? AppIcons.check : null,
+                  state: selected ? BubbleState.filled : BubbleState.empty,
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
     );
   }
 }

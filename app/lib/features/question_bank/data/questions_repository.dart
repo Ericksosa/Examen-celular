@@ -186,6 +186,24 @@ class QuestionsRepository {
     _db.questionImages,
   )..where((t) => t.id.equals(id) & t.deletedAt.isNull())).getSingleOrNull();
 
+  /// How many active exams use each question (questions in no exam are
+  /// absent from the map).
+  Stream<Map<String, int>> watchUsageCounts() => _db
+      .customSelect(
+        'SELECT eq.question_id AS qid, COUNT(DISTINCT eq.exam_id) AS n '
+        'FROM exam_questions eq '
+        'JOIN exams e ON e.id = eq.exam_id AND e.deleted_at IS NULL '
+        'WHERE eq.deleted_at IS NULL '
+        'GROUP BY eq.question_id',
+        readsFrom: {_db.examQuestions, _db.exams},
+      )
+      .watch()
+      .map(
+        (rows) => {
+          for (final r in rows) r.read<String>('qid'): r.read<int>('n'),
+        },
+      );
+
   // ---- Curriculum filter helper ----
 
   /// [nodeId] and all its descendants, to filter by any curriculum level.
@@ -242,4 +260,17 @@ final curriculumTagLabelProvider = FutureProvider.autoDispose
       // Skip level/cycle: grade and below are what teachers recognize.
       final shown = path.length > 2 ? path.sublist(path.length - 2) : path;
       return shown.map((n) => n.name).join(' › ');
+    });
+
+/// Exams using each question.
+final questionUsageProvider = StreamProvider.autoDispose<Map<String, int>>(
+  (ref) => ref.watch(questionsRepositoryProvider).watchUsageCounts(),
+);
+
+/// Short tag of a question in lists: its grade and area ("3.º · Matemática").
+final curriculumTagShortProvider = FutureProvider.autoDispose
+    .family<String, String>((ref, nodeId) async {
+      final path = await ref.watch(curriculumRepositoryProvider).path(nodeId);
+      final shown = path.length > 2 ? path.sublist(path.length - 2) : path;
+      return shown.map((n) => n.name).join(' · ');
     });

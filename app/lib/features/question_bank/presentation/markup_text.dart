@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../core/l10n/l10n.dart';
+import '../../../core/widgets/design_system.dart';
 import '../domain/markup.dart';
 
 /// Renders markup text (`**bold**`, `*italic*`).
@@ -99,19 +100,19 @@ class _MarkupFieldState extends State<MarkupField> {
       context: context,
       builder: (context) => SafeArea(
         child: Padding(
-          padding: const EdgeInsets.all(12),
+          padding: const EdgeInsets.all(AppSpacing.s12),
           child: Wrap(
-            spacing: 4,
-            runSpacing: 4,
+            spacing: AppSpacing.s4,
+            runSpacing: AppSpacing.s4,
             children: [
               for (final s in Markup.symbols)
                 SizedBox(
-                  width: 48,
-                  height: 48,
+                  width: AppSizes.minTouch,
+                  height: AppSizes.minTouch,
                   child: OutlinedButton(
                     style: OutlinedButton.styleFrom(padding: EdgeInsets.zero),
                     onPressed: () => Navigator.of(context).pop(s),
-                    child: Text(s, style: const TextStyle(fontSize: 20)),
+                    child: Text(s, style: context.type.examOption),
                   ),
                 ),
             ],
@@ -125,38 +126,48 @@ class _MarkupFieldState extends State<MarkupField> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
+    final c = context.colors;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        TextField(
-          key: widget.fieldKey,
-          controller: widget.controller,
-          focusNode: _focus,
-          minLines: widget.minLines,
-          maxLines: widget.maxLines,
-          textCapitalization: TextCapitalization.sentences,
-          onChanged: widget.onChanged,
-          decoration: InputDecoration(
-            labelText: widget.label,
-            hintText: widget.hint,
-            hintMaxLines: 2,
+        MergeSemantics(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              if (widget.label != null) AppFieldLabel(widget.label!),
+              TextField(
+                key: widget.fieldKey,
+                controller: widget.controller,
+                focusNode: _focus,
+                minLines: widget.minLines,
+                maxLines: widget.maxLines,
+                textCapitalization: TextCapitalization.sentences,
+                onChanged: widget.onChanged,
+                style: context.type.body.copyWith(color: c.text),
+                decoration: InputDecoration(
+                  hintText: widget.hint,
+                  hintMaxLines: 2,
+                  constraints: const BoxConstraints(minHeight: AppSizes.field),
+                ),
+              ),
+            ],
           ),
         ),
         Row(
           children: [
             IconButton(
               tooltip: l10n.markupBold,
-              icon: const Icon(Icons.format_bold),
+              icon: const Icon(Icons.format_bold_rounded),
               onPressed: () => _wrap('**'),
             ),
             IconButton(
               tooltip: l10n.markupItalic,
-              icon: const Icon(Icons.format_italic),
+              icon: const Icon(Icons.format_italic_rounded),
               onPressed: () => _wrap('*'),
             ),
             IconButton(
               tooltip: l10n.markupSymbols,
-              icon: const Icon(Icons.functions),
+              icon: const Icon(Icons.functions_rounded),
               onPressed: _pickSymbol,
             ),
           ],

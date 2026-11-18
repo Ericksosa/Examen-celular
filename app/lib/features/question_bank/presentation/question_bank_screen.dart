@@ -2,19 +2,41 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../core/widgets/async_state.dart';
 import '../../../core/database/app_database.dart';
 import '../../../core/l10n/l10n.dart';
 import '../../../core/router/app_router.dart';
-import '../../groups/presentation/group_detail_screen.dart' show confirmDialog;
+import '../../../core/widgets/design_system.dart';
+import '../../curriculum/data/curriculum_repository.dart';
+import '../../curriculum/domain/curriculum_module_spec.dart';
 import '../data/questions_repository.dart';
 import '../domain/question_draft.dart';
-import 'curriculum_picker.dart';
 import 'markup_text.dart';
 
 enum _QuestionAction { edit, duplicate, delete }
 
-/// The question bank: search, filter by type and curriculum, edit,
-/// duplicate, delete.
+/// Grades and areas offered by the bank filters: those of the first country
+/// module, else of the first module (the teacher's choice comes with
+/// onboarding, task 1.10).
+final _bankCurriculumProvider =
+    FutureProvider.autoDispose<
+      ({List<CurriculumNode> grades, List<CurriculumNode> areas})
+    >((ref) async {
+      final repo = ref.watch(curriculumRepositoryProvider);
+      final modules = await repo.modules();
+      if (modules.isEmpty) {
+        return (grades: <CurriculumNode>[], areas: <CurriculumNode>[]);
+      }
+      final country = modules.where((m) => m.country.isNotEmpty);
+      final module = (country.isNotEmpty ? country.first : modules.first).id;
+      return (
+        grades: await repo.nodesOfType(module, CurriculumNodeType.grade),
+        areas: await repo.nodesOfType(module, CurriculumNodeType.area),
+      );
+    });
+
+/// The question bank (mocks/Banco de preguntas.png): count, search, grade /
+/// area / type filters, the competency notice and the questions.
 class QuestionBankScreen extends ConsumerStatefulWidget {
   const QuestionBankScreen({super.key});
 
@@ -24,188 +46,280 @@ class QuestionBankScreen extends ConsumerStatefulWidget {
 
 class _QuestionBankScreenState extends ConsumerState<QuestionBankScreen> {
   QuestionFilter _filter = const QuestionFilter();
+  CurriculumNode? _grade;
 
-  /// The curriculum node picked for filtering (its subtree is in [_filter]).
-  String? _curriculumNodeId;
+  /// Area name: areas repeat under every grade, so the filter is by name.
+  String? _area;
 
-  Future<void> _pickCurriculum() async {
-    final nodeId = await showCurriculumPicker(context);
-    if (nodeId == null) return;
-    final ids = await ref.read(questionsRepositoryProvider).subtreeIds(nodeId);
-    setState(() {
-      _curriculumNodeId = nodeId;
-      _filter = _filter.copyWith(curriculumNodeIds: () => ids);
-    });
+  Future<void> _applyCurriculum() async {
+    final repo = ref.read(questionsRepositoryProvider);
+    final data = await ref.read(_bankCurriculumProvider.future);
+    Set<String>? ids;
+    if (_area != null) {
+      final areas = data.areas.where(
+        (a) => a.name == _area && (_grade == null || a.parentId == _grade!.id),
+      );
+      ids = {for (final a in areas) ...await repo.subtreeIds(a.id)};
+    } else if (_grade != null) {
+      ids = await repo.subtreeIds(_grade!.id);
+    }
+    if (!mounted) return;
+    setState(() => _filter = _filter.copyWith(curriculumNodeIds: () => ids));
   }
 
-  void _clearCurriculum() => setState(() {
-    _curriculumNodeId = null;
-    _filter = _filter.copyWith(curriculumNodeIds: () => null);
-  });
+  Future<void> _pickGrade() async {
+    final l10n = context.l10n;
+    final data = await ref.read(_bankCurriculumProvider.future);
+    if (!mounted) return;
+    final picked = await showChoiceSheet<CurriculumNode>(
+      context,
+      title: l10n.bankFilterGrade,
+      selected: _grade,
+      options: [
+        (null, l10n.bankAllGrades),
+        for (final g in data.grades) (g, g.name),
+      ],
+    );
+    if (picked == null) return;
+    _grade = picked.value;
+    await _applyCurriculum();
+  }
+
+  Future<void> _pickArea() async {
+    final l10n = context.l10n;
+    final data = await ref.read(_bankCurriculumProvider.future);
+    if (!mounted) return;
+    final names = <String>{
+      for (final a in data.areas)
+        if (_grade == null || a.parentId == _grade!.id) a.name,
+    };
+    final picked = await showChoiceSheet<String>(
+      context,
+      title: l10n.bankFilterArea,
+      selected: _area,
+      options: [(null, l10n.bankAllAreas), for (final n in names) (n, n)],
+    );
+    if (picked == null) return;
+    _area = picked.value;
+    await _applyCurriculum();
+  }
+
+  Future<void> _pickType() async {
+    final l10n = context.l10n;
+    final picked = await showChoiceSheet<QuestionType>(
+      context,
+      title: l10n.bankFilterType,
+      selected: _filter.type,
+      options: [
+        (null, l10n.questionBankFilterAllTypes),
+        (QuestionType.multipleChoice, l10n.questionTypeMultipleChoice),
+        (QuestionType.trueFalse, l10n.questionTypeTrueFalse),
+      ],
+    );
+    if (picked == null) return;
+    setState(() => _filter = _filter.copyWith(type: () => picked.value));
+  }
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
+    final c = context.colors;
+    final t = context.type;
     final questions = ref.watch(questionListProvider(_filter));
+    final usage = ref.watch(questionUsageProvider).value ?? const {};
+    final total =
+        ref.watch(questionListProvider(const QuestionFilter())).value?.length ??
+        0;
     final isFiltered =
         _filter.search.trim().isNotEmpty ||
         _filter.type != null ||
         _filter.curriculumNodeIds != null;
-    final tagLabel = _curriculumNodeId == null
-        ? null
-        : ref.watch(curriculumTagLabelProvider(_curriculumNodeId!)).value;
+    final type = _filter.type;
 
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.questionBankTitle)),
-      floatingActionButton: FloatingActionButton.extended(
+      bottomNavigationBar: AppFloatingAction(
+        label: l10n.questionNew,
         onPressed: () => context.push(AppRoutes.questionNew),
-        icon: const Icon(Icons.add),
-        label: Text(l10n.questionNew),
       ),
-      body: Column(
-        children: [
-          Padding(
-            padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
-            child: TextField(
-              decoration: InputDecoration(
-                prefixIcon: const Icon(Icons.search),
-                hintText: l10n.questionBankSearch,
-              ),
-              onChanged: (v) =>
-                  setState(() => _filter = _filter.copyWith(search: v)),
-            ),
-          ),
-          SingleChildScrollView(
-            scrollDirection: Axis.horizontal,
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-            child: Row(
-              children: [
-                for (final (type, label) in [
-                  (null, l10n.questionBankFilterAllTypes),
-                  (
-                    QuestionType.multipleChoice,
-                    l10n.questionTypeMultipleChoice,
-                  ),
-                  (QuestionType.trueFalse, l10n.questionTypeTrueFalse),
-                ])
-                  Padding(
-                    padding: const EdgeInsetsDirectional.only(end: 8),
-                    child: ChoiceChip(
-                      label: Text(label),
-                      selected: _filter.type == type,
-                      onSelected: (_) => setState(
-                        () => _filter = _filter.copyWith(type: () => type),
+      body: SafeArea(
+        bottom: false,
+        child: AppListBody(
+          children: [
+            AppPageHeader(
+              title: l10n.navBank,
+              subtitle: total == 0
+                  ? null
+                  : Text.rich(
+                      TextSpan(
+                        children: [
+                          TextSpan(
+                            text: '$total',
+                            style: TextStyle(
+                              color: c.text,
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
+                          TextSpan(text: ' ${l10n.bankCount(total)}'),
+                        ],
                       ),
                     ),
-                  ),
-                if (_curriculumNodeId == null)
-                  ActionChip(
-                    avatar: const Icon(Icons.account_tree_outlined),
-                    label: Text(l10n.questionBankFilterCurriculum),
-                    onPressed: _pickCurriculum,
-                  )
-                else
-                  InputChip(
-                    label: Text(tagLabel ?? '…'),
-                    selected: true,
-                    onPressed: _pickCurriculum,
-                    onDeleted: _clearCurriculum,
-                    deleteButtonTooltipMessage: l10n.questionBankClearFilter,
-                  ),
+            ),
+            Padding(
+              padding: const EdgeInsets.only(top: 4),
+              child: AppSearchField(
+                hint: l10n.questionBankSearch,
+                onChanged: (v) =>
+                    setState(() => _filter = _filter.copyWith(search: v)),
+              ),
+            ),
+            const SizedBox(height: 4),
+            Wrap(
+              spacing: AppSpacing.s8,
+              children: [
+                AppDropdownPill(
+                  label: _grade?.name ?? l10n.bankFilterGrade,
+                  active: _grade != null,
+                  onTap: _pickGrade,
+                ),
+                AppDropdownPill(
+                  label: _area ?? l10n.bankFilterArea,
+                  active: _area != null,
+                  onTap: _pickArea,
+                ),
+                AppDropdownPill(
+                  label: switch (type) {
+                    null => l10n.bankFilterType,
+                    QuestionType.multipleChoice =>
+                      l10n.questionTypeMultipleChoice,
+                    QuestionType.trueFalse => l10n.questionTypeTrueFalse,
+                  },
+                  active: type != null,
+                  onTap: _pickType,
+                ),
               ],
             ),
-          ),
-          Expanded(
-            child: questions.when(
-              loading: () => const Center(child: CircularProgressIndicator()),
-              error: (e, _) => Center(child: Text('$e')),
+            const SizedBox(height: AppSpacing.s4),
+            AppBanner(message: l10n.bankCompetencyNotice),
+            const SizedBox(height: AppSpacing.s12),
+            ...questions.when(
+              loading: () => [const AppLoadingView()],
+              error: (e, _) => [
+                LoadErrorView(
+                  e,
+                  onRetry: () => ref.invalidate(questionListProvider(_filter)),
+                ),
+              ],
               data: (list) => list.isEmpty
-                  ? Center(
-                      child: Padding(
-                        padding: const EdgeInsets.all(32),
-                        child: Text(
-                          isFiltered
+                  ? [
+                      Padding(
+                        padding: const EdgeInsets.only(top: AppSpacing.s32),
+                        child: AppEmptyState(
+                          icon: isFiltered ? AppIcons.search : AppIcons.book,
+                          message: isFiltered
                               ? l10n.questionBankNoResults
                               : l10n.questionBankEmpty,
-                          textAlign: TextAlign.center,
-                          style: Theme.of(context).textTheme.bodyLarge,
                         ),
                       ),
-                    )
-                  : ListView.separated(
-                      padding: const EdgeInsets.only(bottom: 88),
-                      itemCount: list.length,
-                      separatorBuilder: (_, _) => const Divider(height: 1),
-                      itemBuilder: (context, i) => _QuestionTile(list[i]),
-                    ),
+                    ]
+                  : [
+                      for (final q in list)
+                        _QuestionCard(q, usage: usage[q.id] ?? 0, type: t),
+                    ],
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
 }
 
-class _QuestionTile extends ConsumerWidget {
-  const _QuestionTile(this.question);
+class _QuestionCard extends ConsumerWidget {
+  const _QuestionCard(this.question, {required this.usage, required this.type});
 
   final Question question;
+  final int usage;
+  final AppTypography type;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
+    final c = context.colors;
+    final t = type;
     final q = question;
-    final points = q.defaultPoints == q.defaultPoints.truncateToDouble()
-        ? '${q.defaultPoints.toInt()}'
-        : '${q.defaultPoints}';
-    final type = q.type == QuestionType.multipleChoice
+    final kind = q.type == QuestionType.multipleChoice
         ? l10n.questionTypeMultipleChoice
         : l10n.questionTypeTrueFalse;
-    return ListTile(
-      leading: Icon(
-        q.type == QuestionType.multipleChoice
-            ? Icons.radio_button_checked
-            : Icons.rule,
-      ),
-      title: MarkupText(q.stem, maxLines: 2),
-      subtitle: Text([type, l10n.questionPointsShort(points)].join(' · ')),
-      onTap: () => context.push(AppRoutes.question(q.id)),
-      trailing: PopupMenuButton<_QuestionAction>(
-        onSelected: (a) => _onAction(context, ref, a),
-        itemBuilder: (_) => [
-          PopupMenuItem(
-            value: _QuestionAction.edit,
-            child: Text(l10n.questionEdit),
+    final nodes = QuestionDraft.decodeIds(q.curriculumNodeIds);
+    final tag = nodes.isEmpty
+        ? null
+        : ref.watch(curriculumTagShortProvider(nodes.first)).value;
+    final meta = [?tag, l10n.bankUsage(usage)].join(' · ');
+
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 10),
+      child: Semantics(
+        hint: l10n.bankQuestionHint,
+        onLongPress: () => _openActions(context, ref),
+        child: GestureDetector(
+          onLongPress: () => _openActions(context, ref),
+          child: AppCard(
+            onTap: () => context.push(AppRoutes.question(q.id)),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              spacing: 10,
+              children: [
+                MarkupText(
+                  q.stem,
+                  maxLines: 2,
+                  style: t.bodyMedium.copyWith(
+                    color: c.text,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+                Wrap(
+                  spacing: AppSpacing.s8,
+                  runSpacing: AppSpacing.s4,
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  children: [
+                    StatusChip(label: kind, tone: AppTone.neutral),
+                    Text(
+                      meta,
+                      style: t.bodySmall.copyWith(
+                        fontSize: 13,
+                        color: c.textMuted,
+                      ),
+                    ),
+                  ],
+                ),
+              ],
+            ),
           ),
-          PopupMenuItem(
-            value: _QuestionAction.duplicate,
-            child: Text(l10n.questionDuplicate),
-          ),
-          PopupMenuItem(
-            value: _QuestionAction.delete,
-            child: Text(l10n.delete),
-          ),
-        ],
+        ),
       ),
     );
   }
 
-  Future<void> _onAction(
-    BuildContext context,
-    WidgetRef ref,
-    _QuestionAction action,
-  ) async {
+  Future<void> _openActions(BuildContext context, WidgetRef ref) async {
     final l10n = context.l10n;
+    final picked = await showChoiceSheet<_QuestionAction>(
+      context,
+      title: l10n.moreOptions,
+      selected: null,
+      options: [
+        (_QuestionAction.edit, l10n.questionEdit),
+        (_QuestionAction.duplicate, l10n.questionDuplicate),
+        (_QuestionAction.delete, l10n.delete),
+      ],
+    );
+    final action = picked?.value;
+    if (action == null || !context.mounted) return;
     final repo = ref.read(questionsRepositoryProvider);
     switch (action) {
       case _QuestionAction.edit:
         await context.push(AppRoutes.question(question.id));
       case _QuestionAction.duplicate:
-        final messenger = ScaffoldMessenger.of(context);
         await repo.duplicate(question.id);
-        messenger.showSnackBar(
-          SnackBar(content: Text(l10n.questionDuplicated)),
-        );
+        if (context.mounted) showAppMessage(context, l10n.questionDuplicated);
       case _QuestionAction.delete:
         final ok = await confirmDialog(
           context,

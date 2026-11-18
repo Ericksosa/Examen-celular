@@ -2,6 +2,7 @@ import 'package:drift/drift.dart' show driftRuntimeOptions;
 import 'package:drift/native.dart';
 import 'package:examen_app/core/database/app_database.dart';
 import 'package:examen_app/core/l10n/l10n.dart';
+import 'package:examen_app/core/widgets/design_system.dart';
 import 'package:examen_app/features/question_bank/data/questions_repository.dart';
 import 'package:examen_app/features/question_bank/domain/question_draft.dart';
 import 'package:examen_app/features/question_bank/presentation/question_editor_screen.dart';
@@ -52,7 +53,7 @@ void main() {
     await tester.pumpAndSettle();
 
     // Saving an empty question lists what is missing.
-    await tester.tap(find.widgetWithText(FilledButton, 'Guardar'));
+    await tester.tap(find.widgetWithText(AppButton, 'Guardar'));
     await tester.pumpAndSettle();
     expect(find.text('Escribe el enunciado.'), findsOneWidget);
     expect(find.text('Hay opciones vacías.'), findsOneWidget);
@@ -73,7 +74,7 @@ void main() {
     // Markup preview shows the plain text.
     expect(find.text('¿Cuánto es 2 × 3?', findRichText: true), findsOneWidget);
 
-    await tester.tap(find.widgetWithText(FilledButton, 'Guardar'));
+    await tester.tap(find.widgetWithText(AppButton, 'Guardar'));
     await tester.runAsync(() => Future<void>.delayed(Duration.zero));
     await tester.pumpAndSettle();
 

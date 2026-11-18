@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/database/app_database.dart';
 import '../../../core/l10n/l10n.dart';
+import '../../../core/widgets/design_system.dart';
 import '../../curriculum/data/curriculum_repository.dart';
 
 /// Lets the teacher drill down the curriculum tree and pick any node
@@ -62,20 +63,24 @@ class _CurriculumPickerState extends ConsumerState<_CurriculumPicker> {
       children: [
         ListTile(
           leading: _module == null
-              ? const Icon(Icons.account_tree_outlined)
+              ? const AppIcon(AppIcons.book)
               : IconButton(
                   icon: const BackButtonIcon(),
                   tooltip: MaterialLocalizations.of(context).backButtonTooltip,
                   onPressed: _back,
                 ),
-          title: Text(title, style: Theme.of(context).textTheme.titleMedium),
+          title: Text(
+            title,
+            style: context.type.section.copyWith(color: context.colors.text),
+          ),
         ),
         if (_path.isNotEmpty)
           Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16),
-            child: FilledButton.icon(
-              icon: const Icon(Icons.check),
-              label: Text(l10n.curriculumPickerSelect(_path.last.name)),
+            padding: const EdgeInsets.symmetric(horizontal: AppSpacing.gutter),
+            child: AppButton(
+              expand: true,
+              icon: AppIcons.check,
+              label: l10n.curriculumPickerSelect(_path.last.name),
               onPressed: () => Navigator.of(context).pop(_path.last.id),
             ),
           ),
@@ -88,22 +93,22 @@ class _CurriculumPickerState extends ConsumerState<_CurriculumPicker> {
             builder: (context, snap) {
               final items = snap.data;
               if (items == null) {
-                return const Center(child: CircularProgressIndicator());
+                return const AppLoadingView();
               }
               if (items.isEmpty) {
-                return Center(child: Text(l10n.curriculumPickerEmpty));
+                return AppEmptyState(message: l10n.curriculumPickerEmpty);
               }
               return ListView.builder(
                 itemCount: items.length,
                 itemBuilder: (context, i) => switch (items[i]) {
                   final CurriculumModule m => ListTile(
                     title: Text(m.name),
-                    trailing: const Icon(Icons.chevron_right),
+                    trailing: const AppIcon(AppIcons.chevronRight),
                     onTap: () => setState(() => _module = m),
                   ),
                   final CurriculumNode n => ListTile(
                     title: Text(n.name),
-                    trailing: const Icon(Icons.chevron_right),
+                    trailing: const AppIcon(AppIcons.chevronRight),
                     onTap: () => setState(() => _path.add(n)),
                   ),
                   _ => const SizedBox.shrink(),
