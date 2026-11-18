@@ -49,6 +49,21 @@ class _ExamVersionsScreenState extends ConsumerState<ExamVersionsScreen> {
       ? items.single
       : l10n.listAnd(items.sublist(0, items.length - 1).join(', '), items.last);
 
+  /// "Todo listo": the exam is ready; back to the list of exams.
+  Future<void> _done() async {
+    final l10n = context.l10n;
+    final exam = ref.read(examByIdProvider(examId)).value;
+    if (exam?.status == ExamStatus.draft) {
+      await ref
+          .read(examsRepositoryProvider)
+          .setStatus(examId, ExamStatus.ready);
+    }
+    await _repo.sync(examId);
+    if (!mounted) return;
+    showAppMessage(context, l10n.versionsDoneMessage);
+    context.go(AppRoutes.exams);
+  }
+
   Future<void> _goPrint() async {
     final exam = ref.read(examByIdProvider(examId)).value;
     if (exam?.status == ExamStatus.draft) {
@@ -114,6 +129,12 @@ class _ExamVersionsScreenState extends ConsumerState<ExamVersionsScreen> {
       appBar: AppTopBar(title: l10n.examStepVersions, subtitle: exam?.title),
       bottomNavigationBar: AppFooterBar(
         flex: const [10, 14],
+        // Finish without printing now (print or give it live later).
+        top: AppButton.text(
+          label: l10n.versionsDone,
+          icon: AppIcons.checkCircle,
+          onPressed: exam == null || items.isEmpty ? null : _done,
+        ),
         children: [
           AppButton.outline(
             label: l10n.versionsSeeKeys,

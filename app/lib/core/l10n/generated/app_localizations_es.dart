@@ -2840,4 +2840,31 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get liveCodeNote => 'El código cambia cada minuto.';
+
+  @override
+  String get versionsDone => 'Todo listo';
+
+  @override
+  String get versionsDoneMessage =>
+      'Examen listo. Puedes imprimirlo o darlo en vivo cuando quieras.';
+
+  @override
+  String get examRestart => 'Empezar de nuevo';
+
+  @override
+  String examRestartConfirm(String title, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'las $count hojas corregidas y sus notas',
+      one: 'la hoja corregida y su nota',
+    );
+    return '¿Empezar de nuevo «$title»? Se borran $_temp0. Las preguntas y las versiones se quedan. No se puede deshacer.';
+  }
+
+  @override
+  String get examRestarted => 'Listo: puedes dar el examen de nuevo.';
+
+  @override
+  String get examEditQuestions => 'Editar preguntas';
 }

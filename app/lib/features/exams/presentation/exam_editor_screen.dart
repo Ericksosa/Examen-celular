@@ -15,10 +15,12 @@ import '../../question_bank/domain/question_draft.dart';
 import '../../question_bank/presentation/markup_text.dart';
 import '../../question_bank/presentation/question_editor_screen.dart'
     show optionLetter;
+import '../../grading/data/submissions_repository.dart';
+import '../../grading/presentation/restart_exam.dart';
 import '../data/exams_repository.dart';
 import '../domain/exam_enums.dart';
 
-enum _ExamAction { live, results, editInfo, markDraft, delete }
+enum _ExamAction { live, results, editInfo, markDraft, restart, delete }
 
 /// Step 2 of an exam (docs/design/pantallas/Editor.dc.html): its questions.
 /// Add (new or from the bank), reorder, points, remove, preview.
@@ -199,6 +201,8 @@ class _ExamEditorScreenState extends ConsumerState<ExamEditorScreen> {
 
   Widget _menu(BuildContext context, Exam exam) {
     final l10n = context.l10n;
+    final graded =
+        ref.watch(gradedExamIdsProvider).value?.contains(exam.id) ?? false;
     return PopupMenuButton<_ExamAction>(
       tooltip: l10n.moreOptions,
       icon: const AppIcon(AppIcons.more),
@@ -217,6 +221,12 @@ class _ExamEditorScreenState extends ConsumerState<ExamEditorScreen> {
           PopupMenuItem(
             value: _ExamAction.markDraft,
             child: Text(l10n.examMarkDraft),
+          ),
+        // Already given: give it again from scratch (new questions too).
+        if (graded)
+          PopupMenuItem(
+            value: _ExamAction.restart,
+            child: Text(l10n.examRestart),
           ),
         PopupMenuItem(value: _ExamAction.delete, child: Text(l10n.examDelete)),
       ],
@@ -265,6 +275,14 @@ class _ExamEditorScreenState extends ConsumerState<ExamEditorScreen> {
         await context.push(AppRoutes.examEdit(exam.id));
       case _ExamAction.markDraft:
         await repo.setStatus(exam.id, ExamStatus.draft);
+      case _ExamAction.restart:
+        await restartExam(
+          context,
+          ref,
+          examId: exam.id,
+          title: exam.title,
+          sheets: ref.read(scannedCountsProvider).value?[exam.id] ?? 0,
+        );
       case _ExamAction.delete:
         final l10n = context.l10n;
         final ok = await confirmDialog(

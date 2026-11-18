@@ -5,6 +5,7 @@ import 'package:drift/native.dart';
 import 'package:examen_app/core/database/app_database.dart';
 import 'package:examen_app/features/exams/data/exam_versions_repository.dart';
 import 'package:examen_app/features/exams/data/exams_repository.dart';
+import 'package:examen_app/features/exams/domain/exam_enums.dart';
 import 'package:examen_app/features/grading/data/submissions_repository.dart';
 import 'package:examen_app/features/groups/data/groups_repository.dart';
 import 'package:examen_app/features/print/domain/sheet_qr_payload.dart';
@@ -146,6 +147,27 @@ void main() {
     await subs.saveScan(qr: qr(studentIds[1], ExamVersion.b), answers: [0]);
     await subs.saveScan(qr: qr('extra-1', ExamVersion.c), answers: [0]);
     expect(await subs.watchScannedCounts().first, {examId: 2});
+  });
+
+  test('restart: sheets and grades go, the exam is ready again', () async {
+    await versions.sync(examId);
+    await subs.saveScan(qr: qr(studentIds[0], ExamVersion.a), answers: [0]);
+    await subs.saveScan(qr: qr(studentIds[1], ExamVersion.b), answers: [1]);
+    expect(await subs.hasSubmissions(examId), isTrue);
+
+    await subs.restartExam(examId);
+
+    expect(await subs.hasSubmissions(examId), isFalse);
+    expect((await subs.results(examId))!.sheets, isEmpty);
+    expect(await subs.watchScannedCounts().first, isEmpty);
+    final exam = await ExamsRepository(db).getExam(examId);
+    expect(exam!.status, ExamStatus.ready);
+    // The same student can be scanned again as new.
+    final again = await subs.saveScan(
+      qr: qr(studentIds[0], ExamVersion.a),
+      answers: [0],
+    );
+    expect(again.replaced, isFalse);
   });
 
   test('not printed: no stored versions', () async {

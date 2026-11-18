@@ -3841,5 +3841,37 @@
   "liveCodeNote": "El código cambia cada minuto.",
   "@liveCodeNote": {
     "description": "Panel: nota bajo el código."
+  },
+  "versionsDone": "Todo listo",
+  "@versionsDone": {
+    "description": "Versiones: terminar el examen sin imprimir ahora."
+  },
+  "versionsDoneMessage": "Examen listo. Puedes imprimirlo o darlo en vivo cuando quieras.",
+  "@versionsDoneMessage": {
+    "description": "Mensaje al terminar el examen sin imprimir."
+  },
+  "examRestart": "Empezar de nuevo",
+  "@examRestart": {
+    "description": "Acción: dar el examen otra vez desde cero."
+  },
+  "examRestartConfirm": "¿Empezar de nuevo «{title}»? Se borran {count, plural, =1{la hoja corregida y su nota} other{las {count} hojas corregidas y sus notas}}. Las preguntas y las versiones se quedan. No se puede deshacer.",
+  "@examRestartConfirm": {
+    "description": "Confirmación de empezar de nuevo un examen.",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "examRestarted": "Listo: puedes dar el examen de nuevo.",
+  "@examRestarted": {
+    "description": "Mensaje después de empezar de nuevo."
+  },
+  "examEditQuestions": "Editar preguntas",
+  "@examEditQuestions": {
+    "description": "Resultados: abrir el editor de preguntas del examen."
   }
 }

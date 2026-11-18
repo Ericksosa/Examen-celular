@@ -17,6 +17,7 @@ import '../../print/domain/answer_sheet_layout.dart';
 import '../../question_bank/domain/markup.dart';
 import '../data/results_export.dart';
 import '../data/submissions_repository.dart';
+import 'restart_exam.dart';
 import '../domain/exam_results.dart';
 import '../domain/integrity_signals.dart';
 
@@ -226,6 +227,37 @@ class _ExamResultsScreenState extends ConsumerState<ExamResultsScreen> {
     );
   }
 
+  /// More options: edit the questions, or give the exam again from
+  /// scratch (asked by Erick).
+  Widget _menu(BuildContext context, ExamResults r) {
+    final l10n = context.l10n;
+    return PopupMenuButton<String>(
+      tooltip: l10n.moreOptions,
+      icon: AppIcon(AppIcons.more, color: context.colors.onBrand),
+      onSelected: (action) async {
+        if (action == 'edit') {
+          await context.push(AppRoutes.exam(widget.examId));
+          return;
+        }
+        final done = await restartExam(
+          context,
+          ref,
+          examId: widget.examId,
+          title: r.exam.title,
+          sheets: r.sheets.length,
+        );
+        // Nothing to show here any more: on to the exam (print or live).
+        if (done && context.mounted) {
+          context.pushReplacement(AppRoutes.exam(widget.examId));
+        }
+      },
+      itemBuilder: (_) => [
+        PopupMenuItem(value: 'edit', child: Text(l10n.examEditQuestions)),
+        PopupMenuItem(value: 'restart', child: Text(l10n.examRestart)),
+      ],
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
@@ -273,6 +305,7 @@ class _ExamResultsScreenState extends ConsumerState<ExamResultsScreen> {
             child: BlueHeader(
               compact: true,
               leading: const AppBackButton(onBrand: true),
+              actions: [_menu(context, r)],
               title: r.exam.title,
               subtitle: details,
               stats: [

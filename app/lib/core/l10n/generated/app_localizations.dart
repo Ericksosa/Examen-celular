@@ -4562,6 +4562,42 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'El código cambia cada minuto.'**
   String get liveCodeNote;
+
+  /// Versiones: terminar el examen sin imprimir ahora.
+  ///
+  /// In es, this message translates to:
+  /// **'Todo listo'**
+  String get versionsDone;
+
+  /// Mensaje al terminar el examen sin imprimir.
+  ///
+  /// In es, this message translates to:
+  /// **'Examen listo. Puedes imprimirlo o darlo en vivo cuando quieras.'**
+  String get versionsDoneMessage;
+
+  /// Acción: dar el examen otra vez desde cero.
+  ///
+  /// In es, this message translates to:
+  /// **'Empezar de nuevo'**
+  String get examRestart;
+
+  /// Confirmación de empezar de nuevo un examen.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Empezar de nuevo «{title}»? Se borran {count, plural, =1{la hoja corregida y su nota} other{las {count} hojas corregidas y sus notas}}. Las preguntas y las versiones se quedan. No se puede deshacer.'**
+  String examRestartConfirm(String title, int count);
+
+  /// Mensaje después de empezar de nuevo.
+  ///
+  /// In es, this message translates to:
+  /// **'Listo: puedes dar el examen de nuevo.'**
+  String get examRestarted;
+
+  /// Resultados: abrir el editor de preguntas del examen.
+  ///
+  /// In es, this message translates to:
+  /// **'Editar preguntas'**
+  String get examEditQuestions;
 }
 
 class _AppLocalizationsDelegate

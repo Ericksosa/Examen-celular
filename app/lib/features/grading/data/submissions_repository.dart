@@ -11,6 +11,7 @@ import '../../../core/database/app_database.dart';
 import '../../../core/preferences/preferences_repository.dart';
 import '../../exams/data/exam_versions_repository.dart';
 import '../../exams/data/exams_repository.dart';
+import '../../exams/domain/exam_enums.dart';
 import '../../exams/domain/version_shuffler.dart';
 import '../../print/domain/answer_sheet_layout.dart';
 import '../../print/domain/sheet_qr_payload.dart';
@@ -402,6 +403,43 @@ class SubmissionsRepository {
           .isNotEmpty;
 
   /// Semaphore events of the exam's live sessions, per student.
+  /// "Empezar de nuevo": the exam can be given again from scratch. Its
+  /// sheets (with their photos), live sessions and semaphore events are
+  /// deleted (soft delete, so a future sync removes them too) and it goes
+  /// back to "ready". The questions and versions stay.
+  Future<void> restartExam(String examId) => _db.transaction(() async {
+    final now = DateTime.now();
+    await (_db.update(
+      _db.submissions,
+    )..where((s) => s.examId.equals(examId) & s.deletedAt.isNull())).write(
+      SubmissionsCompanion(
+        deletedAt: Value(now),
+        updatedAt: Value(now),
+        scanImage: const Value(null),
+      ),
+    );
+    final sessions = await (_db.select(
+      _db.liveSessions,
+    )..where((l) => l.examId.equals(examId) & l.deletedAt.isNull())).get();
+    final ids = [for (final l in sessions) l.id];
+    if (ids.isNotEmpty) {
+      await (_db.update(
+        _db.integrityEvents,
+      )..where((e) => e.sessionId.isIn(ids) & e.deletedAt.isNull())).write(
+        IntegrityEventsCompanion(deletedAt: Value(now), updatedAt: Value(now)),
+      );
+      await (_db.update(_db.liveSessions)..where((l) => l.id.isIn(ids))).write(
+        LiveSessionsCompanion(deletedAt: Value(now), updatedAt: Value(now)),
+      );
+    }
+    await (_db.update(_db.exams)..where((e) => e.id.equals(examId))).write(
+      ExamsCompanion(
+        status: const Value(ExamStatus.ready),
+        updatedAt: Value(now),
+      ),
+    );
+  });
+
   Future<Map<String, LiveTrace>> liveTraces(String examId) async {
     final rows = await _db
         .customSelect(
@@ -409,6 +447,7 @@ class SubmissionsRepository {
           'FROM integrity_events ie '
           'JOIN live_sessions ls ON ls.id = ie.session_id '
           'WHERE ls.exam_id = ? AND ie.student_id IS NOT NULL '
+          'AND ls.deleted_at IS NULL AND ie.deleted_at IS NULL '
           'ORDER BY ie.at',
           variables: [Variable.withString(examId)],
           readsFrom: {_db.integrityEvents, _db.liveSessions},
