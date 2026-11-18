@@ -42,8 +42,14 @@ class HomeScreen extends ConsumerWidget {
     ];
     // Nothing is scanned yet (scans are stored in task 1.8): every student
     // of a ready exam is a sheet to scan.
-    final sheetsToScan = ready.fold(0, (sum, s) => sum + s.studentCount);
-    // TODO(fase-1): count doubtful marks once scans are stored (task 1.8).
+    final scanned = ref.watch(scannedCountsProvider).value ?? const {};
+    final sheetsToScan = ready.fold(
+      0,
+      (sum, s) =>
+          sum + (s.studentCount - (scanned[s.exam.id] ?? 0)).clamp(0, 1 << 30),
+    );
+    // Doubtful marks are resolved in Revisión before a sheet is saved, so
+    // none is ever left pending with the current flow.
     const marksToReview = 0;
     final current = ready.isEmpty ? null : ready.first;
     final hello = greeting(l10n, (now ?? DateTime.now)());
@@ -159,8 +165,13 @@ class _ActionCard extends ConsumerWidget {
     final c = context.colors;
     final t = context.type;
     final s = current;
-    const done = 0; // TODO(fase-1): scanned sheets (task 1.8).
     final total = s?.studentCount ?? 0;
+    final done = s == null
+        ? 0
+        : (ref.watch(scannedCountsProvider).value?[s.exam.id] ?? 0).clamp(
+            0,
+            total,
+          );
 
     return DecoratedBox(
       decoration: BoxDecoration(

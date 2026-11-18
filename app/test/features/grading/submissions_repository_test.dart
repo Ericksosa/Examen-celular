@@ -137,6 +137,17 @@ void main() {
     );
   });
 
+  test('scanned counts: students with a sheet, not blank extras', () async {
+    await versions.sync(examId);
+    expect(await subs.watchScannedCounts().first, isEmpty);
+    await subs.saveScan(qr: qr(studentIds[0], ExamVersion.a), answers: [0]);
+    // Scanning the same student again does not count twice.
+    await subs.saveScan(qr: qr(studentIds[0], ExamVersion.a), answers: [1]);
+    await subs.saveScan(qr: qr(studentIds[1], ExamVersion.b), answers: [0]);
+    await subs.saveScan(qr: qr('extra-1', ExamVersion.c), answers: [0]);
+    expect(await subs.watchScannedCounts().first, {examId: 2});
+  });
+
   test('not printed: no stored versions', () async {
     final saved = await subs.saveScan(
       qr: qr(studentIds[0], ExamVersion.a),

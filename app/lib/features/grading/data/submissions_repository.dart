@@ -436,6 +436,25 @@ class SubmissionsRepository {
   }
 
   /// Exams with at least one corrected sheet.
+  /// Exam id -> how many students of the list already have a sheet
+  /// (scanned or live). Blank extra sheets not assigned yet do not count.
+  Stream<Map<String, int>> watchScannedCounts() {
+    final count = _db.submissions.studentId.count(distinct: true);
+    final q = _db.selectOnly(_db.submissions)
+      ..addColumns([_db.submissions.examId, count])
+      ..where(
+        _db.submissions.deletedAt.isNull() &
+            _db.submissions.studentId.isNotNull(),
+      )
+      ..groupBy([_db.submissions.examId]);
+    return q.watch().map(
+      (rows) => {
+        for (final r in rows)
+          r.read(_db.submissions.examId)!: r.read(count) ?? 0,
+      },
+    );
+  }
+
   Stream<Set<String>> watchGradedExamIds() {
     final q = _db.selectOnly(_db.submissions, distinct: true)
       ..addColumns([_db.submissions.examId])
@@ -477,6 +496,11 @@ final examResultsProvider = StreamProvider.autoDispose
       (ref, examId) =>
           ref.watch(submissionsRepositoryProvider).watchResults(examId),
     );
+
+/// Students with a sheet per exam (Inicio: sheets left to scan).
+final scannedCountsProvider = StreamProvider.autoDispose<Map<String, int>>(
+  (ref) => ref.watch(submissionsRepositoryProvider).watchScannedCounts(),
+);
 
 final gradedExamIdsProvider = StreamProvider.autoDispose<Set<String>>(
   (ref) => ref.watch(submissionsRepositoryProvider).watchGradedExamIds(),

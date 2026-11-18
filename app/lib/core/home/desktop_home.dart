@@ -45,8 +45,13 @@ class DesktopHome extends ConsumerWidget {
       for (final s in exams)
         if (s.exam.status == ExamStatus.ready) s,
     ];
-    final sheets = ready.fold(0, (sum, s) => sum + s.studentCount);
-    // TODO(fase-1): doubtful marks once scans are stored (task 1.8).
+    final scanned = ref.watch(scannedCountsProvider).value ?? const {};
+    final sheets = ready.fold(
+      0,
+      (sum, s) =>
+          sum + (s.studentCount - (scanned[s.exam.id] ?? 0)).clamp(0, 1 << 30),
+    );
+    // Doubtful marks are resolved in Revisión before a sheet is saved.
     const marks = 0;
     final studentTotal = [
       for (final g in groups)
